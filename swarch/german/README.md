@@ -1,4 +1,4 @@
-# System-Architecture vs Software-Architecture Revisited
+# Systemarchitektur und Softwarearchitektur – neu betrachtet
 
 ## Zusammenfassung
 
@@ -10,7 +10,7 @@ Schliesslich wird gezeigt, dass viele Architektur- und Entwurfsmuster Ausprägun
 
 ## Einführung
 
-Zunächst betrachten wir die gängige Definition der beiden Begriffe Systemarchitektur und Softwarearchitektur, indem wir ihre gängigen Kernaspekte gegenüberstellen.
+Zunächst betrachten wir die gängige Definition der beiden Begriffe Systemarchitektur und Softwarearchitektur, indem wir ihre Kernaspekte gegenüberstellen.
 
 
 |Dimension|Systemarchitektur|Softwarearchitektur|
@@ -33,7 +33,7 @@ Zunächst betrachten wir die gängige Definition der beiden Begriffe Systemarchi
 
 2. Softwarearchitektur (The Code Realm)
 
-   Die Softwarearchitektur ist konzeptionell ein Sub-Set der Systemarchitektur, fokussiert sich jedoch rein auf den digitalen und logischen Raum des Quellcodes.
+   Die Softwarearchitektur ist konzeptionell eine Teilmenge der Systemarchitektur, fokussiert sich jedoch rein auf den digitalen und logischen Raum des Quellcodes.
 
    Typische Fragestellungen:
    - Wie ist die modulare Struktur eines Controllers oder Operators aufgebaut (z. B. Trennung von Reconcile-Loop, API-Definitionen und Business-Logik)?
@@ -42,7 +42,7 @@ Zunächst betrachten wir die gängige Definition der beiden Begriffe Systemarchi
 
    Bezug: Sie sorgt dafür, dass der Code auch bei wachsender Komplexität erweiterbar, testbar und fehlerarm bleibt.
 
-In verteilten Systemen (wie modernen Cloud-Plattformen) greifen beide Architekturen eng ineinander: Betrachten wir z. B. die Architektur eines Service-Providers auf Basis von kcp oder Kubernetes:
+In verteilten Systemen (wie modernen Cloud-Plattformen) greifen beide Architekturen eng ineinander. Betrachten wir z. B. die Architektur eines Service-Providers auf Basis von kcp oder Kubernetes:
 
 Die Systemarchitektur bestimmt, dass eine Control Plane über mehrere Regionen hinweg hochverfügbar betrieben wird, legt Load-Balancer-Topologien fest und definiert die Storage-Backends.
 
@@ -69,28 +69,24 @@ Der Systembegriff findet sich in vielen Kontexten. Aber unabhängig davon, ob es
 
 > Ein System bezeichnet allgemein eine Gesamtheit von Elementen, die miteinander in Beziehung stehen und als eine funktionale Einheit wirken, und durch deren Zusammenspiel neue Eigenschaften oder Verhaltensweisen entstehen, die kein Element für sich alleine besitzt (Emergenz).
 
-Wir betrachten hier seine Anwendung im technischen Bereich, insbesondere zur Beschreibung von funktionalen Einheiten. Hier ist er geprägt durch die Komposition von technischen Elementen bzw. dedizierten technischen Bauteilen zu einer eigenständigen funktionalen Einheit.
+Im Folgenden geht es um den technischen Bereich. Dort bezeichnet ein System eine eigenständige funktionale Einheit, die aus technischen Bauteilen zusammengesetzt ist.
 
 Auch wenn eine gewisse Funktion durch unterschiedliche Kompositionen
 erreicht werden kann, ist ein System eines bestimmten Typs immer aus den gleichen Komponenten aufgebaut, die auf die gleiche Art und Weise miteinander interagieren. Dies ist eine wesentliche Eigenschaft, die sich auch in der Bedeutung des Begriffs Systemarchitektur niederschlägt. Wir werden sehen, dass in modernen Softwareumgebungen diese Eigenschaft nicht mehr zwingend vorhanden ist.
 
-Mit dem Aufkommen von Software und damit Softwaresystemen wurde diese Bedeutung übernommen und hat sich auch in der Architektur von Softwaresystemen wiedergefunden.  
+Mit dem Aufkommen von Software und damit von Softwaresystemen wurde diese Bedeutung übernommen und hat sich auch in deren Architektur niedergeschlagen.  
 
-Software wurde zunächst als ein weiterer Bestandteil eines technischen Systems gesehen. Sie wurde typischerweise auf einem oder u. U. mehreren sorgsam gemanagten Computersystemen in einem relativ engen, durch die Entwicklung vorgegebenen Rahmen entwickelt und betrieben. Bei technischen Anwendungen war sie weiterhin tief mit den Gegebenheiten des zugrundeliegenden technischen Systems, wie Aktoren und Sensoren, verwoben.
+Software wurde zunächst als ein weiterer Bestandteil eines technischen Systems gesehen. Sie lief typischerweise auf einem oder wenigen sorgfältig verwalteten Rechnern, in einem engen Rahmen, den die Entwicklung vorgab. Bei technischen Anwendungen war sie weiterhin tief mit den Gegebenheiten des zugrundeliegenden technischen Systems, wie Aktoren und Sensoren, verwoben.
 
-Der Fokus lag also zunächst auf der Softwarearchitektur. Reine Desktop-Komponenten (z. B. MS Excel oder Adobe Acrobat) vereinen die Benutzerschnittstelle mit der kompletten Logik und u. U. auch die Daten-Persistenz. Systemarchitektur bedeutet hier, festzulegen, auf welcher Hardware das Softwareprodukt installierbar ist. Unter Umständen umfasst dies auch die Verteilung der Anwendung auf mehrere Prozesse. Auch hier ist die Architektur eines Systems eng mit der Software verbunden.
+Der Fokus lag also zunächst auf der Softwarearchitektur. Reine Desktop-Komponenten (z. B. MS Excel oder Adobe Acrobat) vereinen die Benutzerschnittstelle mit der kompletten Logik und u. U. auch der Datenpersistenz. Systemarchitektur bedeutet hier, festzulegen, auf welcher Hardware das Softwareprodukt installierbar ist. Unter Umständen umfasst dies auch die Verteilung der Anwendung auf mehrere Prozesse. Auch hier ist die Architektur eines Systems eng mit der Software verbunden.
 
-Der nächste Schritt waren zentralisierte Anwendungen mit Verwendern, die über ein u. U. spezifisches Netzwerk von anderen oder beliebigen Endbenutzer-Geräten auf die Anwendung zugreifen können. Im einfachsten Fall waren diese Client-Anwendungen simple generische Terminals, die
-Inhalte von zentralen Servern wiedergegeben haben.
+Der nächste Schritt waren zentrale Anwendungen, auf die Nutzer von ihren Endgeräten aus über ein Netzwerk zugreifen. Im einfachsten Fall waren diese Clients generische Terminals, die Inhalte zentraler Server darstellten.
 
-Die heutige Definition von System- und Softwarearchitektur gründet sich auf Erfahrungen und Softwarestrukturen aus diesen Zeiten, vor der allgegenwärtigen Verwendung von verteilter Software und agilen Deployment-Umgebungen.
-
-Mit dem Aufkommen von Client-Server-Architekturen und später des Internets wurde diese Struktur generalisiert und erlaubte system-spezifische Frontend-Anwendungen. Als Beispiel kann hier das SAP R/3 gelten, aber auch der heute allgegenwärtige Webbrowser zur Anzeige von durch Web-Server bereitgestellten Inhalten fällt in diese Kategorie. Das Ergebnis sind 2- oder 3-stufige Systemarchitekturen, die ein Frontend, eine funktionale Server-Anwendung und eine Datenhaltung umfassen. Bei einem 2-stufigen Design geht die funktionale Einheit in
-den beiden anderen Einheiten, unterschiedlich verschliffen, auf.
+Mit dem Aufkommen von Client-Server-Architekturen und später des Internets wurde diese Struktur generalisiert und erlaubte systemspezifische Frontend-Anwendungen. Als Beispiel kann hier das SAP R/3 gelten, aber auch der heute allgegenwärtige Webbrowser zur Anzeige von durch Web-Server bereitgestellten Inhalten fällt in diese Kategorie. Das Ergebnis sind 2- oder 3-stufige Systemarchitekturen, die ein Frontend, eine funktionale Server-Anwendung und eine Datenhaltung umfassen. Bei einem 2-stufigen Design wird die Anwendungslogik auf Frontend und Datenhaltung aufgeteilt.
 
 In solchen Szenarien ist das Systemdesign meist direkt und vollständig durch die Softwarestruktur vorgegeben und in der Hand der Softwareentwicklung. 
 
-Das Deployment eines Softwaresystems richtet sich strikt an die Vorgaben der Entwicklung, lediglich Umgebungselemente, wie Server, Netzwerke oder Load-Balancer, werden bei einem Deployment dediziert verwaltet. Als Ergebnis entstand der Begriff der Systemarchitektur im Softwarebereich, als Beschreibung einer solchen Deploymentstruktur auf der einen Seite und der Strukturierung der Anwendung in autonom ablaufende Einheiten mit ihren Interaktionsbeziehungen auf der anderen Seite.
+Das Deployment eines Softwaresystems richtet sich strikt nach den Vorgaben der Entwicklung, lediglich Umgebungselemente, wie Server, Netzwerke oder Load-Balancer, werden bei einem Deployment dediziert verwaltet. Daraus entstand der Begriff der Systemarchitektur im Softwarebereich. Er beschreibt zweierlei: die Struktur eines solchen Deployments und die Gliederung der Anwendung in autonom ablaufende Einheiten mit ihren Interaktionen.
 
 Die Verwendung des Begriffs 'verteiltes System' bezieht sich auf die Definition von van Steen und Tanenbaum ([Distributed Systems, 3. Auflage, 2017](https://www.distributed-systems.net/)):
 
@@ -99,21 +95,23 @@ that appears to its users as a single coherent system.
 
 Trotz verteilter Anwendungen war die IT geprägt durch manuell verwaltete und mehr oder weniger statische IT-Landschaften. Sie bestanden aus sorgsam konfigurierten Servern mit ihren Softwareinstallationen. Auch heute sind solche Umgebungen noch weit verbreitet. Hosting-Anbieter und IT-Infrastrukturen wie die von VMware bauen darauf.
 
-Hierbei wird bereits ein wesentlicher neuer Aspekt von Softwaresystemen im Vergleich zu traditionellen technischen Systemen deutlich. Software selbst ist ein rein passives Element. Es benötigt eine technische Umgebung zu seiner Ausführung: Speicher, Prozessoren oder, abstrakter, Computersysteme oder eine ganze IT-Infrastruktur.
+Auf den Erfahrungen und Softwarestrukturen dieser Zeit gründet sich die heutige Definition von System- und Softwarearchitektur, also auf einer Zeit vor der allgegenwärtigen Verwendung verteilter Software in agilen Deployment-Umgebungen. Mit dem Wandel dieser Umgebungen passt sie jedoch immer weniger zu den Szenarien, die sie beschreiben soll.
 
-Während zunächst beides, die Ausführungsumgebung und die Software, eng miteinander verzahnt waren, hat sich dieses Bild jedoch durch das Aufkommen elastischer Cloud-Umgebungen grundlegend gewandelt, seien es Public Clouds oder Private Clouds. Hier entstehen vollkommen neue und flexiblere Lösungen. In solchen elastischen Umgebungen können IT-Strukturen wie Server-Landschaften, Netzwerk-Architekturen und Softwareinstallationen dynamisch erzeugt und bei Bedarf automatisiert angepasst werden. Die Verteilung und das Deployment von Applikationen wird nicht mehr vollständig durch die Entwicklung bestimmt. Sie setzt lediglich den Rahmen, indem sie Möglichkeiten und Beschränkungen des Deployments definiert. Die Ausführungsumgebung nimmt zunehmend eine zumindest teilweise von der eigentlichen Software unabhängige Rolle ein.
+Ein erster Hinweis darauf zeigt sich in einem wesentlichen Unterschied von Softwaresystemen gegenüber traditionellen technischen Systemen: Software selbst ist ein rein passives Element. Es benötigt eine technische Umgebung zu seiner Ausführung: Speicher, Prozessoren oder, abstrakter, Computersysteme oder eine ganze IT-Infrastruktur.
 
-Interessanterweise findet sich eine analoge Vorgehensweise zum Erhalt der Einheit von System- und Softwarearchitektur auch in solchen modernen Cloud-basierten Dev-Ops-Umgebungen wieder, indem zunehmend Dienste über zentrale Installationen konsumiert werden, ohne dass eine eigenständige Installation erforderlich ist. Die Entwicklung selbst oder wenigstens der Bereitsteller eines solchen Softwaresystems betreibt eine Instanz der jeweiligen Software. Auch hier liegt die Systemarchitektur im herkömmlichen Sinne direkt in einer Hand. 
+Anfangs waren Ausführungsumgebung und Software eng verzahnt. Mit elastischen Cloud-Umgebungen, ob Public oder Private Cloud, hat sich das grundlegend geändert. In solchen elastischen Umgebungen können IT-Strukturen wie Server-Landschaften, Netzwerkarchitekturen und Softwareinstallationen dynamisch erzeugt und bei Bedarf automatisiert angepasst werden. Die Verteilung und das Deployment von Applikationen werden nicht mehr vollständig durch die Entwicklung bestimmt. Die Entwicklung setzt lediglich den Rahmen, indem sie Möglichkeiten und Beschränkungen des Deployments definiert. Die Ausführungsumgebung wird damit zunehmend unabhängig von der Software.
+
+Interessanterweise bleibt die Einheit von System- und Softwarearchitektur auch in modernen Cloud-basierten DevOps-Umgebungen oft erhalten: Dienste werden zentral bereitgestellt und konsumiert, eine eigene Installation ist nicht nötig. Die Entwicklung oder zumindest der Anbieter betreibt die Software selbst. Auch hier liegt die Systemarchitektur im herkömmlichen Sinne direkt in einer Hand. 
 
 Also, alles kein Problem? Leider nicht, da dabei zwei wesentliche Aspekte ausser Acht gelassen werden:
-- In Softwaresystemen/Anwendungen werden zunehmend Softwarekomponenten verwendet, die von anderen Herstellern als Komponenten bereitgestellt werden, um in den technischen Ausführungsumgebungen des verwendenden Softwaresystems betrieben zu werden.
-- Und im Rahmen der digitalen Souveränität wird es immer wichtiger, Dienste nicht nur über zentral (und fremd-) betriebene Dev-Ops-Umgebungen zu konsumieren, sondern als lokale Instanzen in einer beliebigen Anzahl wieder unabhängig voneinander zu betreiben.
+- Anwendungen verwenden zunehmend Komponenten anderer Hersteller, die in der eigenen Ausführungsumgebung betrieben werden.
+- Im Rahmen der digitalen Souveränität wird es immer wichtiger, Dienste nicht nur über zentral (und fremd-) betriebene DevOps-Umgebungen zu konsumieren, sondern auch beliebig viele unabhängige lokale Instanzen zu betreiben.
 
-Damit ergibt sich eine Verteilung der Verantwortung auf voneinander unabhängige Bereiche, wie es die obige Beschreibung der Verantwortungsbereiche wiedergegeben hat. Die Differenzierung zwischen der Software oder den Softwarekomponenten und ihrer Ausführungsumgebung wird damit relevant.
+Die Verantwortung verteilt sich damit tatsächlich auf unabhängige Bereiche, wie es die Tabelle oben zeigt. Deshalb wird es wichtig, zwischen der Software und ihrer Installation auf einer Ausführungsumgebung zu unterscheiden.
 
-Als Folge führt die Definition des Architekturbegriffs in das allgegenwärtige Typ- oder Klasse- / Instanz-Dilemma. Ein Begriff kann auf zwei unterschiedlichen Interpretations-Ebenen verwendet werden: zur Bezeichnung eines Typs oder einer Klasse von beliebig instanziierbaren Elementen oder zur Bezeichnung der Instanzen selbst.
+Damit gerät der Architekturbegriff in das bekannte Dilemma zwischen Typ (oder Klasse) und Instanz. Ein Begriff kann auf zwei unterschiedlichen Interpretationsebenen verwendet werden: zur Bezeichnung eines Typs oder einer Klasse von beliebig instanziierbaren Elementen oder zur Bezeichnung der Instanzen selbst.
 
-Häufig sind Aussagen mittels solcher Begriffe auf beiden Ebenen gültig, aber nicht immer. Auch findet meist eine hybride Verwendung statt, indem der Begriff zur Bezeichnung einer im Prinzip beliebigen Instanz im Rahmen eines Systems verwendet wird.
+Aussagen mit solchen Begriffen gelten häufig auf beiden Ebenen, aber nicht immer. Oft werden solche Begriffe auch hybrid verwendet, nämlich für eine im Prinzip beliebige Instanz innerhalb eines Systems.
 
 | Interpretation | Beispiel                                                                     |
 |----------------|------------------------------------------------------------------------------|
@@ -122,10 +120,10 @@ Häufig sind Aussagen mittels solcher Begriffe auf beiden Ebenen gültig, aber n
 | Instanz        | In meiner Installation hat die Komponente XYZ ein Problem.                   |
 | Hybrid         | Die Komponenten A und B laufen bei mir auf verschiedenen Rechnern.           |                 
 
-Bei der Interpretation des Begriffs Softwarearchitektur ist die Interpretationsebene typischerweise immer der Typ, sofern es sich um die Beschreibung separat ausführbarer Elemente handelt, also der Software im eigentlichen Sinne, da die eigentlichen Instanzen immer erst durch das Ausführen der Software in einer spezifischen Ausführungsumgebung entstehen. Bei der Beschreibung von Code-Bestandteilen, wie Funktionen, Methoden, Modulen, Paketen oder Bibliotheken, sind hingegen die direkten Elemente eher als Instanzen anzusehen, die zu Programmen orchestriert werden.
+Bei der Softwarearchitektur ist die Interpretationsebene in der Regel der Typ, soweit es um separat ausführbare Elemente geht, also um Software im eigentlichen Sinne. Instanzen entstehen erst, wenn die Software in einer bestimmten Ausführungsumgebung ausgeführt wird. Code-Bestandteile wie Funktionen, Methoden, Module, Pakete oder Bibliotheken sind dagegen eher als Instanzen anzusehen, die zu Programmen zusammengesetzt werden.
 Die Softwarearchitektur beschreibt also, wie Instanzen ihrer Elemente zu Software oder Softwarekomponenten komponiert werden, die selbst wieder im Rahmen einer Ausführungsumgebung instanziiert werden können. 
 
-Bei der Systemarchitektur gestalten sich die Dinge daher nicht so einfach. Ist die Rede von der Software als die Menge der deploybaren Elemente (Typ) oder von Entscheidungen und Gegebenheiten in einer konkreten Installation bzw. Ausführungsumgebung (Instanz/Hybrid)?
+Bei der Systemarchitektur gestalten sich die Dinge dagegen nicht so einfach. Ist die Rede von der Software als der Menge der deploybaren Elemente (Typ) oder von Entscheidungen und Gegebenheiten in einer konkreten Installation bzw. Ausführungsumgebung (Instanz/Hybrid)?
 
 Die Systemarchitektur, interpretiert auf der Typ-Ebene, beschreibt mögliche Deployment-Szenarien bzw. Eigenschaften und Beschränkungen der Software, die vorgeben, welche Möglichkeiten bei der Ausgestaltung einer Installation auf einem bestimmten technischen Typ von Ausführungsumgebung bestehen. Auf der Ebene der Instanz, bezogen auf die Software, wird der Begriff ebenfalls verwendet, nämlich für die Struktur einer Installation auf einem bestimmten Typ von Ausführungsumgebung. Diese ist jedoch keine von der Software unabhängige Architektur, sondern ein mögliches Ergebnis der Abbildung der Architekturelemente auf die Elemente eines bestimmten Typs von Ausführungsumgebung.
 
@@ -136,7 +134,7 @@ Als Beispiel kann ein einfacher Webshop dienen, der aus zwei Komponenten besteht
  - der eigentlichen Anwendung, die die Web-Seiten erzeugt
 
 Die Systemarchitektur aus der Entwicklung (Vorgabe des Rahmens) beschreibt genau diese Elemente.
-Allerdings enthält sie Details, die für mögliche Deployment-Szenarien relevant sind: 
+Zudem enthält sie Details, die für mögliche Deployment-Szenarien relevant sind: 
 - der Zustand einer Session wird in Form von Cookies bzw. URL-Parametern behandelt
 - die Datenhaltung erfolgt im Rahmen einer SQL-Datenbank
 
@@ -149,7 +147,7 @@ Dies erlaubt jetzt ganz verschiedene konkrete Architekturen für Deployments auf
    - ein lokales Netzwerk für die beiden Server zur internen Kommunikation
 3. Auf AWS verwenden wir alternativ:
    - einen Server für die Datenhaltung
-   - eine AWS EC2 Auto Scaling Group mit einem Template zum Deployen der Anwendungs-Komponente
+   - eine AWS EC2 Auto Scaling Group mit einem Template zum Deployen der Anwendungskomponente
    - einen Application Load Balancer
    - ein lokales Netzwerk für die beiden Server zur internen Kommunikation
 4. Auf einem Kubernetes-Cluster verwenden wir:
@@ -159,23 +157,23 @@ Dies erlaubt jetzt ganz verschiedene konkrete Architekturen für Deployments auf
     - einen Ingress für diesen Service (ohne Stickiness)
     - einen HorizontalPodAutoscaler für das Applikations-Deployment
 
-Alle diese (konkreten) Architekturen sind komplett unterschiedlich, obwohl sie die gleichen Komponenten der Entwicklung verwenden. Damit ist genau die eingangs genannte Eigenschaft klassischer technischer Systeme aufgehoben: Ein Softwaresystem desselben Typs ist nicht mehr zwingend aus den gleichen Komponenten aufgebaut, die auf die gleiche Art und Weise miteinander interagieren. Die Art, wie die Softwarekomponenten umgesetzt wurden, eröffnet einen Möglichkeitsraum, ohne eine spezielle Umsetzung auf speziellen Ausführungsumgebungen vorherzusehen bzw. zu erzwingen.
-Viele weitere Architekturen sind bestimmt möglich; auch andere Typen von Ausführungsumgebungen können andere konkrete Architekturen erlauben oder gar erfordern.
+Alle diese (konkreten) Architekturen sind grundlegend verschieden, obwohl sie die gleichen Komponenten der Entwicklung verwenden. Damit ist genau die eingangs genannte Eigenschaft klassischer technischer Systeme aufgehoben: Ein Softwaresystem desselben Typs ist nicht mehr zwingend aus den gleichen Komponenten aufgebaut, die auf die gleiche Art und Weise miteinander interagieren. Die Umsetzung der Softwarekomponenten eröffnet einen Möglichkeitsraum, legt aber nicht zwingend eine bestimmte Umsetzung auf einer bestimmten Ausführungsumgebung fest.
+Viele weitere Architekturen sind denkbar; auch andere Typen von Ausführungsumgebungen können andere konkrete Architekturen erlauben oder gar erfordern.
 
-Was also beschreibe ich jetzt mit der Systemarchitektur? Verwende ich sie unabhängig von der Interpretationsebene (Typ/Instanz), wirft sie Zuständigkeitsbereiche unzulässigerweise zusammen und schränkt den Möglichkeitsraum unnötigerweise massgeblich ein.
-Ist sie nur auf die Typ-Ebene der Software beschränkt, wird mit den Architekturen für bestimmte Typen von Ausführungsumgebungen ein kompletter und vor allem relevanter Architekturbereich von Architekturbetrachtungen ausgeschlossen. In keinem der beiden Fälle bildet die Systemarchitektur die Abbildung eines Softwaresystems auf Ausführungsumgebungen angemessen ab.
+Was beschreibt also die Systemarchitektur? Wird sie unabhängig von der Interpretationsebene (Typ/Instanz) verwendet, vermischt sie Zuständigkeiten und schränkt den Möglichkeitsraum unnötig ein.
+Beschränkt man sie auf die Typ-Ebene der Software, fallen die Architekturen für bestimmte Typen von Ausführungsumgebungen heraus und damit ein ganzer, besonders relevanter Architekturbereich. In keinem der beiden Fälle bildet die Systemarchitektur die Abbildung eines Softwaresystems auf Ausführungsumgebungen angemessen ab.
 
 Damit ergeben sich zwei grundsätzliche Probleme:
 
-I. Der Systemarchitekturbegriff repräsentiert die Architektur für bestimmte Typen von Ausführungsumgebungen und deren Instanziierung in konkreten Systeminstallationen im günstigsten Fall nicht angemessen.
+I. Der Systemarchitekturbegriff repräsentiert die Architektur für bestimmte Typen von Ausführungsumgebungen und deren Instanziierung in konkreten Systeminstallationen bestenfalls unzureichend.
 
-II. Der Systemarchitekturbegriff verwischt den Bereich, der der Softwareentwicklung zugeordnet werden muss, mit Aspekten der Installationen, oder man schlägt den strukturellen Anteil der Systemarchitektur der Softwarearchitektur zu.
+II. Der Systemarchitekturbegriff vermischt Aspekte, die in die Verantwortung der Softwareentwicklung gehören, mit Aspekten der Installation. Oder der strukturelle Anteil der Systemarchitektur wird der Softwarearchitektur zugeschlagen.
 
 In beiden Fällen ergibt sich keine saubere Trennung der beiden Architekturbegriffe.
 
 ### Architekturmuster vs. Entwurfsmuster
 
-Ein weiteres Problem offenbart ein Blick in die architekturellen Muster in den Bereichen System- und Softwarearchitektur. Typischerweise ist dann von Architekturmustern und Entwurfsmustern zur Unterscheidung der beiden Bereiche die Rede.
+Ein weiteres Problem zeigt sich bei den Mustern der beiden Bereiche. Zur Unterscheidung spricht man üblicherweise von Architekturmustern und Entwurfsmustern.
 
 Der Hauptunterschied zwischen Architekturmustern und Entwurfsmustern (Design Patterns) liegt im Skalierungsbereich (Scope) und der Ebene des Systemdesigns, auf der sie operieren. Kurz gefasst: Architekturmuster bestimmen die globale Struktur des gesamten Systems, während Entwurfsmuster die lokale Struktur einzelner Komponenten oder Klassen regeln.
 
@@ -186,7 +184,7 @@ Der Vergleich im Überblick:
 | Ebene (Scope) | Makro-Ebene (systemweit / subsystemübergreifend)                               | Mikro-Ebene (einzelne Klassen, Module, Funktionen)                    |
 | Fokus         | Grundstruktur, Deployment, Kommunikation, Skalierbarkeit, Systemgrenzen        | Code-Organisation, Wiederverwendbarkeit, lose Kopplung auf Code-Ebene |
 | Auswirkung    | Bestimmt fundamentale Systemeigenschaften (z. B. Fehlertoleranz, Latenz)      | Beeinflusst die Wartbarkeit und Erweiterbarkeit des Quellcodes        |
-| Änderbarkeit  | Nachträglich extrem aufwendig zu ändern (zieht oft Re-Design nach sich)        | Relativ einfach durch Refactoring anzupassen                          |
+| Änderbarkeit  | Nachträglich extrem aufwendig zu ändern (zieht oft Redesign nach sich)        | Relativ einfach durch Refactoring anzupassen                          |
 | Beispiele     | Microservices, Event-Driven Architecture, Layered (Schichtenarchitektur), CQRS | Singleton, Factory, Strategy, Observer, Adapter (Gang of Four)        |
 
 1. *Architekturmuster (Makro-Ebene).*
@@ -214,15 +212,15 @@ Bei genauerer Betrachtung kann man feststellen, dass sich zwar die Ausprägungen
 Obwohl Architekturmuster (Makro-Ebene) und Entwurfsmuster (Mikro-Ebene) auf unterschiedlichen Skalierungsebenen operieren, basieren viele von ihnen auf denselben grundlegenden Prinzipien der Informatik: Entkopplung, Abstraktion, Verantwortungsverteilung und Flusssteuerung. Einige Entwurfsmuster sind im Grunde konzeptionelle Äquivalente oder Bausteine von Architekturmustern, die lediglich in einen systemweiten bzw. netzwerkweiten Kontext gehoben wurden.
 
 Hier sind einige Paare von im Prinzip analogen Mustern:
-1. n-Tier-Architektur: Die Softwarekomponenten interagieren entlang eines Schichten-Modells.
-  - Entwurfsmuster: Über eine Präsentations-, Domänen- und Daten-Schichtung gliedert sich die Struktur einer Softwarekomponente anhand aufeinander aufbauender Funktionalitäten.
+1. n-Tier-Architektur: Die Softwarekomponenten interagieren entlang eines Schichtenmodells.
+  - Entwurfsmuster: Über eine Präsentations-, Domänen- und Datenschichtung gliedert sich die Struktur einer Softwarekomponente anhand aufeinander aufbauender Funktionalitäten.
   - Architekturmuster: n-Tier-Architektur bezeichnet in verteilten Systemen die physische Verteilung der Schichten auf verschiedene Rechnerknoten im Netzwerk (z. B. ein 3-Tier-Modell mit Client-Maschine, Applikationsserver-Cluster und separatem Datenbankserver).
 2. Objekttyp-basierte Architektur: Die einzelnen Teile sind anhand der Bedeutung ihrer Daten und darauf agierender Operationen gekapselt.
   - Entwurfsmuster: Objektorientierte Strukturierung des Codes in Klassen und deren Instanzen und u. U. unterstützt durch Vererbung.
-  - Architekturmuster: Micro-Service-Architekturen organisiert nach abgeschlossenen Funktionsbereichen zusammen mit ihren Daten.
+  - Architekturmuster: Microservice-Architekturen organisiert nach abgeschlossenen Funktionsbereichen zusammen mit ihren Daten.
 3. Vermittlung von Kommunikation: Mediator $\leftrightarrow$ Enterprise Service Bus (ESB) / Event Broker
   - Entwurfsmuster (Mediator): Reduziert die direkten Abhängigkeiten zwischen mehreren Klassen, indem ein zentrales Mediator-Objekt eingeführt wird. Alle Kommunikationspartner sprechen nur noch mit dem Mediator, statt direkt miteinander.
-   Auch Formen der Inversion of Control, etwa Callback-Registrierungen, lassen sich als eine Art Event-Bus verstehen. Das kann über einen separaten Mediator über Selektoren erfolgen oder aber durch kontext-spezifische Registrierungen (z. B. Java Swing).
+   Auch Formen der Inversion of Control, etwa Callback-Registrierungen, lassen sich als eine Art Event-Bus verstehen. Das kann über einen separaten Mediator über Selektoren erfolgen oder aber durch kontextspezifische Registrierungen (z. B. Java Swing).
   - Architekturmuster (ESB / Event Broker / Message Broker): Skaliert dieses Prinzip auf verteilte Microservices oder Subsysteme. Ein zentraler Message-Broker (wie Kafka, NATS oder RabbitMQ) oder ein ESB entkoppelt die Dienste, sodass Sender und Empfänger keine Punkt-zu-Punkt-Verbindungen kennen müssen.
 4. Trennung von Zuständigkeit und Daten: Model-View-Controller (MVC) $\leftrightarrow$ Client-Server-Architektur
  - Entwurfsmuster (MVC): Teilt eine einzelne Anwendungskomponente strikt in Datenhaltung (Model), Darstellung (View) und Steuerung (Controller) auf.
@@ -231,16 +229,16 @@ Hier sind einige Paare von im Prinzip analogen Mustern:
   - Entwurfsmuster (Observer): Ein Objekt (Subject) führt eine Liste von abhängigen Objekten (Observers) und benachrichtigt diese automatisch bei Zustandsänderungen (Publish-Subscribe im Kleinen).
   - Architekturmuster (Event-Driven / Pub-Sub): Hebt dieses Prinzip auf Systemebene. Dienste oder Microservices publizieren Events in einen Event-Stream oder Message-Bus, und andere Dienste abonnieren diese Events, ohne dass der Absender die Empfänger kennen muss.
 6. Synchrone vs. asynchrone Beauftragung
- - Entwurfsmuster: Durch die Verwendung von Kanälen (Channels) werden Beauftragungen von der Resultat-Erzeugung durch Threads oder ähnliche parallele Ausführungseinheiten entkoppelt.
+ - Entwurfsmuster: Durch die Verwendung von Kanälen (Channels) werden Beauftragungen von der Resultaterzeugung durch Threads oder ähnliche parallele Ausführungseinheiten entkoppelt.
  - Architekturmuster: z. B. Verwendung von Prozessen zur Beauftragung über IPC oder Shared-Memory-Mechanismen auf einem Rechner.
-7. Einheits-Schnittstelle für komplexe Subsysteme: Facade $\leftrightarrow$ API Gateway / Backend for Frontend (BFF)
+7. Einheitsschnittstelle für komplexe Subsysteme: Facade $\leftrightarrow$ API Gateway / Backend for Frontend (BFF)
  - Entwurfsmuster (Facade): Bietet eine vereinfachte, einheitliche Schnittstelle zu einer komplexen Gruppe von Klassen oder einem Subsystem.
  - Architekturmuster (API Gateway / BFF): Dient als einheitlicher Einstiegspunkt für eine Microservice-Architektur. Das Gateway verbirgt die Vielzahl interner Dienste (Auth-Dienste, Fachdienste) hinter einer einzigen Schnittstelle und kümmert sich um Routing, Lastverteilung und Aggregation.
 8. Austauschbare Algorithmen: Strategy $\leftrightarrow$ Microservice-Architektur / Plugin-Architektur
  - Entwurfsmuster (Strategy): Ermöglicht es, das Verhalten eines Objekts zur Laufzeit auszutauschen, indem austauschbare Algorithmen hinter einer einheitlichen Schnittstelle gekapselt werden.
  - Architekturmuster (Microservices / Plugin-Architektur): Verfolgt dasselbe Prinzip auf Systemebene. Eine Funktion wird hinter einer standardisierten Schnittstelle gekapselt, sodass ihre Implementierung ausgetauscht werden kann, ohne dass das Gesamtsystem davon berührt wird, solange die Schnittstelle eingehalten wird. Bei Microservices kann so ein einzelner Dienst durch eine alternative Implementierung ersetzt werden. Bei einer Plugin-Architektur stehen typischerweise sogar mehrere Implementierungen gleichzeitig zur Auswahl, z. B. die Netzwerk- und Storage-Plugins von Kubernetes (CNI, CSI).
 9. Zugriffskontrolle und Vorverarbeitung: Proxy $\leftrightarrow$ API-Gateway / Reverse Proxy (z. B. Nginx)
- - Entwurfsmuster (Proxy): Schaltet ein Stellvertreter-Objekt vor das eigentliche Objekt, um Zugriffe zu kontrollieren, Daten zu cachen oder Lazy Loading zu ermöglichen.
+ - Entwurfsmuster (Proxy): Schaltet ein Stellvertreterobjekt vor das eigentliche Objekt, um Zugriffe zu kontrollieren, Daten zu cachen oder Lazy Loading zu ermöglichen.
  - Architekturmuster (Reverse Proxy / API Gateway): Schaltet einen Server vor die eigentliche Anwendungsarchitektur, um netzwerkweit Sicherheitsprüfungen, SSL-Termination, Caching und Lastverteilung (Load Balancing) durchzuführen.
 
 Damit ergibt sich ein drittes Problemfeld:
@@ -253,14 +251,14 @@ Besonders deutlich werden die Äquivalenzen bei der Programmierung paralleler Pr
 
 ## Klare Trennung der Bedeutung der Begriffe
 
-Die Punkte I. und II. beziehen sich beide auf die unscharfe Trennung zwischen den Rollen im Rahmen der Systemarchitektur und deren Zuordnung von verschiedenen Verantwortungsbereichen bzw. Kontexten.
+Die Probleme I und II haben eine gemeinsame Ursache: Die Systemarchitektur trennt verschiedene Rollen nicht sauber und ordnet sie nicht klar den jeweiligen Verantwortungsbereichen zu.
 
 Zunächst scheint es angebracht, zwischen den Möglichkeiten und Fähigkeiten einer Architektur und deren Umsetzung oder Abbildung auf einer konkreten Ausführungsumgebung zu unterscheiden, also zwischen der Ebene der reinen Software als instanziierbarer Ausführungseinheit und ihrer Umsetzung für einen bestimmten Typ von Ausführungsumgebung bzw. in einer konkreten Installation.
 
 ### Ausführungsumgebung
 
 Eine Ausführungsumgebung ist dabei wie folgt definiert:
-> Eine *Ausführungsumgebung* ist die Menge aller technischen und logischen Elemente und deren Provisionierungs-Schnittstelle, die im Rahmen des Deployments eines Softwaresystems verwendet werden können, um die Software in konkrete Instanzen auf dieser Umgebung überführen zu können.
+> Eine *Ausführungsumgebung* ist die Menge aller technischen und logischen Elemente und deren Provisionierungsschnittstelle, die beim Deployment eines Softwaresystems genutzt werden können, um die Software in konkrete Instanzen auf dieser Umgebung zu überführen.
 
 Das können im einfachsten Fall dedizierte Computer mit ihren Netzwerken und IP-Adressen sein oder auch dynamische Umgebungen wie IaaS-Provider (z. B. AWS) oder komplexere Systeme zur transparenten Verteilung von Softwarebestandteilen auf unabhängige Ausführungselemente, wie z. B. Kubernetes.
 
@@ -274,23 +272,23 @@ Das können im einfachsten Fall dedizierte Computer mit ihren Netzwerken und IP-
 
 Auch hier muss wieder zwischen den verschiedenen Interpretationsebenen unterschieden werden. 
 Häufig wird die Ebene aus dem Kontext deutlich. Wenn es allerdings gerade um die Bedeutung der verschiedenen Ebenen in Relation zueinander geht, muss explizit auf die gemeinte Ebene Bezug genommen werden.
-Auch wenn es nicht unbedingt nötig wäre, soll im Folgenden das Gemeinte möglichst explizit benannt werden.
+Im Folgenden wird die jeweilige Ebene deshalb möglichst ausdrücklich benannt, auch wo es nicht zwingend nötig wäre.
 
 Um die Ausführungsumgebung auf der Typ-Ebene zu berücksichtigen, also die Menge der unterstützten Elementtypen, wird der Begriff der Systemarchitektur in zwei verschiedene Architekturbereiche unterteilt:
 
-> Die *abstrakte Systemarchitektur* beschreibt in Ergänzung der Softwarearchitektur die Gliederung der Software in autonome strukturelle Softwarekomponenten mit ihren Fähigkeiten und Regeln in Bezug auf ihre möglichen Instanziierungen.
+> Die *abstrakte Systemarchitektur* beschreibt in Ergänzung der Softwarearchitektur die Gliederung der Software in autonome, deploybare Softwarekomponenten mit ihren Fähigkeiten und den Regeln, die für ihre Instanziierung gelten.
 
 Dazu zählen insbesondere Angaben, ob und wie eine solche autonome Komponente horizontal skalierbar ist und nach welchen Regeln potenzielle Zustände behandelt werden (müssen).
 
 Die abstrakte Systemarchitektur ist damit klar von der Softwarearchitektur getrennt (vgl. Problem II), auch wenn beide typischerweise in der Verantwortung der Entwicklung liegen. Während die Softwarearchitektur die innere Struktur der Komponenten beschreibt, beschreibt die abstrakte Systemarchitektur die Komponenten nach aussen als deploybare Einheiten, mit genau den Fähigkeiten und Beschränkungen, die für ihre Abbildung auf Ausführungsumgebungen relevant sind. Sie ist ein eigenständiges Modell und bildet die explizite Schnittstelle zur konkreten Systemarchitektur.
 
-> Die *konkrete Systemarchitektur* ist das Ergebnis der Abbildung der Elemente der abstrakten Systemarchitektur auf Element-Kombinationen eines spezifischen Typs von Ausführungsumgebung. Elemente sind hierbei gedachte Instanzen von durch die Ausführungsumgebung unterstützten Elementtypen.
+> Die *konkrete Systemarchitektur* ist das Ergebnis der Abbildung der Elemente der abstrakten Systemarchitektur auf Elementkombinationen eines spezifischen Typs von Ausführungsumgebung. Elemente sind hierbei gedachte Instanzen von durch die Ausführungsumgebung unterstützten Elementtypen.
 
-Angewendet auf das bereits weiter oben genannte Beispiel würde das grob beispielsweise Folgendes bedeuten:
+Angewendet auf das bereits weiter oben genannte Beispiel würde das grob Folgendes bedeuten:
 
-Als Ausführungsumgebung (Typ) soll Kubernetes dienen. Die Applikationskomponente wird auf ein *Deployment* abgebildet, die Datenbankkomponente auf ein *StatefulSet* mit *PersistentVolumeClaim*. Das Applikations-*Deployment* wird mit einem *Service* verbunden, der über einen *Ingress* (non-sticky) verbunden wird. Zur Skalierbarkeit wird ein *HorizontalPodAutoscaler* verwendet.
+Als Ausführungsumgebung (Typ) soll Kubernetes dienen. Die Applikationskomponente wird auf ein *Deployment* abgebildet, die Datenbankkomponente auf ein *StatefulSet* mit *PersistentVolumeClaim*. Das Applikations-*Deployment* wird über einen *Service* erreichbar gemacht, der seinerseits über einen *Ingress* (non-sticky) nach aussen veröffentlicht wird. Zur Skalierbarkeit wird ein *HorizontalPodAutoscaler* verwendet.
 
-Mit der konkreten Systemarchitektur ist jetzt beschrieben, wie unsere Software auf einem bestimmten Typ von Ausführungsumgebung zum Laufen gebracht werden kann. Um dies jetzt wirklich zu tun, muss die konkrete Systemarchitektur auf konkreten Elementen einer konkreten Ausführungsumgebung (Instanz), also eines konkreten Kubernetes-Clusters, instanziiert werden. Die konkrete Systemarchitektur beschreibt also nicht, welche konkreten Elemente in einem konkreten Cluster in welchem konkreten Namensraum dieses Clusters zu einer Instanz des Softwaresystem-(Typ)s beitragen.
+Mit der konkreten Systemarchitektur ist jetzt beschrieben, wie der Webshop auf einem bestimmten Typ von Ausführungsumgebung zum Laufen gebracht werden kann. Um ihn tatsächlich zu installieren, muss die konkrete Systemarchitektur auf einer bestimmten Instanz der Ausführungsumgebung instanziiert werden, also auf einem bestimmten Kubernetes-Cluster. Welche Elemente in welchem Cluster und Namensraum zu einer Instanz des Softwaresystems beitragen, beschreibt die konkrete Systemarchitektur dagegen nicht.
 
 ### Deployment-Modell
 
@@ -310,16 +308,15 @@ Damit ergeben sich drei aufeinander aufbauende Ebenen:
   <img src="../media/deploymentmodel.png" style="width:60%" />
   </p>
 
-Im obigen Szenario wird also das *Deployment* der Applikations-Komponente mit dem Namen *webshop* im Namensraum *myshop* des Clusters *k8s* instanziiert. Auch die Identität einer Ausführungsumgebung (hier k8s) kann eine Rolle spielen, falls Softwaresysteme mehrere Cluster überspannen.
+Im obigen Szenario wird also das *Deployment* der Applikationskomponente mit dem Namen *webshop* im Namensraum *myshop* des Clusters *k8s* instanziiert. Auch die Identität einer Ausführungsumgebung (hier k8s) kann eine Rolle spielen, falls Softwaresysteme mehrere Cluster überspannen.
 
-Nun kommen die logischen Elemente einer Ausführungsumgebung ins Spiel. Nicht alle Elemente unserer konkreten Systemarchitektur für Kubernetes beschreiben bereits technische Elemente auf der eigentlichen Ausführungsebene. Ein *Deployment* spezifiziert, welche *Images* (also unsere Softwarekomponenten) in welcher Konfiguration und Skalierung laufen sollen. Die konkrete Skalierung selbst wird durch den Autoscaler bestimmt. Die Ausführungsumgebung selbst sorgt dafür, dass entsprechende technische Ausführungselemente (hier *Pods*) erzeugt werden. Es handelt sich damit um ein solches logisches Element.
+Nun kommen die logischen Elemente einer Ausführungsumgebung ins Spiel. Nicht alle Elemente der konkreten Systemarchitektur des Webshops für Kubernetes beschreiben bereits technische Elemente auf der eigentlichen Ausführungsebene. Ein *Deployment* spezifiziert, welche *Images* (also die Softwarekomponenten des Webshops) in welcher Konfiguration und Skalierung laufen sollen. Die konkrete Skalierung selbst wird durch den Autoscaler bestimmt. Die Ausführungsumgebung selbst sorgt dafür, dass entsprechende technische Ausführungselemente (hier *Pods*) erzeugt werden. Das *Deployment* ist damit ein solches logisches Element.
 
-Das Deployment-Modell, selbst als Modell zur Beschreibung von konkreten Elementen, beschreibt also nicht alle technischen Elemente, die zu einem bestimmten Zeitpunkt in der Umgebung existieren; mehr noch: Die Menge der technischen Elemente ist über die Zeit variabel. Das Modell ist also nicht ausreichend, um ein laufendes System vollständig zu beschreiben. Dennoch ist es relevant, da es beschreibt, wie die konkrete Systemarchitektur auf einer konkreten Ausführungsumgebung instanziiert wird.
+Obwohl das Deployment-Modell konkrete Elemente beschreibt, erfasst es nicht alle technischen Elemente, die zu einem Zeitpunkt in der Umgebung existieren. Mehr noch: Deren Menge ändert sich über die Zeit. Das Modell ist also nicht ausreichend, um ein laufendes System vollständig zu beschreiben. Dennoch ist es relevant, da es beschreibt, wie die konkrete Systemarchitektur auf einer konkreten Ausführungsumgebung instanziiert wird.
 
 ### Runtime-Komponenten-Modell
 
-Da ein Deployment-Modell potenziell höherwertige (logische) Elemente beschreibt, die von der Ausführungsumgebung verwendet werden, um weitere logische und/oder technische Elemente zu erzeugen, wird die tatsächliche Umsetzung einer konkreten Systemarchitektur auf einer konkreten Ausführungsumgebung (Instanz) nicht vollständig beschrieben.
-Es muss also durch ein weiteres Modell ergänzt werden, das in Bezug auf die Elemente des Deployment-Modells variable weitere Elemente der Ausführungsumgebung umfassen kann.
+Ein Deployment-Modell kann höherwertige, logische Elemente enthalten, aus denen die Ausführungsumgebung selbstständig weitere logische und/oder technische Elemente erzeugt. Die tatsächliche Umsetzung einer konkreten Systemarchitektur auf einer Instanz der Ausführungsumgebung beschreibt es daher nicht vollständig. Es muss durch ein weiteres Modell ergänzt werden, das auch diese variablen, von der Ausführungsumgebung erzeugten Elemente umfasst.
 
 <p align="center">
   <img src="../media/runtimecomponentmodel.png" style="width:70%" />
@@ -330,9 +327,9 @@ Es muss also durch ein weiteres Modell ergänzt werden, das in Bezug auf die Ele
 Dieses Modell ist kein manuell entworfenes Modell; seine Elemente entstehen aus der Kombination des Deployment-Modells und Aktionen der Ausführungsumgebung selbst. Es
 kann also nur beobachtet werden. Dabei ist es notwendig, dass die Ausführungsumgebung die Zuordnung von technischen Elementen zu den Elementen des Deployment-Modells erlaubt.
 
-Unter Umständen sind dabei mehrere Infrastruktur-Schichten eingeschlossen. So erzeugt ein *Service*, der von ausserhalb des Clusters erreichbar sein soll, je nach der für den Cluster verwendeten Infrastruktur beispielsweise einen Load-Balancer der Infrastruktur. Dieser ist auf der Cluster-Ebene nicht direkt sichtbar, sondern nur durch Attribute auf beiden Seiten identifizierbar. 
+Unter Umständen sind dabei mehrere Infrastrukturschichten eingeschlossen. So erzeugt ein *Service*, der von ausserhalb des Clusters erreichbar sein soll, je nach der für den Cluster verwendeten Infrastruktur beispielsweise einen Load-Balancer der Infrastruktur. Dieser ist auf der Cluster-Ebene nicht direkt sichtbar, sondern nur durch Attribute auf beiden Seiten identifizierbar. 
 
-Das Runtime-Komponenten-Modell kann sich über viele Detaillierungsgrade erstrecken. Je nach Betrachtungsweise könnten auch die Hypervisoren der Kubernetes-Knoten und deren Umsetzung auf Seiten der verwendeten Infrastruktur mit eingeschlossen werden. Ausführungsumgebungen sind also typischerweise ineinander geschachtelt. Beispielsweise lebt ein Datenbank-Schema (als Umgebung für Tabellen) in einer Datenbank, die auf VMs eines IaaS-Providers läuft. Diese wiederum liegen jeweils auf einem oder mehreren Hypervisoren. Praktischerweise wird diese Schichtung aber nur bis zu den für den Beobachtenden interessanten (oder auch beeinflussbaren oder sichtbaren) Schichten verfolgt.
+Das Runtime-Komponenten-Modell kann sich über viele Detaillierungsgrade erstrecken. Je nach Betrachtungsweise könnten auch die Hypervisoren der Kubernetes-Knoten und deren Umsetzung auf Seiten der verwendeten Infrastruktur mit eingeschlossen werden. Ausführungsumgebungen sind also typischerweise ineinander geschachtelt. Beispielsweise lebt ein Datenbank-Schema (als Umgebung für Tabellen) in einer Datenbank, die auf VMs eines IaaS-Providers läuft. Diese wiederum liegen jeweils auf einem oder mehreren Hypervisoren. In der Praxis wird diese Schichtung aber nur bis zu den für den Beobachtenden interessanten (oder auch beeinflussbaren oder sichtbaren) Schichten verfolgt.
 
 ### Zuordnung der Verantwortlichkeiten
 
@@ -346,7 +343,7 @@ Mit dieser Gliederung lassen sich die Verantwortungsbereiche, die in der herköm
 | Deployment-Modell | Instanz | Betreiber der jeweiligen Installation |
 | Runtime-Komponenten-Modell | Instanz (zu einem Zeitpunkt) | wird von der Ausführungsumgebung erzeugt und vom Betrieb beobachtet |
 
-Die konkrete Systemarchitektur bildet dabei die Schnittstelle zwischen Entwicklung und Betrieb. Sie kann vom Hersteller für verbreitete Typen von Ausführungsumgebungen bereitgestellt werden, kann aber ebenso von einem Betreiber für eine eigene Umgebung entworfen werden. Voraussetzung dafür ist, dass die abstrakte Systemarchitektur die Fähigkeiten und Beschränkungen der Komponenten vollständig beschreibt. Gerade für Komponenten anderer Hersteller und für den souveränen Betrieb lokaler Instanzen ist diese Trennung entscheidend. In DevOps-Szenarien, in denen Entwicklung und Betrieb in einer Hand liegen, fallen die Verantwortungsbereiche dagegen wieder zusammen; die Unterscheidung der Modelle bleibt aber auch dort sinnvoll, da sie die Abhängigkeit von einem bestimmten Typ von Ausführungsumgebung sichtbar macht.
+Die konkrete Systemarchitektur bildet dabei die Schnittstelle zwischen der Entwicklung der Software und ihrem Betrieb. Sie kann vom Hersteller für verbreitete Typen von Ausführungsumgebungen bereitgestellt werden, kann aber ebenso von einem Betreiber für eine eigene Umgebung entworfen werden. Voraussetzung dafür ist, dass die abstrakte Systemarchitektur die Fähigkeiten und Beschränkungen der Komponenten vollständig beschreibt. Gerade für Komponenten anderer Hersteller und für den souveränen Betrieb lokaler Instanzen ist diese Trennung entscheidend. In DevOps-Szenarien, in denen Entwicklung und Betrieb in einer Hand liegen, fallen die Verantwortungsbereiche dagegen wieder zusammen; die Unterscheidung der Modelle bleibt aber auch dort sinnvoll, da sie die Abhängigkeit von einem bestimmten Typ von Ausführungsumgebung sichtbar macht.
 
 #### Variable Zuordnung und Sollbruchstellen
 
@@ -368,21 +365,19 @@ All das setzt voraus, dass die beteiligten Bereiche überhaupt benannt und mit e
 
 ### Self-Adaptation
 
-Logische Elemente einer Ausführungsumgebung stellen einen generischen Aspekt der Selbst-Anpassung dar.
-Alle Aktionen, die rein auf der Ebene der Ausführungsumgebung unter Zuhilfenahme von Standard-Metriken
-erfolgen können, können bereits auf dieser Ebene gelöst werden.
-
-Self-Adaptation lässt sich damit entlang der eingeführten Modelle in drei grundsätzliche Klassen aufteilen:
+Self-Adaptation lässt sich entlang der eingeführten Modelle in drei grundsätzliche Klassen aufteilen:
 
 1. *Anpassung der Anwendung:* Spezifische Anwendungskomponenten werden über speziell dafür vorgesehene Schnittstellen beeinflusst, etwa durch Konfiguration oder Verhaltenssteuerung. Diese Anpassungen sind applikationsspezifisch und müssen von der Software selbst vorgesehen sein.
 2. *Änderung des Deployment-Modells:* Die Instanziierung der konkreten Systemarchitektur wird verändert, z. B. durch zusätzliche Instanzen von Komponenten oder die Ausdehnung auf weitere Umgebungen. Dies liegt in der Verantwortung des Betriebs bzw. einer von ihm eingesetzten Steuerung.
 3. *Änderung des Runtime-Komponenten-Modells:* Die Ausführungsumgebung passt auf Basis ihrer eigenen Mechanismen und der logischen Elemente des Deployment-Modells die technischen Elemente selbstständig an.
 
-In unserem Beispiel der Kubernetes-Ausführungsumgebung findet die dritte Klasse sogar auf mehreren Ebenen statt:
-- *Bezogen auf die Anwendungsinstanz:* Durch Metriken an den generierten Pods und umgebungsspezifischen Fehlersituationen (z. B. Crash wegen Speichermangel oder Problemen auf Cluster-Knoten) werden Pods entfernt oder hinzugefügt, um Fehlersituationen oder sich verändernden Nutzungsprofilen Rechnung zu tragen. Die Anpassung betrifft zwar die Anwendung, wird aber vollständig durch Mechanismen der Ausführungsumgebung umgesetzt. Die Anwendungskomponenten haben dazu höchstens Metriken bereitzustellen. Das Änderungsmanagement entsprechend dem MAPE-K-Modell wird komplett durch die Umgebung gewährleistet und erfordert keine anwendungsspezifische Lösung.
-- *Bezogen auf die Ausführungsumgebung selbst:* Der Kubernetes-Cluster agiert als seine eigene Anwendung und kann sich verändernden Last- oder Fehlersituationen anpassen, indem z. B. über einen Cluster-Autoscaler weitere Knoten hinzugefügt werden, um einer sich verändernden Zahl an Pods Rechnung zu tragen.
+Zur dritten Klasse zählt bereits ein Teil der logischen Elemente einer Ausführungsumgebung; sie bilden eine generische Form der Self-Adaptation. Das gilt nicht für Elemente, die lediglich eine formale Umsetzung auf eine Gruppe anderer (technischer) Elemente beschreiben, sondern nur für solche, die eine Anpassung auf Basis des aktuellen Systemzustands beschreiben, etwa ein *HorizontalPodAutoscaler*. Alle Anpassungen, die allein mit Standardmetriken auf der Ebene der Ausführungsumgebung möglich sind, übernimmt damit die Umgebung selbst.
 
-Änderungen des Deployment-Modells (Klasse 2) sind beispielsweise erforderlich, falls keine entsprechenden logischen Elemente in der Ausführungsumgebung bereitgestellt werden oder strukturelle Änderungen des Deployments erforderlich werden. Dies könnte z. B. die Ausbreitung des Deployments auf mehrere Kubernetes-Cluster sein oder das Deployment weiterer spezifischer Softwareinstanzen für spezielle Nutzungsprofile oder weiterer Nutzer.
+In unserem Beispiel der Kubernetes-Ausführungsumgebung findet die dritte Klasse sogar auf mehreren Ebenen statt:
+- *Bezogen auf die Anwendungsinstanz:* Abhängig von Metriken der Pods und von umgebungsspezifischen Fehlern (z. B. Crash wegen Speichermangel oder Problemen auf Cluster-Knoten) werden Pods hinzugefügt oder entfernt, um auf Fehler oder ein verändertes Nutzungsprofil zu reagieren. Die Anpassung betrifft zwar die Anwendung, wird aber vollständig durch Mechanismen der Ausführungsumgebung umgesetzt. Die Anwendungskomponenten müssen dazu höchstens Metriken bereitstellen. Das Änderungsmanagement entsprechend dem MAPE-K-Modell wird komplett durch die Umgebung gewährleistet und erfordert keine anwendungsspezifische Lösung.
+- *Bezogen auf die Ausführungsumgebung selbst:* Der Kubernetes-Cluster ist hier selbst die Anwendung und passt sich an veränderte Last- oder Fehlersituationen an, indem z. B. über einen Cluster-Autoscaler weitere Knoten hinzugefügt werden, um einer sich verändernden Zahl an Pods Rechnung zu tragen.
+
+Änderungen des Deployment-Modells (Klasse 2) sind beispielsweise erforderlich, falls keine entsprechenden logischen Elemente in der Ausführungsumgebung bereitgestellt werden oder strukturelle Änderungen des Deployments notwendig werden. Dies könnte z. B. die Ausbreitung des Deployments auf mehrere Kubernetes-Cluster sein oder zusätzliche Softwareinstanzen für bestimmte Nutzungsprofile oder neue Nutzergruppen.
 
 Solche Anpassungen sind allerdings nur möglich, wenn sie in der Architektur vorgesehen sind. Für die Ausbreitung auf mehrere Cluster muss die abstrakte Systemarchitektur eine Verteilung der betroffenen Komponenten erlauben, und die konkrete Systemarchitektur muss eine entsprechende Umsetzung vorsehen, etwa eine clusterübergreifende Lastverteilung. Der Anpassungsplan der Self-Adaptation nimmt dann lediglich eine Erweiterung des Deployment-Modells vor. Ein Beispiel dafür ist Gardener, ein Kubernetes-as-a-Service-System (KaaS). Seine Architektur sieht vor, dass Teile seines Deployments auf weitere Cluster (sogenannte Seeds) in beliebigen Regionen und bei unterschiedlichen Hyperscalern ausgedehnt werden können. Die dazu notwendigen Änderungen führt Gardener vollständig selbstständig aus; angestossen wird eine solche Erweiterung heute allerdings meist noch durch eine einfache manuelle Anforderung. Für eine echte Self-Adaptation fehlt im Prinzip nur ein weiterer Controller, der die Erzeugung neuer Seeds bei verändertem Nutzungsprofil auslöst. Self-Adaptation bewegt sich damit immer innerhalb des Möglichkeitsraums, den die Architektur eröffnet.
 
@@ -392,80 +387,79 @@ Solche Anpassungen sind allerdings nur möglich, wenn sie in der Architektur vor
   <img src="../media/patterns.png" style="width:50%" />
   </p>
 
-Der dritte Problembereich bezieht sich auf die architekturellen Muster und ihre Bedeutung in den beiden Architekturbereichen der abstrakten Systemarchitektur und der Softwarearchitektur. Wie wir gesehen haben, lassen sich viele, wenn nicht sogar die meisten der in diesen Bereichen identifizierten Muster als technische Umsetzungen grundsätzlicherer Struktur- und Interaktions-Muster betrachten.
+Der dritte Problembereich bezieht sich auf die architektonischen Muster und ihre Bedeutung in den beiden Architekturbereichen der abstrakten Systemarchitektur und der Softwarearchitektur. Wie wir gesehen haben, lassen sich viele, wenn nicht sogar die meisten der in diesen Bereichen identifizierten Muster als technische Umsetzungen grundsätzlicherer Struktur- und Interaktionsmuster betrachten.
 
 Es bietet sich daher an, diese Muster zunächst unabhängig von den beiden Architekturbereichen zu betrachten und grundsätzlicher zu formulieren. Dies soll hier nur anhand einiger weniger Beispiele erfolgen, um die dahinterstehende Idee zu verdeutlichen.
 
-Das absolute Basis-Muster entsteht direkt aus dem Wunsch der Strukturierung der Funktionalität von Software und Softwaresystemen, um bei nicht trivialen Anwendungen separat handhabbare, kleinere Einheiten mit einem fest umrissenen funktionalen Fokus betrachten zu können.
+Am Anfang steht der Wunsch, die Funktionalität von Software und Softwaresystemen zu strukturieren, um bei nicht trivialen Anwendungen separat handhabbare, kleinere Einheiten mit einem fest umrissenen funktionalen Fokus betrachten zu können.
 
 ### Interaktionsmuster
 
-Eine Separierung bedingt eine (programmatische) Interaktion zwischen den beteiligten Elementen.
+Teilt man Funktionalität auf, müssen die Teile (programmatisch) miteinander interagieren.
   
-Offensichtlich ist hier das Basis-Beauftragungs-Muster (Request-Response/Consumer-Provider). Auch wenn dies trivial erscheint, ist es doch die gemeinsame Basis nahezu aller anderen Muster.
+Naheliegend ist hier das grundlegende Beauftragungsmuster (Request-Response/Consumer-Provider). Auch wenn dies trivial erscheint, ist es doch die gemeinsame Basis nahezu aller anderen Muster.
 
-Hierbei wird eine funktionale Einheit in mehrere Einheiten geteilt, zwischen denen eine Schnittstelle etabliert wird, die die
-   - Funktion,
-   - zu übergebenden Daten,
-   - gelieferten Resultate,
-   - sowie die Vor- und Nachbedingungen, 
-beschreiben.
+Dabei wird zwischen den Einheiten eine Schnittstelle etabliert. Sie beschreibt:
+   - die Funktion,
+   - die zu übergebenden Daten,
+   - die gelieferten Resultate
+   - sowie die Vor- und Nachbedingungen.
 
 Eine solche Interaktion kann in zwei Varianten erfolgen:
-   - synchron: Der Aufrufer wartet, bis das Ergebnis des Aufrufs vorliegt und bekommt direkt die Ergebnisse geliefert.
-   - asynchron: Der Aufrufer setzt einen Aufruf (Request) ab, wartet jedoch nicht auf dessen Erfüllung. Stattdessen wird ein separater Mechanismus zur Synchronisation mit dem Resultat verwendet.
+   - *synchron*: Der Aufrufer wartet, bis das Ergebnis des Aufrufs vorliegt und bekommt direkt die Ergebnisse geliefert.
+   - *asynchron*: Der Aufrufer setzt einen Aufruf (Request) ab, wartet jedoch nicht auf dessen Erfüllung. Stattdessen wird ein separater Mechanismus zur Synchronisation mit dem Resultat verwendet.
 
-Für die Resultat-Synchronisation gibt es wiederum mehrere Muster:
+Für die Resultatsynchronisation gibt es wiederum mehrere Muster:
    - Polling: Der Aufrufer fragt aktiv zu selbstgewählten Zeitpunkten, ob bereits ein Ergebnis vorliegt und ob die Operation abgeschlossen ist.
    - Callback: Bei Abschluss der Operation oder bei Verfügbarkeit von Zwischenresultaten erfolgt ein Callback an eine beim Aufruf mitgeteilte Operation.
 
-Darüber lässt sich das Verhalten von Implementierungen für herkömmliche Prozeduraufrufe, objekt-basierte Methodenaufrufe, Interaktion von Threads oder Coroutinen, aber auch die Beauftragung zwischen verteilten Komponenten, wie Client-Server-Beziehungen, HTTP(S)-Requests (mit oder ohne Callbacks) ableiten und beschreiben.
+Darüber lässt sich das Verhalten von Implementierungen für herkömmliche Prozeduraufrufe, objektbasierte Methodenaufrufe, Interaktion von Threads oder Coroutinen, aber auch die Beauftragung zwischen verteilten Komponenten, wie Client-Server-Beziehungen, HTTP(S)-Requests (mit oder ohne Callbacks) ableiten und beschreiben.
 
 Statt dedizierter Aufrufe kann die Interaktion auch durch die Übertragung eines Datenstroms (Stream)
-erfolgen. Dieser kann strukturiert oder unstrukturiert, unidirektional oder bidirektional sein. Das sendende Element sendet einen Strom von Daten an einen Empfänger, der dort interpretiert und weiterverarbeitet wird, bis der Datenfluss beendet ist.
-Beide Seiten verwenden dabei Beauftragungen zum Senden oder Empfangen von Daten-Häppchen. Umgekehrt kann eine Beauftragung auch über ein Protokoll auf einem Datenstrom als Verbindung zwischen zwei Elementen erfolgen.
+erfolgen. Dieser kann strukturiert oder unstrukturiert, unidirektional oder bidirektional sein. Der Sender schickt einen Datenstrom an einen Empfänger, der ihn interpretiert und weiterverarbeitet, bis der Datenfluss endet.
+Beide Seiten verwenden dabei Beauftragungen zum Senden oder Empfangen von Datenblöcken. Umgekehrt kann eine Beauftragung auch über ein Protokoll auf einem Datenstrom als Verbindung zwischen zwei Elementen erfolgen.
 
 Dabei wird jedoch die Abstraktionsebene gewechselt. Dies zeigt zweierlei:
-- Bei der Beschreibung und Betrachtung solcher Muster muss darauf geachtet werden, nicht verschiedene Abstraktionsebenen oder Detaillierungsgrade zu vermischen, um sauber zwischen Muster und seiner Implementierung zu unterscheiden.
-- Auf verschiedenen Architektur- oder Abstraktions-Ebenen können die Muster gemischt werden. Das gilt insbesondere auch für Systeme und Sub-Systeme.
+- Bei der Beschreibung und Betrachtung solcher Muster muss darauf geachtet werden, nicht verschiedene Abstraktionsebenen oder Detaillierungsgrade zu vermischen, um sauber zwischen einem Muster und seiner Implementierung zu unterscheiden.
+- Auf verschiedenen Architektur- oder Abstraktionsebenen können die Muster gemischt werden. Das gilt insbesondere auch für Systeme und Subsysteme.
 
 ### Strukturelle Muster
 
-Basierend auf den Basis-Interaktionsmustern können weiterführende strukturelle Muster zur Partitionierung von funktionalen Elementen definiert werden.
+Basierend auf den grundlegenden Interaktionsmustern können weiterführende strukturelle Muster zur Partitionierung von funktionalen Elementen definiert werden.
 
 #### Geschichtete Architektur (n-tier)
 
-Architekturelemente werden aufeinander aufbauenden Schichten zugeordnet. Die Beauftragungsrichtung ist dabei auf eine Richtung beschränkt, von der obersten Schicht abwärts bis zur untersten Schicht. Je nach Varianten können parallele Schichten existieren oder Aufrufe Schichten überspringen. 
+Architekturelemente werden aufeinander aufbauenden Schichten zugeordnet. Die Beauftragungsrichtung ist dabei auf eine Richtung beschränkt, von der obersten Schicht abwärts bis zur untersten Schicht. Je nach Variante können parallele Schichten existieren oder Aufrufe Schichten überspringen. 
 
-Im Bereich der abstrakten Systemarchitektur dienen als Elemente autonom agierende Komponenten, die als verschiedene Prozesse auch auf unterschiedliche Rechner verteilt werden können. Dabei werden IPC-Mechanismen oder Netzwerk-Protokolle verwendet. Am bekanntesten dürfte hier die 3-Tier-Architektur sein, bei der zwischen Präsentations-Ebene (UI), Applikation und Datenbank unterschieden wird.
+Im Bereich der abstrakten Systemarchitektur dienen als Elemente autonom agierende Komponenten, die als verschiedene Prozesse auch auf unterschiedliche Rechner verteilt werden können. Dabei werden IPC-Mechanismen oder Netzwerkprotokolle verwendet. Am bekanntesten dürfte hier die 3-Tier-Architektur sein, bei der zwischen Präsentationsebene (UI), Applikation und Datenbank unterschieden wird.
 
-Im Bereich der Softwarearchitektur werden Softwaremodule oder Klassen derartigen Schichten zugeordnet, die die Aufruf-Richtung (Funktionen/Module) beschränken. Es kann sich aber auch analog zur abstrakten Systemarchitektur um parallele Ausführungseinheiten handeln (z. B. Threads, Go-Routinen), die über Kanäle (Channels) oder ähnliche Mechanismen programmintern interagieren.
+Im Bereich der Softwarearchitektur werden Softwaremodule oder Klassen derartigen Schichten zugeordnet, die die Aufrufrichtung (Funktionen/Module) beschränken. Es kann sich aber auch analog zur abstrakten Systemarchitektur um parallele Ausführungseinheiten handeln (z. B. Threads, Go-Routinen), die über Kanäle (Channels) oder ähnliche Mechanismen programmintern interagieren.
 
 #### Pipeline-Muster
 
-Hierbei durchlaufen sukzessive Daten eine Folge von Verarbeitungseinheiten, um zu einem finalen Ergebnis zu kommen.
+Hierbei durchlaufen Daten nacheinander eine Folge von Verarbeitungseinheiten, um zu einem finalen Ergebnis zu kommen.
 
-Dies ist ein typisches Muster im Bereich der abstrakten Systemarchitektur, bei der autonome Komponenten über Datenströme miteinander verbunden werden. Die Eingangs-Daten werden durch alle Verarbeitungsschritte geleitet, dabei können Daten modifiziert, zusätzlich generiert oder gefiltert werden.
+Dies ist ein typisches Muster im Bereich der abstrakten Systemarchitektur, bei der autonome Komponenten über Datenströme miteinander verbunden werden. Die Eingangsdaten werden durch alle Verarbeitungsschritte geleitet, dabei können Daten modifiziert, zusätzlich generiert oder gefiltert werden.
 
-Aber auch im Bereich der Softwarearchitektur können analoge Szenarien gefunden werden. Ein typisches Beispiel ist eine Schleife über Eingangsdaten, die an eine geschachtelte Aufrufkette von Verarbeitungs-Funktionen übergeben werden. Dabei dienen Resultate eines oberen Schritts als Argumente für den jeweils folgenden Verarbeitungsschritt.
+Aber auch im Bereich der Softwarearchitektur können analoge Szenarien gefunden werden. Ein typisches Beispiel ist eine Schleife über Eingangsdaten, die an eine geschachtelte Aufrufkette von Verarbeitungsfunktionen übergeben werden. Dabei dienen Resultate eines vorherigen Schritts als Argumente für den jeweils folgenden Verarbeitungsschritt.
 
 #### Schwarzes-Brett-Muster
 
 Hierbei dient ein zentrales Element (das schwarze Brett, z. B. eine Datenbank) als Datenquelle für mehrere unabhängige Verarbeitungseinheiten. Informationen werden über die Veränderung eines gemeinsam genutzten Zustandsmodells in der Datenquelle ausgetauscht.
 
-Im Bereich der abstrakten Systemarchitektur kann es z. B. als eine gemeinsame Datenbank, genutzt durch autonome typ- oder funktionsspezifische Verarbeitungskomponenten, umgesetzt werden. Als Beispiel kann hier die Kubernetes-Controller-APIServer-Architektur zur Umsetzung eines deklarativen Provisionierungs-Systems dienen.
+Im Bereich der abstrakten Systemarchitektur kann es z. B. als eine gemeinsame Datenbank, genutzt durch autonome typ- oder funktionsspezifische Verarbeitungskomponenten, umgesetzt werden. Als Beispiel kann hier die Kubernetes-Controller-APIServer-Architektur zur Umsetzung eines deklarativen Provisionierungssystems dienen.
 
-In der Softwarearchitektur handelt es sich üblicherweise um gemeinsam genutzte Speicherbereiche oder Objekt-Modelle.
+In der Softwarearchitektur handelt es sich üblicherweise um gemeinsam genutzte Speicherbereiche oder Objektmodelle.
 
-Strukturell handelt es sich damit im Prinzip um eine spezielle Ausprägung des Schichten-Musters mit nur zwei Schichten: Die Verarbeitungseinheiten bilden die obere, die gemeinsame Datenquelle die untere Schicht, und Aufrufe erfolgen nur von oben nach unten. Betrachtet man dagegen die Anordnung der Elemente, gruppieren sich diese sternförmig um das zentrale Element. Damit bildet das Muster den Übergang zur Stern-Architektur.
+Strukturell handelt es sich damit im Prinzip um eine spezielle Ausprägung des Schichtenmusters mit nur zwei Schichten: Die Verarbeitungseinheiten bilden die obere, die gemeinsame Datenquelle die untere Schicht, und Aufrufe erfolgen nur von oben nach unten. Betrachtet man dagegen die Anordnung der Elemente, gruppieren sich diese sternförmig um das zentrale Element. Damit bildet das Muster den Übergang zur Sternarchitektur.
 
-#### Stern-Architektur oder Hub-and-Spoke
+#### Sternarchitektur oder Hub-and-Spoke
 
 Wie beim Schwarzes-Brett-Muster ordnen sich mehrere Elemente um ein zentrales Element an, das nun allerdings als zentraler Vermittler und nicht nur als reiner Datenspeicher fungiert. Daten und Aufträge können über das zentrale Element an andere verbundene Elemente weitergeleitet werden.
 
-In der abstrakten Systemarchitektur entspricht das beispielsweise einer zentralen Vermittlungskomponente, etwa einem Message-Router oder API-Gateway. In Ausführungsumgebungen findet sich das Muster z. B. als Stern-Topologie von Netzwerken wieder.
+In der abstrakten Systemarchitektur entspricht das beispielsweise einer zentralen Vermittlungskomponente, etwa einem Message-Router oder API-Gateway. In Ausführungsumgebungen findet sich das Muster z. B. als Sterntopologie von Netzwerken wieder.
 
-Im Bereich der Softwarearchitektur fallen z. B. Plugin-Modelle unter dieses Muster, bei denen ein zentraler stabiler funktionaler Kern durch Plugins oder die Implementierung von Erweiterungs-Punkten (statisch oder dynamisch) ergänzt werden kann. 
+Im Bereich der Softwarearchitektur fallen z. B. Plugin-Modelle unter dieses Muster, bei denen ein zentraler stabiler funktionaler Kern durch Plugins oder die Implementierung von Erweiterungspunkten (statisch oder dynamisch) ergänzt werden kann. 
 
 #### Event-Bus / Publish-Subscribe
 
@@ -473,22 +467,22 @@ Eine spezialisierte Variante der Sternarchitektur ist ein Event-Bus. Hier reduzi
 
 In der abstrakten Systemarchitektur findet sich der Event-Bus als autonome zentrale Komponente wieder, wie z. B. Redis Pub/Sub oder RabbitMQ, an der sich andere Komponenten registrieren können, um Events zu senden und zu empfangen.
 
-Ein typisches Beispiel ist die Registrierung von Callbacks für spezifische Ereignisse, entweder zentral oder dezentral direkt an Modulen oder Objekten, wie sie gerne in UI-Frameworks wie Java Swing verwendet werden.
+Ein typisches Beispiel ist die Registrierung von Callbacks für spezifische Ereignisse, entweder zentral oder dezentral direkt an Modulen oder Objekten, wie sie häufig in UI-Frameworks wie Java Swing verwendet werden.
 
 #### Objekttyp-basierte Architektur
 
-Die Strukturierung der Elemente orientiert sich in diesem Muster an klar zu separierenden funktionalen Einheiten und fasst Operationen und Daten unter einem gemeinsamen Dach zusammen. Die Elemente repräsentieren damit bestimmte Typen oder Typ-Gruppen von durch das System verwendeten Objekten und behandeln jeweils alle Objekte ihres Typs. Auf Systemebene ist das Prinzip auch als ressourcen-orientierte Architektur bekannt.
+In diesem Muster werden die Elemente nach klar abgrenzbaren funktionalen Einheiten gegliedert; jedes Element fasst Operationen und Daten unter einem gemeinsamen Dach zusammen. Die Elemente repräsentieren damit bestimmte Typen oder Typgruppen von durch das System verwendeten Objekten und behandeln jeweils alle Objekte ihres Typs. Auf Systemebene ist das Prinzip auch als ressourcenorientierte Architektur bekannt.
 
 Das Muster liegt dem Domain-Driven Design zugrunde, wie es aus der Softwarearchitektur bekannt ist, lässt sich jedoch auch auf die abstrakte Systemarchitektur anwenden.
 
-In der abstrakten Systemarchitektur entspricht es der Micro-Service-Architektur, bei der ein System nach funktionalen Einheiten strukturiert wird und jeder Service die entsprechenden Operationen mit den dazu notwendigen spezifischen Zuständen (Daten) kapselt. Damit löst sich auch die eingangs festgestellte doppelte Zuordnung auf: Ein Microservice ist als deploybare Einheit Element der abstrakten Systemarchitektur, während seine innere Struktur Gegenstand der Softwarearchitektur ist. Der Zuschnitt der Services orientiert sich dabei häufig an den *Bounded Contexts* des Domain-Driven Design. In spezielleren Fällen können die Daten auch ausgelagert werden (z. B. nach dem Schwarzes-Brett-Muster).
+In der abstrakten Systemarchitektur entspricht es der Microservice-Architektur, bei der ein System nach funktionalen Einheiten strukturiert wird und jeder Service die entsprechenden Operationen mit den dazu notwendigen spezifischen Zuständen (Daten) kapselt. Damit löst sich auch die eingangs festgestellte doppelte Zuordnung auf: Ein Microservice ist als deploybare Einheit Element der abstrakten Systemarchitektur, während seine innere Struktur Gegenstand der Softwarearchitektur ist. Der Zuschnitt der Services orientiert sich dabei häufig an den *Bounded Contexts* des Domain-Driven Design. In spezielleren Fällen können die Daten auch ausgelagert werden (z. B. nach dem Schwarzes-Brett-Muster).
 
-In der Softwarearchitektur entspricht es einem objekt-basierten oder -orientierten Design, etwa mit Entitäten und Aggregaten im Sinne des Domain-Driven Design.
+In der Softwarearchitektur entspricht es einem objektbasierten oder -orientierten Design, etwa mit Entitäten und Aggregaten im Sinne des Domain-Driven Design.
 
 #### Kombinatorik
 
-Solche Muster treten häufig in Kombinationen auf, sowohl auf unterschiedlichen Granularitäts-Ebenen als auch auf der gleichen. So dient z. B. der Kubernetes-API-Server sowohl dem Zugriff auf die gemeinsame Datenbasis (Data Plane) als auch der Registrierung der Controller für Zustandsänderungen an dieser Datenbasis. Dabei unterscheiden wir zwischen der *Data Plane* als Datenhaltung, der *Control Plane* als Gesamtheit der Controller und der *Work Plane* als der durch die Control Plane aufgebauten Umgebung. Das weicht bewusst von der in Kubernetes üblichen Zweiteilung ab, in der API-Server und Datenhaltung zur Control Plane zählen.
-Der API-Server setzt also sowohl das Schwarze-Brett-Muster als auch das Event-Bus-Muster um, indem er selbst als Lieferant von Ereignissen dient.
+Solche Muster treten häufig in Kombinationen auf, sowohl auf unterschiedlichen Granularitätsebenen als auch auf der gleichen. So dient z. B. der Kubernetes-API-Server sowohl dem Zugriff auf die gemeinsame Datenbasis (Data Plane) als auch der Registrierung der Controller für Zustandsänderungen an dieser Datenbasis. Dabei unterscheiden wir zwischen der *Data Plane* als Datenhaltung, der *Control Plane* als Gesamtheit der Controller und der *Work Plane* als der durch die Control Plane aufgebauten Umgebung. Das weicht bewusst von der in Kubernetes üblichen Zweiteilung ab, in der API-Server und Datenhaltung zur Control Plane zählen.
+Der API-Server setzt also sowohl das Schwarzes-Brett-Muster als auch das Event-Bus-Muster um, indem er selbst als Lieferant von Ereignissen dient.
 
 ### Replikationsmuster
 
@@ -497,7 +491,7 @@ Es kann jedoch auch eine Verteilung der Daten vorgenommen werden (horizontal dis
 Dabei werden die Daten, die zu einer funktionalen Komponente gehören, auf mehrere Instanzen dieser
 Komponente verteilt.
 
-Als Randfälle kann es sich dabei auch um reine Daten-Lieferanten handeln oder um rein funktionale Einheiten.
+Randfälle sind reine Datenlieferanten und rein funktionale Einheiten ohne eigene Daten.
 
 Generell werden dabei die entsprechenden Komponenten horizontal skaliert, um den Durchsatz der Auftragsbearbeitung zu erhöhen oder den Disk/Memory-Fussabdruck einer einzelnen Instanz zu verringern. 
 
@@ -511,9 +505,9 @@ Dazu ergeben sich verschiedene Szenarien:
 
 - **Skalierung rein funktionaler Komponenten**
 
-  Hält eine Komponente keine zu persistierenden Daten, kann eine beliebige Instanz der gleichen Komponenten jeden Auftrag/Aufruf bearbeiten. Aufrufe können von nutzenden Komponenten an potenziell jede Instanz gerichtet werden.
+  Hält eine Komponente keine zu persistierenden Daten, kann eine beliebige Instanz derselben Komponente jeden Auftrag/Aufruf bearbeiten. Aufrufe können von nutzenden Komponenten an potenziell jede Instanz gerichtet werden.
 
-  Um transparent für den Aufrufer zu bleiben, kann dies durch einen Load-Balancer erfolgen. Werden auch die Aufrufer horizontal skaliert, können stattdessen auch lokale Cluster mit einer festen Benutzungsbeziehung verwendet werden oder beliebige Kombinationen daraus.
+  Um transparent für den Aufrufer zu bleiben, kann dies durch einen Load-Balancer erfolgen. Werden auch die Aufrufer horizontal skaliert, kann man stattdessen jeder Aufrufer-Instanz feste Instanzen zuordnen (lokale Gruppen mit fester Nutzungsbeziehung) oder beliebige Kombinationen daraus verwenden.
 
 
   <p align="center">
@@ -525,7 +519,7 @@ Dazu ergeben sich verschiedene Szenarien:
 
 - **Zustandsbehaftete Komponenten**
 
-  Soll eine Komponente skaliert werden, die selbst eigene Daten hält, die nicht nur eine instanzlokale Bedeutung haben (wie z. B. Metriken), bestehen prinzipiell zwei Muster, die Daten auf die Instanzen zu verteilen, sowie als dritte Möglichkeit deren Auslagerung. In den ersten beiden Fällen wird im Gegensatz zu rein funktionalen Komponenten typischerweise eine Interaktion zwischen den Instanzen notwendig.
+  Soll eine Komponente skaliert werden, die eigene Daten mit Bedeutung über die einzelne Instanz hinaus hält (anders als z. B. Metriken), gibt es zwei grundsätzliche Muster, diese Daten auf die Instanzen zu verteilen. Die dritte Möglichkeit ist, sie auszulagern. In den ersten beiden Fällen wird im Gegensatz zu rein funktionalen Komponenten typischerweise eine Interaktion zwischen den Instanzen notwendig.
 
   Hierbei sind sowohl Komponenten, die Funktionen und Daten kombinieren, als auch reine Datenhaltungskomponenten (z. B. etcd) möglich. Im zweiten Fall reduziert sich die API der Komponente auf das Management von Daten. 
 
@@ -535,7 +529,7 @@ Dazu ergeben sich verschiedene Szenarien:
 
   - **Verteilung der Daten**
 
-    Jede Instanz enthält nur einen definierten Teil der Daten. Werden Daten aus anderen Instanzen benötigt, müssen diese von anderen Instanzen beschafft werden. Das geschieht üblicherweise über Peer-to-Peer-Architekturen, z. B. über index-basierte Architekturen, Hyper-Cube-Architekturen oder ring-basierte Systeme wie Chord.
+    Jede Instanz enthält nur einen definierten Teil der Daten. Benötigt eine Instanz Daten anderer Instanzen, muss sie diese dort beschaffen. Das geschieht üblicherweise über Peer-to-Peer-Architekturen, z. B. über indexbasierte Architekturen, Hyper-Cube-Architekturen oder ringbasierte Systeme wie Chord.
 
   - **Auslagerung der Daten**
 
@@ -543,11 +537,11 @@ Dazu ergeben sich verschiedene Szenarien:
 
 #### Session-basierte Beauftragung
 
-Nicht nur die der Komponente zugrundeliegende Datenhaltung ist als Zustand einer Instanz zu betrachten. Auch Folgen von Beauftragungen können einen temporären Zustand benötigen, der zwar weder als Systemzustand persistiert werden muss noch mit anderen derartigen Folgen geteilt wird, aber als Zwischenspeicher für den gemeinsamen Zustand einer Folge von Aufträgen von einem Auftragnehmer benötigt wird. Dies wird typischerweise als Session bezeichnet.
+Nicht nur die der Komponente zugrundeliegende Datenhaltung ist als Zustand einer Instanz zu betrachten. Auch eine Folge von Aufträgen kann einen temporären Zustand benötigen. Er muss weder als Systemzustand persistiert noch mit anderen Folgen geteilt werden, dient dem Auftragnehmer aber als Zwischenspeicher für die zusammengehörigen Aufträge. Ein solcher Zustand wird typischerweise als Session bezeichnet.
 
 Für eine solche session-basierte Komponente muss gewährleistet werden, dass die verarbeitende Instanz Zugriff auf den Session-Zustand hat. Das kann über unterschiedliche Mechanismen erfolgen:
-- *Der Session-Zustand wird als Teil des Komponenten-Zustands betrachtet und z. B. über eine Session-Id oder eine User-Identität identifiziert.*
-  Eine Session-Id ist nur sinnvoll, falls eine Session im Falle eines Abbruchs durch den Verwender wieder fortgesetzt werden kann und/oder ein Session-Timeout verwendet wird, um verwaiste Sessions aus dem Komponenten-Zustand wieder entfernen zu können. Die Verwendung von statischen Keys, wie z. B. einer User-Identität, knüpft die Session hingegen an einen externen Lebenszyklus.
+- *Der Session-Zustand wird als Teil des Komponentenzustands betrachtet und z. B. über eine Session-Id oder eine User-Identität identifiziert.*
+  Eine Session-Id ist nur sinnvoll, falls eine Session im Falle eines Abbruchs durch den Nutzer wieder fortgesetzt werden kann und/oder ein Session-Timeout verwendet wird, um verwaiste Sessions aus dem Komponentenzustand wieder entfernen zu können. Die Verwendung von statischen Keys, wie z. B. einer User-Identität, knüpft die Session hingegen an einen externen Lebenszyklus.
 - *Der Session-Zustand wird beim Auftraggeber gehalten.*
   Er wird jeder Beauftragung mitgegeben und das Ergebnis einer Operation liefert den neuen Zustand oder eine Zustandsänderung. (Im Falle von Web-UIs kann dies z. B. über Cookies oder URL-Parameter erfolgen.) Damit kann jeder Auftrag wieder frei über verfügbare Instanzen verteilt werden.
 - *Der Session-Zustand wird in einer Instanz gehalten.*
@@ -555,32 +549,32 @@ Für eine solche session-basierte Komponente muss gewährleistet werden, dass di
   - *Verbindungsorientierte Session.*
     Beauftragungen im Rahmen einer Session werden über eine stehende Verbindung zwischen den beteiligten Parteien abgewickelt. Ein Abbruch dieser Verbindung muss erkannt werden, um den Zustand wieder entfernen zu können.
   - *Erhalten der Zuordnung zwischen Auftraggeber und ausführender Instanz durch die Lastverteilung.*
-    Ein Auftraggeber wird durch eine Id identifiziert, die von der Lastverteilung verwendet wird, um Folge-Aufträge an die gleiche Instanz weiterzuleiten. Auch hierbei wird ein Session-Timeout benötigt, damit die Instanz in der Lage ist, verwaiste Sessions wieder zu entfernen. Bei Load-Balancern heisst dieses Verhalten typischerweise Stickiness bzw. Session-Affinität; die Zuordnung erfolgt z. B. über die Quell-IP-Adresse oder ein Cookie. In Kubernetes lässt sich das für *Services* konfigurieren, für *Ingress*-Ressourcen abhängig vom verwendeten Ingress-Controller.
+    Ein Auftraggeber wird durch eine Id identifiziert, die von der Lastverteilung verwendet wird, um Folgeaufträge an die gleiche Instanz weiterzuleiten. Auch hierbei wird ein Session-Timeout benötigt, damit die Instanz in der Lage ist, verwaiste Sessions wieder zu entfernen. Bei Load-Balancern heisst dieses Verhalten typischerweise Stickiness bzw. Session-Affinität; die Zuordnung erfolgt z. B. über die Quell-IP-Adresse oder ein Cookie. In Kubernetes lässt sich das für *Services* konfigurieren, für *Ingress*-Ressourcen abhängig vom verwendeten Ingress-Controller.
     
 #### Caching
 
 Neben diesen Mustern können die skalierten Instanzen auch lokale Caches unterhalten.
 Hierbei müssen Mechanismen zur Cache-Konsistenz eingesetzt werden. 
 
-Da typischerweise nicht alle Instanzen alle Daten benötigen, können benötigte Teile angefordert werden und mit einem Event-Bus-Muster Änderungen an diesen Daten eingearbeitet werden. 
+Da typischerweise nicht alle Instanzen alle Daten benötigen, fordert jede Instanz nur die benötigten Teile an und hält sie über ein Event-Bus-Muster aktuell. 
 
 ### Abbildung
 
-Diese generellen Muster werden dann spezifisch in den jeweiligen Architekturbereichen umgesetzt.
-Dazu werden spezielle Kommunikations-Mechanismen und Verteilungs-Szenarien verwendet.
-Damit ergeben sich spezifische Muster-Abbildungen für die Bereiche. Für unterschiedliche Szenarien
+Diese grundlegenden Muster werden dann spezifisch in den jeweiligen Architekturbereichen umgesetzt.
+Dazu werden spezielle Kommunikationsmechanismen und Verteilungsszenarien verwendet.
+Damit ergeben sich spezifische Musterabbildungen für die Bereiche. Für unterschiedliche Szenarien
 können sich dabei durchaus unterschiedliche Umsetzungen des gleichen Musters ergeben, deren grundsätzliches Verhalten sich jedoch immer durch die zugrundeliegenden Muster beschreiben lässt.
 
 ## Fazit
 
-Eine klare Trennung von Verantwortungsbereichen, wie sie die Zuordnung der Modelle zu Entwicklung und Betrieb zeigt, kann verwendet werden, um auch den Architekturbegriff entsprechend zu strukturieren.
+Eine klare Trennung von Verantwortungsbereichen, wie sie die Zuordnung der Modelle zu Entwicklung und Betrieb zeigt, lässt sich auch auf den Architekturbegriff übertragen.
 Durch die Unterscheidung zwischen abstrakter und konkreter Systemarchitektur ist es möglich, die verschiedenen Domänen der Systemarchitektur sauber zu trennen.
-Dabei wird auch die Installation von Software auf konkreten Ausführungsumgebungen separat beschreibbar und ermöglicht für eine abstrakte Systemarchitektur, die die Möglichkeiten eines Softwaresystems beschreibt, die Modellierung verschiedener konkreter Systemarchitekturen für unterschiedliche Ausführungsumgebungen.
-Das Deployment-Modell beschreibt schliesslich die Instanziierung einer konkreten Systemarchitektur in einer konkreten Ausführungsumgebung. Die Übergänge zwischen diesen Ebenen bilden Sollbruchstellen, an denen die Verantwortung je nach Szenario zwischen Hersteller, Plattform-Team und Betreiber wechseln kann.
+Zu einer abstrakten Systemarchitektur, die die Möglichkeiten eines Softwaresystems beschreibt, lassen sich so verschiedene konkrete Systemarchitekturen für unterschiedliche Typen von Ausführungsumgebungen modellieren.
+Das Deployment-Modell beschreibt schliesslich die Instanziierung einer konkreten Systemarchitektur in einer konkreten Ausführungsumgebung, das Runtime-Komponenten-Modell den daraus entstehenden, beobachtbaren Laufzeitzustand. Die Übergänge zwischen diesen Ebenen bilden Sollbruchstellen, an denen die Verantwortung je nach Szenario zwischen Hersteller, Plattform-Team und Betreiber wechseln kann.
 
 Die wichtigste Wirkung dieser Gliederung ist jedoch begrifflicher Natur: Sie gibt den beteiligten Parteien eine gemeinsame Sprache. Erst wenn die Bereiche benannt und mit einer definierten Bedeutung versehen sind, lässt sich überhaupt über sie reden. Nur dann lassen sich Zuständigkeiten zuordnen und die Sollbruchstellen als Schnittstellen zwischen den Parteien explizit ausprägen und verhandeln. Ohne diese begriffliche Trennung wäre all das nicht möglich.
 
-Durch die Beschreibung von generellen Architekturmustern werden die Gemeinsamkeiten zwischen System- und Softwarearchitektur und deren Verhalten hervorgehoben. Die Muster werden wiederverwendbar und übertragbar. Ausserdem kann klar zwischen Implementierungsvarianten und den zugrundeliegenden Mustern unterschieden werden.
+Die Beschreibung grundlegender Architekturmuster macht die Gemeinsamkeiten von System- und Softwarearchitektur sichtbar. Die Muster werden wiederverwendbar und übertragbar. Ausserdem kann klar zwischen Implementierungsvarianten und den zugrundeliegenden Mustern unterschieden werden.
 
 
 
