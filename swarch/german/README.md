@@ -576,6 +576,106 @@ Die wichtigste Wirkung dieser Gliederung ist jedoch begrifflicher Natur: Sie gib
 
 Die Beschreibung grundlegender Architekturmuster macht die Gemeinsamkeiten von System- und Softwarearchitektur sichtbar. Die Muster werden wiederverwendbar und übertragbar. Ausserdem kann klar zwischen Implementierungsvarianten und den zugrundeliegenden Mustern unterschieden werden.
 
+## Anhang A: Glossar
+
+**Abbildung.** Überführung der Elemente der abstrakten Systemarchitektur in Elementkombinationen eines bestimmten Typs von Ausführungsumgebung. Ihr Ergebnis ist eine konkrete Systemarchitektur.
+
+**Abstrakte Systemarchitektur.** Gliederung der Software in autonome, deploybare Softwarekomponenten mit ihren Fähigkeiten und den Regeln, die für ihre Instanziierung gelten, unabhängig von einer Ausführungsumgebung. Sie beschreibt die Komponenten nach aussen und bildet die explizite Schnittstelle zur konkreten Systemarchitektur.
+
+**Ausführungsumgebung.** Menge aller technischen und logischen Elemente und deren Provisionierungsschnittstelle, die beim Deployment eines Softwaresystems genutzt werden können, um die Software in konkrete Instanzen auf dieser Umgebung zu überführen, z. B. dedizierte Rechner, ein IaaS-Provider oder Kubernetes. Ausführungsumgebungen können ineinander geschachtelt sein.
+
+**Data Plane, Control Plane, Work Plane.** Unterscheidung zwischen der Datenhaltung (Data Plane), der Gesamtheit der Controller (Control Plane) und der durch die Control Plane aufgebauten Umgebung (Work Plane). Sie weicht bewusst von der in Kubernetes üblichen Zweiteilung ab.
+
+**Deployment-Modell.** Instanziierung einer konkreten Systemarchitektur auf einer bestimmten Instanz des Typs von Ausführungsumgebung, für den die Architektur entworfen wurde. Es ist kein Architekturmodell.
+
+**Grundlegendes Architekturmuster.** Muster, das unabhängig vom Architekturbereich beschrieben wird und sich sowohl in der abstrakten Systemarchitektur als auch in der Softwarearchitektur umsetzen lässt, z. B. das Schichten-, Pipeline- oder Schwarzes-Brett-Muster.
+
+**Instanziierung.** Überführung einer konkreten Systemarchitektur in Elemente einer bestimmten Instanz einer Ausführungsumgebung. Ihr Ergebnis ist ein Deployment-Modell.
+
+**Interpretationsebene.** Ebene, auf der ein Begriff verwendet wird: zur Bezeichnung eines Typs bzw. einer Klasse beliebig instanziierbarer Elemente (Typ-Ebene), zur Bezeichnung konkreter Instanzen (Instanzebene) oder hybrid für eine im Prinzip beliebige Instanz innerhalb eines Systems.
+
+**Konkrete Systemarchitektur.** Ergebnis der Abbildung der abstrakten Systemarchitektur auf die Elementtypen eines bestimmten Typs von Ausführungsumgebung. Sie beschreibt, wie das System auf diesem Typ von Ausführungsumgebung deployt werden kann, und ist gewissermassen eine Instanz der abstrakten Systemarchitektur für diesen Typ.
+
+**Logische Elemente.** Künstliche Deployment-Konstrukte, die die Ausführungsumgebung selbstständig auf andere logische und letztlich technische Elemente abbildet, z. B. ein Kubernetes-*Deployment*, aus dem *Pods* entstehen.
+
+**Möglichkeitsraum.** Menge der konkreten Systemarchitekturen, die eine abstrakte Systemarchitektur zulässt. Self-Adaptation bewegt sich immer innerhalb dieses Raums.
+
+**Runtime-Komponenten-Modell.** Vollständige Menge der Elemente einer Ausführungsumgebung (Instanz), die zu einem bestimmten Zeitpunkt zu einem Softwaresystem gehören, mit ihren Beziehungen zueinander und zu den Elementen des Deployment-Modells. Es wird nicht entworfen, sondern kann nur beobachtet werden.
+
+**Self-Adaptation.** Selbstständige Anpassung eines laufenden Systems an veränderte Bedingungen. Unterschieden werden drei Klassen: Anpassung der Anwendung, Änderung des Deployment-Modells und Änderung des Runtime-Komponenten-Modells.
+
+**Softwarearchitektur.** Beschreibung der inneren Struktur der Softwarekomponenten, also wie Code-Bestandteile wie Funktionen, Module oder Klassen zu Software bzw. Softwarekomponenten zusammengesetzt werden.
+
+**Sollbruchstelle.** Übergang zwischen zwei Modellen, an dem die Verantwortung von einer Partei auf eine andere übergehen kann. Sie ist zugleich die Schnittstelle, an der Anforderungen zwischen den Parteien verhandelt werden, und trägt nur, wenn sie explizit ausgeprägt ist.
+
+**Technische Elemente.** Direkte technische Elemente zur Ausführung von Systemoperationen und Funktionen, z. B. IP-Adressen, VMs, Container, Prozesse,  Load-Balancer oder Netzwerke.
+
+## Anhang B: Verwandte Ansätze
+
+Einzelne Aspekte der hier beschriebenen Gliederung finden sich auch in anderen Arbeiten und Spezifikationen. Sie behandeln jedoch jeweils nur einen Teil der Fragestellung. (Ergebnis einer Suche mit Anthropic Claude)
+
+**Klassische Architektursichten.** Die *Physical View* im 4+1-Sichtenmodell von Kruchten beschreibt die Abbildung der Software auf die Hardware und entspricht damit dem herkömmlichen, ungeteilten Begriff der Systemarchitektur, wie er in den Problembereichen beschrieben wurde. Die Verteilungssicht in arc42 beschreibt die technische Infrastruktur und die Abbildung der Bausteine darauf; bei mehreren Umgebungen (z. B. Entwicklung, Test, Produktion) soll sie für jede Umgebung erstellt werden. C4 unterscheidet in seinen Deployment-Diagrammen ausdrücklich zwischen den Elementen des statischen Modells und deren Instanzen (*software system instances*, *container instances*) in einer bestimmten Umgebung. Beide beschreiben damit im Kern das, was hier Deployment-Modell heisst. Eine von der Ausführungsumgebung unabhängige abstrakte Systemarchitektur und eine konkrete Systemarchitektur für einen Typ von Ausführungsumgebung sehen sie nicht als eigenständige Modelle vor.
+
+**Model Driven Architecture (MDA).** Die OMG unterscheidet zwischen einem plattformunabhängigen Modell (PIM) und plattformspezifischen Modellen (PSM), die durch eine Abbildung aus dem PIM entstehen. Strukturell entspricht das dem Verhältnis von abstrakter und konkreter Systemarchitektur. MDA zielt allerdings auf die Erzeugung von Implementierungen für Middleware-Plattformen und nicht auf das Deployment auf Ausführungsumgebungen oder die Zuordnung von Verantwortungsbereichen.
+
+**TOSCA.** Die OASIS-Spezifikation TOSCA unterscheidet Node Types, Topology Templates und das Instance Model eines laufenden Services. Das entspricht weitgehend der Abfolge von Elementtypen einer Ausführungsumgebung, konkreter Systemarchitektur bzw. Deployment-Modell und Runtime-Komponenten-Modell. TOSCA versteht sich ausdrücklich als technologie- und herstellerneutrale Sprache. Über abstrakte Node Templates, die der Orchestrator erst beim Deployment durch konkrete Umsetzungen ersetzt, lässt sich auch eine von der konkreten Plattform unabhängige Ebene beschreiben. Im Vordergrund steht aber die Topologie eines Services, nicht die Fähigkeiten und Beschränkungen der Komponenten im Sinne der abstrakten Systemarchitektur.
+
+**Essential Deployment Metamodel (EDMM).** Das an der Universität Stuttgart aus der Analyse von 13 Deployment-Technologien abgeleitete EDMM beschreibt Deployments unabhängig von einer bestimmten Deployment-Technologie und lässt sich in konkrete Technologien wie Terraform, Ansible oder Kubernetes überführen. Es abstrahiert damit vom Werkzeug, mit dem eine Installation umgesetzt wird, nicht aber vom Typ der Ausführungsumgebung: Ein EDMM-Modell beschreibt weiterhin konkrete Komponenten wie VMs eines bestimmten Anbieters oder einen bestimmten Datenbankdienst. Es entspricht damit eher einer werkzeugneutral formulierten konkreten Systemarchitektur.
+
+**Open Application Model (OAM) und Score.** OAM trennt *Components*, die von der Entwicklung bereitgestellt werden, von *Traits* wie Autoscaling, Upgrade-Strategien oder Ingress-Routing, die laut Spezifikation Belange des Betriebs (*operator concerns*) darstellen und von der Rolle des Application Operators ergänzt werden. Die Referenzimplementierung ist KubeVela. Score, ein Sandbox-Projekt der CNCF, zieht eine ähnliche Grenze zwischen der vom Entwickler verantworteten, umgebungsunabhängigen Beschreibung eines Workloads und der umgebungsspezifischen Umsetzung durch die Plattform; die Spezifikation versteht sich ausdrücklich als Vertrag zwischen Entwicklung und Betrieb. Beide setzen damit die Idee der Sollbruchstelle als Spezifikationsformat um; die Workload-Beschreibung wirkt gewissermassen als Vertrag zwischen Entwicklung und Plattform-Team.
+
+**Models@run.time.** Diese Forschungsrichtung versteht ein Laufzeitmodell als kausal verbundene Selbstrepräsentation eines laufenden Systems, die dessen Struktur, Verhalten oder Ziele abbildet und zur Laufzeit manipuliert werden kann; sie dient als Grundlage für Self-Adaptation im Sinne von MAPE-K. Im Vordergrund stehen dabei häufig Verhaltensmodelle, etwa Markov-Ketten oder Warteschlangenmodelle zur Bewertung und Vorhersage von Qualitätseigenschaften. Das Runtime-Komponenten-Modell ist dagegen ein rein strukturelles, beobachtetes Modell der tatsächlich vorhandenen Elemente. Es berührt sich am ehesten mit architekturbasierten Ansätzen der Self-Adaptation wie Rainbow, die ein Architekturmodell des laufenden Systems als Grundlage für Anpassungen verwenden.
+
+**Muster.** Dass sich Architektur- und Entwurfsmuster vor allem in der Granularität ihrer Elemente unterscheiden, wird in der Literatur häufig festgestellt. Eine systematische Rückführung auf gemeinsame grundlegende Muster, wie sie hier skizziert wird, ist dagegen wenig verbreitet.
+
+Gegenüber diesen Ansätzen liegt der Schwerpunkt dieses Artikels auf drei Punkten: der Herleitung der Gliederung aus dem Typ/Instanz-Dilemma des Systemarchitekturbegriffs, der variablen Zuordnung der Modelle zu unterschiedlichen Parteien über explizite Sollbruchstellen und der Bedeutung der begrifflichen Trennung als gemeinsame Sprache. Die genannten Spezifikationen lassen sich in diesem Rahmen als konkrete Ausprägungen einzelner Ebenen oder Übergänge einordnen.
+
+### Quellen
+
+- P. Kruchten: [The 4+1 View Model of Architecture](https://www.ics.uci.edu/~michele/Teaching/INF117-S08/Krutchten%204+1View%20SWArch.pdf), IEEE Software 12(6), 1995
+- [arc42](https://arc42.org/) und [C4 Model](https://c4model.com/)
+- OMG: [Model Driven Architecture (MDA)](https://www.omg.org/mda/specs.htm)
+- OASIS: [TOSCA Version 2.0](https://docs.oasis-open.org/tosca/TOSCA/v2.0/TOSCA-v2.0.html)
+- M. Wurster et al.: [The Essential Deployment Metamodel: A Systematic Review of Deployment Automation Technologies](https://arxiv.org/abs/1905.07314) ([DOI 10.1007/s00450-019-00412-x](https://doi.org/10.1007/s00450-019-00412-x))
+- [Open Application Model Specification](https://github.com/oam-dev/spec)
+- [Score Specification](https://github.com/score-spec/spec) und [Dokumentation](https://docs.score.dev/docs/)
+- N. Bencomo, S. Götz, H. Song: [Models@run.time: a guided tour of the state of the art and research challenges](https://publications.aston.ac.uk/id/eprint/37117), Software and Systems Modeling 18(5), 2019
+- D. Garlan et al.: [Rainbow: Architecture-Based Self-Adaptation with Reusable Infrastructure](https://www.cs.cmu.edu/~able/publications/computer04/), IEEE Computer 37(10), 2004
+
+## Anhang C: Literatur und erwähnte Technologien
+
+### Literatur
+
+- M. van Steen, A. S. Tanenbaum: [Distributed Systems](https://www.distributed-systems.net/), 3. Auflage, 2017
+- E. Gamma, R. Helm, R. Johnson, J. Vlissides: *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, 1994
+- E. Evans: *Domain-Driven Design: Tackling Complexity in the Heart of Software*, Addison-Wesley, 2003
+- J. O. Kephart, D. M. Chess: *The Vision of Autonomic Computing*, IEEE Computer 36(1), 2003 (Ursprung des MAPE-K-Modells)
+- D. Ongaro, J. Ousterhout: [In Search of an Understandable Consensus Algorithm](https://www.usenix.org/node/184041), USENIX ATC 2014 (Raft, siehe auch [raft.github.io](https://raft.github.io/))
+- I. Stoica et al.: [Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications](https://pdos.csail.mit.edu/archive/6.824-2012/papers/stoica-chord.pdf), ACM SIGCOMM 2001
+- M. Fowler: [CQRS](https://martinfowler.com/bliki/CQRS.html)
+
+### Kubernetes und Umfeld
+
+- [Kubernetes](https://kubernetes.io/), insbesondere [Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) und [Server-Side Apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)
+- [Cluster Autoscaler](https://github.com/kubernetes/autoscaler)
+- [kcp](https://github.com/kcp-dev/kcp)
+- [Gardener](https://gardener.cloud/)
+- [Helm](https://helm.sh/)
+- [Container Network Interface (CNI)](https://www.cni.dev/) und [Container Storage Interface (CSI)](https://github.com/container-storage-interface/spec)
+- [etcd](https://etcd.io/)
+
+### Amazon Web Services
+
+- [Amazon EC2 Auto Scaling](https://aws.amazon.com/ec2/autoscaling/)
+- [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/)
+- [Elastic IP Addresses](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
+
+### Messaging und weitere
+
+- [Apache Kafka](https://kafka.apache.org/), [NATS](https://nats.io/), [RabbitMQ](https://www.rabbitmq.com/), [Redis](https://redis.io/)
+- [NGINX](https://nginx.org/)
+- [Java Swing](https://docs.oracle.com/javase/tutorial/uiswing/)
+
 
 
 

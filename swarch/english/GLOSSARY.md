@@ -1,0 +1,106 @@
+# Glossar Deutsch → Englisch
+
+Verbindliche Terminologie für die englische Fassung von `../german/README.md`.
+
+**Regel für Übersetzung und stilistische Überarbeitung:** Die Begriffe in diesem Glossar werden durchgängig genau so verwendet. Synonyme oder stilistische Variationen sind nicht zulässig (z. B. nicht abwechselnd *execution environment* und *runtime platform*), da der Artikel von der präzisen Unterscheidung der Begriffe lebt.
+
+Titel der englischen Fassung: **System-Architecture vs Software-Architecture Revisited**
+
+## Modelle und Ebenen
+
+| Deutsch | Englisch | Anmerkung |
+|---|---|---|
+| Systemarchitektur | system architecture | |
+| Softwarearchitektur | software architecture | |
+| abstrakte Systemarchitektur | abstract system architecture | |
+| konkrete Systemarchitektur | concrete system architecture | |
+| Deployment-Modell | deployment model | kein Architekturmodell, sondern Instanziierung |
+| Runtime-Komponenten-Modell | runtime component model | |
+| Ausführungsumgebung | execution environment | nie *runtime*, *platform* oder *runtime environment* |
+| Typ von Ausführungsumgebung | type of execution environment | |
+| Instanz der Ausführungsumgebung | instance of an execution environment | |
+| technische Elemente | technical elements | |
+| logische Elemente | logical elements | |
+| Elementtyp | element type | |
+| Abbildung (abstrakt → konkret) | mapping | |
+| abbilden auf | map onto | |
+| Instanziierung (konkret → Deployment) | instantiation | |
+| instanziieren | instantiate | |
+| Interpretationsebene | level of interpretation | |
+| Typ-Ebene | type level | |
+| Instanzebene | instance level | |
+| Typ/Instanz-Dilemma | type/instance dilemma | |
+| deploybare Einheit / Komponente | deployable unit / component | |
+| Fähigkeiten und Beschränkungen | capabilities and constraints | |
+| Möglichkeitsraum | space of possibilities | |
+| Provisionierungsschnittstelle | provisioning interface | |
+
+## Verantwortung und Parteien
+
+| Deutsch | Englisch | Anmerkung |
+|---|---|---|
+| Sollbruchstelle | predetermined breaking point | |
+| Verantwortungsbereich | area of responsibility | |
+| Zuständigkeit | responsibility | |
+| Hersteller | vendor | Hersteller von Software |
+| Betreiber | operator | Betreiber einer Installation |
+| Plattform-Team | platform team | |
+| Entwicklung | development | als Tätigkeit, nicht als Abteilung |
+| Betrieb | operations | als Tätigkeit, nicht als Abteilung |
+| Installation | installation | |
+| digitale Souveränität | digital sovereignty | |
+| gemeinsame Sprache | common language | |
+| Spannungsfeld | tension | |
+
+## Self-Adaptation
+
+| Deutsch | Englisch | Anmerkung |
+|---|---|---|
+| Self-Adaptation | self-adaptation | |
+| Anpassungsplan | adaptation plan | |
+| Anpassung der Anwendung | application adaptation | Klasse 1 |
+| Änderung des Deployment-Modells | change of the deployment model | Klasse 2 |
+| Änderung des Runtime-Komponenten-Modells | change of the runtime component model | Klasse 3 |
+| Nutzungsprofil | usage profile | |
+| Data Plane / Control Plane / Work Plane | data plane / control plane / work plane | bewusst abweichend von Kubernetes |
+
+## Muster
+
+| Deutsch | Englisch | Anmerkung |
+|---|---|---|
+| Architekturmuster | architectural pattern | |
+| Entwurfsmuster | design pattern | |
+| grundlegende Architekturmuster | fundamental architectural patterns | Kapitelüberschrift |
+| Interaktionsmuster | interaction patterns | |
+| strukturelle Muster | structural patterns | |
+| Replikationsmuster | replication patterns | |
+| Musterabbildung | pattern mapping | |
+| Beauftragung | request | |
+| Beauftragungsmuster | request pattern | |
+| Auftraggeber / Auftragnehmer | requester / provider | |
+| Resultatsynchronisation | result synchronization | |
+| Geschichtete Architektur | layered architecture (n-tier) | |
+| Schichtenmodell | layer model | |
+| Pipeline-Muster | pipeline pattern | |
+| Schwarzes-Brett-Muster | blackboard pattern | etablierter englischer Name |
+| Sternarchitektur | star architecture (hub-and-spoke) | |
+| Event-Bus | event bus | |
+| Objekttyp-basierte Architektur | object-type-based architecture | |
+| Kombinatorik | combinations | Abschnittsüberschrift |
+| Datenhaltung | data storage | |
+| Replikation der Daten | data replication | |
+| Verteilung der Daten | data partitioning | |
+| Auslagerung der Daten | data externalization | |
+| zustandsbehaftet | stateful | |
+| rein funktionale Komponente | purely functional component | |
+| Session-basierte Beauftragung | session-based requests | |
+| Stickiness | stickiness (session affinity) | |
+| Ausprägung (eines Musters) | manifestation | |
+
+## Konventionen
+
+- Kubernetes-Ressourcen bleiben kursiv und im Original (*Deployment*, *StatefulSet*, *Service*, *Ingress*, *HorizontalPodAutoscaler*).
+- Abkürzungen: „z. B.“ → *e.g.*, „d. h.“ → *i.e.*, „u. U.“ → *possibly* bzw. *in some cases*.
+- Problem- und Klassennummern (I, II, III; Klasse 1–3) bleiben erhalten.
+- Bilder werden wie in der deutschen Fassung über `../media/` eingebunden.
+- Amerikanisches Englisch (*behavior*, *standardize*, *modeling*, *center*).
