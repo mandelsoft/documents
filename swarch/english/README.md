@@ -1,0 +1,673 @@
+# System-Architecture vs Software-Architecture Revisited
+
+## Abstract
+
+This article shows why the traditional distinction between system architecture and software architecture is of limited use for today's distributed applications. It does not separate what a piece of software is capable of from its implementation on particular types of execution environments or in concrete installations, and it thereby mixes areas of responsibility that today increasingly lie with different parties.
+
+As an alternative, system architecture is split into an abstract system architecture, which describes the deployable components with their capabilities and constraints, and concrete system architectures for particular types of execution environments. These are complemented by the deployment model as the instantiation in a concrete environment and the runtime component model as the observable runtime state. The transitions between these levels form predetermined breaking points at which responsibility can pass between vendor, platform team, and operator, and at which requirements become negotiable. Only this conceptual separation provides a common language for doing so.
+
+Finally, the article shows that many architectural and design patterns are manifestations of the same fundamental patterns, which can be described independently of the respective architectural domain.
+
+## Introduction
+
+We begin with the common definition of the two terms system architecture and software architecture by contrasting their core aspects.
+
+
+|Dimension|System Architecture|Software Architecture|
+|---------|-----------------|-------------------|
+|Scope|Macro level: the overall system, including hardware, software, networks, physical infrastructure, and operational processes.|Micro level: the code, modules, libraries, frameworks, and data structures within the software application(s).|
+|Components|Physical servers, cloud infrastructure (IaaS/PaaS), load balancers, database clusters, network topologies, clients, and external interfaces.|Software modules, classes, functions, APIs, microservices, database schemas, design patterns, and control flows.|
+|Main focus|Scalability, high availability, physical deployment topologies, hardware resources, security perimeters, and operational stability.|Maintainability, testability, coupling and cohesion, extensibility, code quality, and design principles (SOLID, etc.).|
+
+1. System Architecture (The Big Picture)
+
+   System architecture defines how the various building blocks of an overall solution work together, regardless of whether they are software or hardware.
+
+   Typical questions:
+   - How is a Kubernetes infrastructure stretched across multiple hyperscalers or on-premises data centers?
+   - How are the network security zones (DMZ, internal networks) defined?
+   - How are replication and failover of system components such as storage clusters or databases physically safeguarded?
+
+   Relevance: It sets the guardrails within which the software can run in the first place. Hardware limits, latencies, and physical topologies often dictate what is feasible.
+
+
+2. Software Architecture (The Code Realm)
+
+   Conceptually, software architecture is a subset of system architecture, but it focuses purely on the digital and logical space of the source code.
+
+   Typical questions:
+   - How is the modular structure of a controller or operator organized (e.g., separation of reconcile loop, API definitions, and business logic)?
+   - Which design patterns (e.g., Observer, Factory, Adapter) are used to achieve loose coupling?
+   - How is Server-Side Apply or an API schema in Go implemented for Custom Resource Definitions (CRDs)?
+
+   Relevance: It ensures that the code remains extensible, testable, and low in defects as complexity grows.
+
+In distributed systems (such as modern cloud platforms), the two architectures are closely intertwined. Consider, for example, the architecture of a service provider based on kcp or Kubernetes:
+
+The system architecture determines that a control plane is operated with high availability across multiple regions, defines load balancer topologies, and specifies the storage backends.
+
+Within this system, the software architecture determines how the individual controller managers process their reconcile cycles asynchronously, how API exports are defined, and how in-memory caching mechanisms are implemented.
+
+Software architecture answers the question of how at the code level, while system architecture answers it within the overall framework of infrastructure and operations.
+
+This suggests including a further dimension: responsibility. A common assignment looks like this:
+
+|Dimension|System Architecture|Software Architecture|
+|---------|-----------------|-------------------|
+|Responsibility|System architects, infrastructure/cloud engineers, DevOps specialists.|Software architects, lead developers, software engineers.|
+
+At this point at the latest, a fundamental tension in this two-way split becomes apparent. On the one hand, the two areas depend on each other: the software architecture cannot be created without enabling certain deployment scenarios, and conversely, planning the installation of a software system on a particular execution environment cannot be done independently of the chosen software architecture. On the other hand, the operation of a software system, where the deployment scenarios are determined, may be the responsibility of a different group of people than the development of the software components involved. The problems that arise from this are examined in more detail below.
+
+## Problem Areas
+
+### Context of System Architecture
+
+The term system architecture is much older than its use in software engineering. It describes how systems are built from individual elements and how these elements relate to one another.
+
+The concept of a system appears in many contexts. But whether in engineering, biology, the social sciences, or mathematics, it can be described in general terms as follows:
+
+> A system is, in general, a set of elements that are related to one another and act as a functional unit, and whose interplay gives rise to new properties or behaviors that no element possesses on its own (emergence).
+
+In what follows, we are concerned with the technical domain. There, a system is a self-contained functional unit composed of technical parts.
+
+Even though a given function can be achieved through different compositions, a system of a particular type is always built from the same components, which interact with one another in the same way. This is an essential property, and it is reflected in the meaning of the term system architecture. We will see that in modern software environments this property no longer necessarily holds.
+
+With the advent of software, and thus of software systems, this meaning was adopted and carried over into their architecture.
+
+Software was initially seen as just another part of a technical system. It typically ran on one or a few carefully managed computers, within a narrow framework set by development. In technical applications, it was also deeply interwoven with the characteristics of the underlying technical system, such as actuators and sensors.
+
+The focus was therefore initially on software architecture. Pure desktop applications (e.g., MS Excel or Adobe Acrobat) combine the user interface with the complete logic and possibly also data persistence. Here, system architecture means determining on which hardware the software product can be installed. In some cases, this also includes distributing the application across multiple processes. Here, too, the architecture of a system is closely tied to the software.
+
+The next step was central applications that users access from their own devices over a network. In the simplest case, these clients were generic terminals that displayed content from central servers.
+
+With the advent of client-server architectures and later the internet, this structure was generalized and allowed system-specific frontend applications. SAP R/3 is one example, but the now ubiquitous web browser displaying content provided by web servers also falls into this category. The result is 2-tier or 3-tier system architectures comprising a frontend, a functional server application, and data storage. In a 2-tier design, the application logic is split between the frontend and data storage.
+
+In such scenarios, the system design is usually dictated directly and completely by the software structure and is in the hands of software development.
+
+The deployment of a software system strictly follows the specifications of development; only environment elements such as servers, networks, or load balancers are managed separately during deployment. This is how the term system architecture came about in the software domain. It describes two things: the structure of such a deployment and the decomposition of the application into autonomously running units with their interactions.
+
+The term "distributed system" refers to the definition by van Steen and Tanenbaum ([Distributed Systems, 3rd edition, 2017](https://www.distributed-systems.net/)):
+
+> A distributed system is a collection of autonomous computing elements
+that appears to its users as a single coherent system.
+
+Despite distributed applications, IT was characterized by manually managed and more or less static IT landscapes. They consisted of carefully configured servers with their software installations. Such environments are still widespread today. Hosting providers and IT infrastructures such as those from VMware are built on them.
+
+Today's definition of system and software architecture is based on the experience and software structures of that era, that is, on a time before the ubiquitous use of distributed software in agile deployment environments. As these environments change, however, it fits the scenarios it is meant to describe less and less.
+
+A first indication of this lies in an essential difference between software systems and traditional technical systems: software itself is a purely passive element. It needs a technical environment in which to run: memory, processors, or, more abstractly, computer systems or an entire IT infrastructure.
+
+Initially, execution environment and software were tightly interlocked. With elastic cloud environments, whether public or private cloud, this has changed fundamentally. In such elastic environments, IT structures such as server landscapes, network architectures, and software installations can be created dynamically and adapted automatically as needed. The distribution and deployment of applications are no longer fully determined by development. Development merely sets the framework by defining the possibilities and constraints of deployment. The execution environment thus becomes increasingly independent of the software.
+
+Interestingly, the unity of system and software architecture is often preserved even in modern cloud-based DevOps environments: services are provided and consumed centrally, and no installation of one's own is needed. Development, or at least the provider, operates the software itself. Here, too, system architecture in the traditional sense lies directly in one hand.
+
+So, no problem at all? Unfortunately not, because two essential aspects are overlooked:
+- Applications increasingly use components from other vendors that are operated in their own execution environment.
+- In the context of digital sovereignty, it is becoming increasingly important not only to consume services through centrally (and externally) operated DevOps environments, but also to operate any number of independent local instances.
+
+Responsibility is thus indeed distributed across independent areas, as the table above shows. This is why it becomes important to distinguish between the software and its installation on an execution environment.
+
+As a result, the concept of architecture runs into the well-known dilemma between type (or class) and instance. A term can be used on two different levels of interpretation: to denote a type or class of arbitrarily instantiable elements, or to denote the instances themselves.
+
+Statements using such terms often hold on both levels, but not always. Such terms are also frequently used in a hybrid way, namely for an essentially arbitrary instance within a system.
+
+| Interpretation | Example                                                                      |
+|----------------|------------------------------------------------------------------------------|
+| Arbitrary      | The components of a software system are arranged in layers.                  |
+| Type           | The component is maintained by company XYZ.                                  |
+| Instance       | In my installation, component XYZ has a problem.                             |
+| Hybrid         | In my setup, components A and B run on different machines.                   |
+
+For software architecture, the level of interpretation is usually the type, insofar as separately executable elements are concerned, that is, software in the proper sense. Instances only come into being when the software is executed in a particular execution environment. Code elements such as functions, methods, modules, packages, or libraries, on the other hand, are better regarded as instances that are composed into programs.
+Software architecture thus describes how instances of its elements are composed into software or software components, which can themselves in turn be instantiated within an execution environment.
+
+For system architecture, by contrast, things are not so simple. Are we talking about the software as the set of deployable elements (type), or about decisions and circumstances in a concrete installation or execution environment (instance/hybrid)?
+
+Interpreted at the type level, system architecture describes possible deployment scenarios, or rather properties and constraints of the software that determine which options exist when designing an installation on a particular technical type of execution environment. At the instance level, with respect to the software, the term is used as well, namely for the structure of an installation on a particular type of execution environment. However, this is not an architecture independent of the software, but one possible result of mapping the architectural elements onto the elements of a particular type of execution environment.
+
+Such an architecture for a particular type of execution environment can be much more specific than development anticipated, as long as the rules and constraints are respected. There can also be many different such architectures, in particular, but not exclusively, because different execution environments can offer different elements for the implementation.
+
+A simple web shop consisting of two components can serve as an example (the presentation component, the web browser, can be disregarded because it is installed independently of the application):
+ - central data storage
+ - the actual application that generates the web pages
+
+The system architecture from development (which sets the framework) describes exactly these elements.
+It also contains details that are relevant for possible deployment scenarios:
+- the state of a session is handled in the form of cookies or URL parameters
+- data storage is provided by an SQL database
+
+
+This now allows quite different concrete architectures for deployments on different types of execution environments:
+1. Both components run on one server and communicate via Unix domain sockets
+2. On AWS, we use:
+   - one server for each of the two components
+   - an Elastic IP for the application server
+   - a local network for internal communication between the two servers
+3. Alternatively, on AWS, we use:
+   - one server for data storage
+   - an AWS EC2 Auto Scaling group with a template for deploying the application component
+   - an Application Load Balancer
+   - a local network for internal communication between the two servers
+4. On a Kubernetes cluster, we use:
+    - container images for the two components
+    - a *Deployment* for the application and a *StatefulSet* with a *PersistentVolumeClaim* for data storage
+    - a *Service* (without stickiness)
+    - an *Ingress* for this *Service* (without stickiness)
+    - a *HorizontalPodAutoscaler* for the application *Deployment*
+
+All these (concrete) architectures are fundamentally different, even though they use the same components from development. This removes precisely the property of classical technical systems mentioned at the beginning: a software system of the same type is no longer necessarily built from the same components that interact with one another in the same way. The implementation of the software components opens up a space of possibilities but does not necessarily prescribe a particular implementation on a particular execution environment.
+Many other architectures are conceivable; other types of execution environments may also allow or even require other concrete architectures.
+
+So what does system architecture describe? If it is used regardless of the level of interpretation (type/instance), it mixes responsibilities and needlessly restricts the space of possibilities.
+If it is restricted to the type level of the software, the architectures for particular types of execution environments are left out, and with them an entire and particularly relevant architectural domain. In neither case does system architecture adequately capture the mapping of a software system onto execution environments.
+
+This leads to two fundamental problems:
+
+I. The concept of system architecture represents the architecture for particular types of execution environments and its instantiation in concrete system installations inadequately at best.
+
+II. The concept of system architecture mixes aspects that belong to the responsibility of software development with aspects of installation. Or the structural part of system architecture is assigned to software architecture.
+
+In both cases, there is no clean separation between the two architectural concepts.
+
+### Architectural Patterns vs. Design Patterns
+
+Another problem appears in the patterns of the two domains. They are usually distinguished as architectural patterns and design patterns.
+
+The main difference between architectural patterns and design patterns lies in their scope and in the level of system design at which they operate. In short: architectural patterns determine the global structure of the entire system, while design patterns govern the local structure of individual components or classes.
+
+An overview of the comparison:
+
+| Dimension     | Architectural Patterns                                                          | Design Patterns                                                        |
+|---------------|---------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| Scope         | Macro level (system-wide / across subsystems)                                   | Micro level (individual classes, modules, functions)                   |
+| Focus         | Basic structure, deployment, communication, scalability, system boundaries      | Code organization, reusability, loose coupling at the code level       |
+| Impact        | Determines fundamental system properties (e.g., fault tolerance, latency)       | Affects the maintainability and extensibility of the source code       |
+| Changeability | Extremely costly to change after the fact (often requires a redesign)           | Relatively easy to adapt through refactoring                           |
+| Examples      | Microservices, event-driven architecture, layered architecture, CQRS            | Singleton, Factory, Strategy, Observer, Adapter (Gang of Four)         |
+
+1. *Architectural patterns (macro level).*
+  An architectural pattern is a fundamental blueprint for organizing a software system. It determines how coarse-grained building blocks (services, layers, nodes) communicate with one another and where data is processed or stored.
+
+   - Properties: Concerns the entire system or large subsystems. Has a direct impact on non-functional requirements (NFRs) such as throughput, availability, security, and scalability.
+
+   - Typical examples: Layered architecture (layered / n-tier): separation into presentation, business logic, and data storage. Event-driven architecture (EDA): loosely coupled services that communicate via asynchronous events (e.g., via Kafka or NATS). Microservices: decomposition of an application into independently deployable, specialized services. Client-server / peer-to-peer: fundamental distribution models.
+
+
+2. *Design patterns (micro level).*
+  A design pattern describes a proven, reusable solution to a concrete, locally confined programming problem within a module or component. The classic collection comes from the Gang of Four (GoF).
+
+   - Properties: Solves problems at the level of classes, objects, interfaces, or functions. Is independent of the chosen overall architecture (a singleton works equally well in a monolithic and in a microservice architecture).
+
+   - Classifications and examples:
+     - Creational patterns: Control object creation (e.g., Factory Method, Singleton, Builder).
+     - Structural patterns: Combine classes and objects into larger structures (e.g., Adapter, Decorator, Facade).
+     - Behavioral patterns: Govern communication and the distribution of responsibilities between objects (e.g., Strategy, Observer, Command).
+
+Tellingly, microservices appear on both sides of the common comparisons: as part of software architecture (see the table in the introduction) and as an architectural pattern of system architecture. This alone shows that the boundary between the two domains is not cleanly drawn in the traditional view.
+
+On closer inspection, it becomes clear that although the characteristics differ across the dimensions, this does not necessarily affect the underlying patterns. They are simply implemented differently in the two domains. One should therefore distinguish between the actual patterns and their implementations or implementation patterns in the two domains.
+
+Although architectural patterns (macro level) and design patterns (micro level) operate at different scales, many of them are based on the same fundamental principles of computer science: decoupling, abstraction, distribution of responsibilities, and flow control. Some design patterns are essentially conceptual equivalents or building blocks of architectural patterns that have merely been lifted into a system-wide or network-wide context.
+
+Here are some pairs of essentially analogous patterns:
+1. n-tier architecture: The software components interact along a layer model.
+  - Design pattern: Through a presentation, domain, and data layering, the structure of a software component is organized according to functionalities that build on one another.
+  - Architectural pattern: In distributed systems, n-tier architecture refers to the physical distribution of the layers across different computing nodes in the network (e.g., a 3-tier model with a client machine, an application server cluster, and a separate database server).
+2. Object-type-based architecture: The individual parts are encapsulated according to the meaning of their data and the operations acting on it.
+  - Design pattern: Object-oriented structuring of the code into classes and their instances, possibly supported by inheritance.
+  - Architectural pattern: Microservice architectures organized by self-contained functional areas together with their data.
+3. Mediating communication: Mediator $\leftrightarrow$ Enterprise Service Bus (ESB) / Event Broker
+  - Design pattern (Mediator): Reduces the direct dependencies between multiple classes by introducing a central mediator object. All communication partners talk only to the mediator instead of directly to one another.
+   Forms of inversion of control, such as callback registrations, can also be understood as a kind of event bus. This can be done through a separate mediator using selectors or through context-specific registrations (e.g., Java Swing).
+  - Architectural pattern (ESB / Event Broker / Message Broker): Scales this principle to distributed microservices or subsystems. A central message broker (such as Kafka, NATS, or RabbitMQ) or an ESB decouples the services so that senders and receivers do not need to know any point-to-point connections.
+4. Separation of responsibility and data: Model-View-Controller (MVC) $\leftrightarrow$ client-server architecture
+ - Design pattern (MVC): Strictly divides a single application component into data management (model), presentation (view), and control (controller).
+ - Architectural pattern (client-server/layered): Applies this strict separation of roles to the entire system or network. The client takes over the presentation and input logic (view/controller), while the server, as an independent node, is responsible for data management and business logic (model) and can further distinguish between services implementing the business logic and the business model.
+5. Asynchronous decoupling: Observer $\leftrightarrow$ Publish-Subscribe (Pub/Sub) / event-driven architecture
+  - Design pattern (Observer): An object (subject) maintains a list of dependent objects (observers) and notifies them automatically of state changes (publish-subscribe on a small scale).
+  - Architectural pattern (event-driven / pub-sub): Lifts this principle to the system level. Services or microservices publish events to an event stream or message bus, and other services subscribe to these events without the sender needing to know the receivers.
+6. Synchronous vs. asynchronous requests
+ - Design pattern: Using channels decouples requests from the generation of results by threads or similar parallel execution units.
+ - Architectural pattern: e.g., using processes for requests via IPC or shared-memory mechanisms on a single machine.
+7. Unified interface for complex subsystems: Facade $\leftrightarrow$ API Gateway / Backend for Frontend (BFF)
+ - Design pattern (Facade): Provides a simplified, unified interface to a complex group of classes or a subsystem.
+ - Architectural pattern (API Gateway / BFF): Serves as a single entry point for a microservice architecture. The gateway hides the multitude of internal services (auth services, domain services) behind a single interface and handles routing, load balancing, and aggregation.
+8. Interchangeable algorithms: Strategy $\leftrightarrow$ microservice architecture / plugin architecture
+ - Design pattern (Strategy): Makes it possible to change the behavior of an object at runtime by encapsulating interchangeable algorithms behind a uniform interface.
+ - Architectural pattern (microservices / plugin architecture): Follows the same principle at the system level. A function is encapsulated behind a standardized interface so that its implementation can be replaced without affecting the overall system, as long as the interface is respected. With microservices, an individual service can thus be replaced by an alternative implementation. With a plugin architecture, several implementations are typically even available at the same time, e.g., the network and storage plugins of Kubernetes (CNI, CSI).
+9. Access control and preprocessing: Proxy $\leftrightarrow$ API Gateway / Reverse Proxy (e.g., Nginx)
+ - Design pattern (Proxy): Places a surrogate object in front of the actual object to control access, cache data, or enable lazy loading.
+ - Architectural pattern (Reverse Proxy / API Gateway): Places a server in front of the actual application architecture to perform security checks, SSL termination, caching, and load balancing across the network.
+
+This gives rise to a third problem area:
+
+III. Fundamental architectural patterns are conflated with their implementation or application in the various architectural domains.
+
+As a result, patterns are reinvented again and again or described under new names, instead of systematically exploring how fundamental patterns can be implemented in the various domains and exploiting similarities across the levels. For example, the same principle of notification about state changes is described separately as Observer or Listener in code, as publish-subscribe via a message broker at the system level, and as the watch mechanism of the API server in Kubernetes.
+
+The equivalences become particularly clear in parallel programming: goroutines that communicate via channels correspond to autonomous services that communicate via message queues, and a pool of worker threads on a shared queue corresponds to horizontally scaled, stateless instances behind a load balancer.
+
+## Clearly Separating the Meaning of the Terms
+
+Problems I and II have a common cause: system architecture does not cleanly separate different roles and does not clearly assign them to the respective areas of responsibility.
+
+First of all, it seems appropriate to distinguish between the possibilities and capabilities of an architecture and its implementation on, or mapping onto, a concrete execution environment, that is, between the level of pure software as an instantiable unit of execution and its implementation for a particular type of execution environment or in a concrete installation.
+
+### Execution Environment
+
+An execution environment is defined as follows:
+> An *execution environment* is the set of all technical and logical elements, together with their provisioning interface, that can be used when deploying a software system in order to turn the software into concrete instances on this environment.
+
+In the simplest case, these can be dedicated computers with their networks and IP addresses, but also dynamic environments such as IaaS providers (e.g., AWS) or more complex systems for the transparent distribution of software parts across independent execution elements, such as Kubernetes.
+
+> *Technical elements* are direct technical elements for executing system operations and functions, e.g., IP addresses, VMs, load balancers, or networks. *Logical elements* are artificial deployment constructs that the execution environment maps on its own onto other logical and ultimately technical elements.
+
+### Splitting the Concept of System Architecture
+
+<p align="center">
+  <img src="../media/separation.png" style="width:50%" />
+  </p>
+
+Here, too, the different levels of interpretation must be distinguished.
+The level is often clear from the context. However, when the relationship between the different levels is precisely the point, the intended level must be referred to explicitly.
+In what follows, the respective level is therefore named as explicitly as possible, even where this is not strictly necessary.
+
+In order to take the execution environment into account at the type level, that is, the set of supported element types, the concept of system architecture is divided into two different architectural domains:
+
+> The *abstract system architecture* complements the software architecture by describing the decomposition of the software into autonomous, deployable software components with their capabilities and the rules that apply to their instantiation.
+
+This includes, in particular, information on whether and how such an autonomous component can be scaled horizontally and according to which rules potential state is (or must be) handled.
+
+The abstract system architecture is thus clearly separated from the software architecture (cf. Problem II), even though both typically lie within the responsibility of development. While the software architecture describes the internal structure of the components, the abstract system architecture describes the components from the outside as deployable units, with exactly those capabilities and constraints that are relevant for mapping them onto execution environments. It is a model in its own right and forms the explicit interface to the concrete system architecture.
+
+> The *concrete system architecture* is the result of mapping the elements of the abstract system architecture onto element combinations of a specific type of execution environment. Elements here are conceptual instances of element types supported by the execution environment.
+
+Applied to the example above, this would roughly mean the following:
+
+Kubernetes is to serve as the execution environment (type). The application component is mapped onto a *Deployment*, the database component onto a *StatefulSet* with a *PersistentVolumeClaim*. The application *Deployment* is made reachable via a *Service*, which in turn is exposed externally via an *Ingress* (non-sticky). A *HorizontalPodAutoscaler* is used for scalability.
+
+The concrete system architecture now describes how the web shop can be run on a particular type of execution environment. To actually install it, the concrete system architecture must be instantiated on a particular instance of the execution environment, that is, on a particular Kubernetes cluster. Which elements in which cluster and namespace contribute to an instance of the software system, however, is not described by the concrete system architecture.
+
+### Deployment Model
+
+To describe how a concrete system architecture is instantiated on a concrete instance of a particular type of execution environment, a further model is needed. It is not an architectural model, because it is merely an instantiation of the concrete system architecture already described, for a dedicated instance of the execution environment. We call it the deployment model.
+
+> A *deployment model* describes the instantiation of a concrete system architecture on an instance of the type of execution environment for which the architecture was designed.
+
+The elements of a deployment model are thus determined by the type of execution environment and by the concrete system architecture designed for such an environment.
+
+This results in three levels that build on one another:
+- The *abstract system architecture* describes the deployable software components with their capabilities and constraints, independently of any execution environment.
+- A *concrete system architecture* describes how the system can be deployed on a particular type of execution environment. It is, in a sense, an instance of the abstract system architecture for this type.
+- A *deployment model* describes the instantiation of a concrete system architecture on a dedicated instance of the execution environment. It is thus the instance of the concrete system architecture in this environment.
+
+
+<p align="center">
+  <img src="../media/deploymentmodel.png" style="width:60%" />
+  </p>
+
+In the scenario above, the *Deployment* of the application component is thus instantiated with the name *webshop* in the namespace *myshop* of the cluster *k8s*. The identity of an execution environment (here k8s) can also play a role if software systems span multiple clusters.
+
+This is where the logical elements of an execution environment come into play. Not all elements of the web shop's concrete system architecture for Kubernetes already describe technical elements at the actual execution level. A *Deployment* specifies which *images* (i.e., the software components of the web shop) are to run in which configuration and at what scale. The concrete scale itself is determined by the autoscaler. The execution environment itself ensures that the corresponding technical execution elements (here *Pods*) are created. The *Deployment* is thus such a logical element.
+
+Although the deployment model describes concrete elements, it does not capture all technical elements that exist in the environment at a given point in time. Moreover, their set changes over time. The model is therefore not sufficient to describe a running system completely. It is nevertheless relevant, because it describes how the concrete system architecture is instantiated on a concrete execution environment.
+
+### Runtime Component Model
+
+A deployment model can contain higher-level, logical elements from which the execution environment creates further logical and/or technical elements on its own. It therefore does not completely describe the actual implementation of a concrete system architecture on an instance of the execution environment. It must be complemented by a further model that also covers these variable elements created by the execution environment.
+
+<p align="center">
+  <img src="../media/runtimecomponentmodel.png" style="width:70%" />
+  </p>
+
+> The *runtime component model* describes the complete set of elements of an execution environment (instance) belonging to a software system, their relationships to one another, and their relationship to the elements of the deployment model at a given point in time.
+
+This model is not designed by hand; its elements arise from the combination of the deployment model and the actions of the execution environment itself. It can therefore only be observed. This requires that the execution environment allow technical elements to be traced back to the elements of the deployment model.
+
+Several infrastructure layers may be involved. For example, depending on the infrastructure used for the cluster, a *Service* that is to be reachable from outside the cluster creates a load balancer in the infrastructure. This load balancer is not directly visible at the cluster level, but can only be identified through attributes on both sides.
+
+The runtime component model can span many levels of detail. Depending on the point of view, the hypervisors of the Kubernetes nodes and their implementation on the side of the infrastructure used could also be included. Execution environments are thus typically nested within one another. For example, a database schema (as an environment for tables) lives in a database that runs on VMs of an IaaS provider. These in turn run on one or more hypervisors. In practice, however, this layering is only followed down to the layers that are of interest to the observer (or that the observer can influence or see).
+
+### Assigning Responsibilities
+
+With this structure, the areas of responsibility that are mixed in the traditional two-way split can be clearly assigned:
+
+| Model | Level of Interpretation | Responsible |
+|---|---|---|
+| Software architecture | Type | Development of the respective software component |
+| Abstract system architecture | Type (independent of the execution environment) | Development or vendor of the software system |
+| Concrete system architecture | Type (for a type of execution environment) | Vendor (e.g., as bundled reference deployments) or operator or platform teams |
+| Deployment model | Instance | Operator of the respective installation |
+| Runtime component model | Instance (at a point in time) | Created by the execution environment and observed during operations |
+
+The concrete system architecture thus forms the interface between the development of the software and its operation. It can be provided by the vendor for common types of execution environments, but it can equally be designed by an operator for their own environment. The prerequisite is that the abstract system architecture completely describes the capabilities and constraints of the components. This separation is crucial especially for components from other vendors and for the sovereign operation of local instances. In DevOps scenarios, where development and operations lie in one hand, the areas of responsibility coincide again; even there, however, distinguishing the models remains useful, because it makes the dependency on a particular type of execution environment visible.
+
+#### Variable Assignment and Predetermined Breaking Points
+
+The transitions between the models mark predetermined breaking points: deliberately designed points of separation at which responsibility can pass from one party to another. Which party is responsible for which models is not fixed, but depends on the respective scenario:
+
+- **The vendor supplies only the software.** The vendor is responsible for the software architecture and the abstract system architecture. Concrete system architectures are created by the operator or provided by third parties, for example by a community for a particular platform or by a cloud provider as a managed service. The predetermined breaking point lies between the abstract and the concrete system architecture.
+- **The vendor also supplies concrete system architectures.** In addition to the software, the vendor provides ready-made implementations for common types of execution environments, e.g., Helm charts or Kubernetes operators, infrastructure templates for IaaS providers. The operator is then responsible only for the deployment model, i.e., the instantiation in their environment. The predetermined breaking point shifts to between the concrete system architecture and the deployment model.
+- **Platform team within the company.** An internal platform team designs concrete system architectures for its own platform, for in-house as well as for purchased software. The teams that operate individual installations then only create deployment models. Here, the concrete system architecture lies with a third party, neither with development nor with the operation of the individual installation. Especially when in-house and purchased software are operated together in one's own installation, this should be used to pursue an architecture that is as uniform as possible, for example for networking, security, monitoring, or data storage, regardless of which concrete system architectures the individual vendors provide.
+- **Integrating third-party components.** If a software system uses components from other vendors, their abstract system architecture becomes part of its own. The concrete system architecture of the overall system must take into account the capabilities and constraints of all components involved without being able to influence their development.
+- **DevOps or SaaS.** All models lie in one hand, and the predetermined breaking points are initially not visible. If, however, the system is later also to be operated as a local instance in third-party environments, e.g., for reasons of digital sovereignty, the abstract and concrete system architectures must be separated from each other after the fact. This is usually costly if the separation was not built in from the start.
+
+For a predetermined breaking point to actually hold, the higher level in each case must be described completely and explicitly. The web shop example shows why: the decision to keep the session state in cookies or URL parameters is what makes concrete system architectures without stickiness possible in the first place. If such a property remains implicit, or if, conversely, a component tacitly assumes stickiness or local persistent storage, another party cannot design a viable concrete system architecture. The software then works only in the environment for which it was originally intended.
+
+A predetermined breaking point is thus also an interface between the parties involved. Requirements can be formulated and negotiated at it in both directions: an operator or platform team can demand certain capabilities from the vendor, such as horizontal scalability without stickiness, while the vendor in turn can place requirements on the execution environment. Like any interface, however, it only holds if it is made explicit. A predetermined breaking point that exists only implicitly offers no basis for such negotiation; conflicts then only surface during implementation.
+
+This also results in requirements for vendors. The fewer assumptions an abstract system architecture makes about its later implementation, and the more clearly it names the remaining constraints, the better the software can be fitted into a given, uniform concrete system architecture, such as one defined by a platform team. The quality of an abstract system architecture is therefore measured not only by the software itself, but also by the range of concrete system architectures it permits.
+
+All of this presupposes that the areas involved can be named and given a defined meaning in the first place. Only the conceptual separation of abstract system architecture, concrete system architecture, and deployment model creates a common language in which the parties can discuss responsibilities, predetermined breaking points, and requirements. With the traditional, undivided concept of system architecture, this is not possible: what cannot be distinguished can be neither assigned nor negotiated.
+
+### Self-Adaptation
+
+Along the models introduced, self-adaptation can be divided into three basic classes:
+
+1. *Application adaptation:* Specific application components are influenced via interfaces specifically provided for this purpose, for example through configuration or behavior control. These adaptations are application-specific and must be provided for by the software itself.
+2. *Change of the deployment model:* The instantiation of the concrete system architecture is changed, e.g., through additional instances of components or extension to further environments. This is the responsibility of operations or of a control mechanism it employs.
+3. *Change of the runtime component model:* The execution environment adapts the technical elements on its own, based on its own mechanisms and the logical elements of the deployment model.
+
+Some of the logical elements of an execution environment already belong to the third class; they constitute a generic form of self-adaptation. This does not apply to elements that merely describe a formal mapping onto a group of other (technical) elements, but only to those that describe an adaptation based on the current state of the system, such as a *HorizontalPodAutoscaler*. All adaptations that are possible solely with standard metrics at the level of the execution environment are thus handled by the environment itself.
+
+In our example of the Kubernetes execution environment, the third class even takes place on several levels:
+- *With respect to the application instance:* Depending on the metrics of the *Pods* and on environment-specific errors (e.g., crashes due to insufficient memory or problems on cluster nodes), *Pods* are added or removed in order to respond to errors or a changed usage profile. Although the adaptation concerns the application, it is implemented entirely by mechanisms of the execution environment. At most, the application components need to provide metrics. Change management according to the MAPE-K model is ensured entirely by the environment and requires no application-specific solution.
+- *With respect to the execution environment itself:* Here, the Kubernetes cluster is itself the application and adapts to changing load or error situations, for example by adding further nodes via a cluster autoscaler to accommodate a changing number of *Pods*.
+
+Changes to the deployment model (class 2) are required, for example, if no corresponding logical elements are provided in the execution environment or if structural changes to the deployment become necessary. This could be, for example, extending the deployment to several Kubernetes clusters or additional software instances for particular usage profiles or new user groups.
+
+However, such adaptations are only possible if they are provided for in the architecture. For extension to several clusters, the abstract system architecture must allow the components concerned to be distributed, and the concrete system architecture must provide for a corresponding implementation, such as cross-cluster load balancing. The adaptation plan of self-adaptation then merely extends the deployment model. One example is Gardener, a Kubernetes-as-a-Service (KaaS) system. Its architecture provides for parts of its deployment to be extended to further clusters (so-called seeds) in any region and with different hyperscalers. Gardener carries out the necessary changes entirely on its own; today, however, such an extension is usually still triggered by a simple manual request. For genuine self-adaptation, all that is missing in principle is a further controller that triggers the creation of new seeds when the usage profile changes. Self-adaptation thus always moves within the space of possibilities that the architecture opens up.
+
+## Fundamental Architectural Patterns
+
+<p align="center">
+  <img src="../media/patterns.png" style="width:50%" />
+  </p>
+
+The third problem area concerns architectural patterns and their meaning in the two architectural domains of abstract system architecture and software architecture. As we have seen, many, if not most, of the patterns identified in these domains can be regarded as technical implementations of more fundamental structural and interaction patterns.
+
+It therefore makes sense to first consider these patterns independently of the two architectural domains and to formulate them in more fundamental terms. This is done here only on the basis of a few examples, in order to illustrate the underlying idea.
+
+Such fundamental patterns are not tied to a particular level. In principle, they can be applied at every level of decomposition of a software system: from the division of a system into subsystems and deployable components, through the internal structure of individual components, down to modules, classes, and functions.
+
+It all starts with the desire to structure the functionality of software and software systems so that, in non-trivial applications, smaller units with a clearly defined functional focus can be handled separately.
+
+### Interaction Patterns
+
+When functionality is split up, the parts must interact with one another (programmatically).
+
+The obvious candidate here is the basic request pattern (request-response/consumer-provider). Even though this may seem trivial, it is the common foundation of almost all other patterns.
+
+An interface is established between the units for this purpose. It describes:
+   - the function,
+   - the data to be passed,
+   - the results returned,
+   - as well as the preconditions and postconditions.
+
+Such an interaction can take place in two variants:
+   - *synchronous*: The caller waits until the result of the call is available and receives the results directly.
+   - *asynchronous*: The caller issues a call (request) but does not wait for it to be fulfilled. Instead, a separate mechanism is used to synchronize with the result.
+
+For result synchronization, there are in turn several patterns:
+   - Polling: The caller actively asks, at times of its own choosing, whether a result is already available and whether the operation has completed.
+   - Callback: When the operation completes, or when intermediate results become available, a callback is made to an operation specified with the call.
+
+From this, the behavior of implementations for conventional procedure calls, object-based method calls, the interaction of threads or coroutines, but also requests between distributed components, such as client-server relationships and HTTP(S) requests (with or without callbacks), can be derived and described.
+
+Instead of dedicated calls, the interaction can also take place by transmitting a data stream. This can be structured or unstructured, unidirectional or bidirectional. The sender sends a data stream to a receiver, which interprets and processes it until the data flow ends.
+Both sides use requests to send or receive blocks of data. Conversely, a request can also be made via a protocol on a data stream serving as the connection between two elements.
+
+In doing so, however, the level of abstraction changes. This shows two things:
+- When describing and examining such patterns, care must be taken not to mix different levels of abstraction or levels of detail, in order to distinguish cleanly between a pattern and its implementation.
+- Patterns can be mixed across different architectural or abstraction levels. This applies in particular to systems and subsystems.
+
+### Structural Patterns
+
+Based on the fundamental interaction patterns, further structural patterns for partitioning functional elements can be defined.
+
+#### Layered Architecture (n-tier)
+
+Architectural elements are assigned to layers that build on one another. Requests are restricted to one direction, from the top layer down to the bottom layer. Depending on the variant, parallel layers may exist, or calls may skip layers.
+
+In the domain of abstract system architecture, the elements are autonomously acting components that, as separate processes, can also be distributed across different machines. IPC mechanisms or network protocols are used for this. The best-known example is probably the 3-tier architecture, which distinguishes between the presentation tier (UI), the application, and the database.
+
+In the domain of software architecture, software modules or classes are assigned to such layers, which restrict the direction of calls (functions/modules). Analogous to abstract system architecture, however, the elements can also be parallel execution units (e.g., threads, goroutines) that interact within the program via channels or similar mechanisms.
+
+#### Pipeline Pattern
+
+Here, data passes successively through a sequence of processing units in order to arrive at a final result.
+
+This is a typical pattern in the domain of abstract system architecture, in which autonomous components are connected to one another via data streams. The input data is passed through all processing steps, during which data can be modified, additionally generated, or filtered.
+
+Analogous scenarios can also be found in the domain of software architecture. A typical example is a loop over input data that is passed to a nested chain of calls to processing functions. The results of a previous step serve as arguments for the following processing step.
+
+#### Blackboard Pattern
+
+Here, a central element (the blackboard, e.g., a database) serves as the data source for several independent processing units. Information is exchanged by changing a shared state model in the data source.
+
+In the domain of abstract system architecture, it can be implemented, for example, as a shared database used by autonomous type-specific or function-specific processing components. One example is the Kubernetes controller/API server architecture for implementing a declarative provisioning system.
+
+In software architecture, it usually takes the form of shared memory areas or object models.
+
+Structurally, this is in principle a special case of the layer pattern with only two layers: the processing units form the upper layer, the shared data source the lower layer, and calls are made only from top to bottom. If, on the other hand, one looks at the arrangement of the elements, they are grouped in a star around the central element. The pattern thus forms the transition to the star architecture.
+
+#### Star Architecture or Hub-and-Spoke
+
+As with the blackboard pattern, several elements are arranged around a central element, which now, however, acts as a central intermediary and not merely as a data store. Data and requests can be forwarded via the central element to other connected elements.
+
+In abstract system architecture, this corresponds, for example, to a central brokering component such as a message router or API gateway. In execution environments, the pattern can be found, for example, as the star topology of networks.
+
+In the domain of software architecture, plugin models, for example, fall under this pattern, in which a central, stable functional core can be extended by plugins or by implementing extension points (statically or dynamically).
+
+#### Event Bus / Publish-Subscribe
+
+A specialized variant of the star architecture is an event bus. Here, the central element is reduced to propagating state changes. Connected elements deliver typed events or state changes to other elements, which can register for the events that interest them. Producers and consumers of events need to know nothing about one another.
+
+In abstract system architecture, the event bus appears as an autonomous central component, such as Redis Pub/Sub or RabbitMQ, with which other components can register in order to send and receive events.
+
+A typical example is the registration of callbacks for specific events, either centrally or decentrally, directly on modules or objects, as is common in UI frameworks such as Java Swing.
+
+#### Object-Type-Based Architecture
+
+In this pattern, the elements are organized according to clearly delimitable functional units; each element brings operations and data together under one roof. The elements thus represent particular types or groups of types of objects used by the system, and each handles all objects of its type. At the system level, the principle is also known as resource-oriented architecture.
+
+The pattern underlies domain-driven design, as known from software architecture, but it can also be applied to abstract system architecture.
+
+In abstract system architecture, it corresponds to the microservice architecture, in which a system is structured according to functional units and each service encapsulates the corresponding operations together with the specific state (data) they require. This also resolves the double assignment noted at the beginning: as a deployable unit, a microservice is an element of the abstract system architecture, while its internal structure is the subject of software architecture. The services are often cut along the *bounded contexts* of domain-driven design. In more specialized cases, the data can also be externalized (e.g., according to the blackboard pattern).
+
+In software architecture, it corresponds to an object-based or object-oriented design, for example with entities and aggregates in the sense of domain-driven design.
+
+#### Combinations
+
+Such patterns frequently occur in combination, both at different levels of granularity and at the same level. For example, the Kubernetes API server serves both to access the shared data store (data plane) and to register the controllers for state changes to this data store. Here we distinguish between the *data plane* as data storage, the *control plane* as the entirety of the controllers, and the *work plane* as the environment built up by the control plane. This deliberately deviates from the two-way split common in Kubernetes, in which the API server and data storage belong to the control plane.
+The API server thus implements both the blackboard pattern and the event bus pattern, by itself acting as a source of events.
+
+### Replication Patterns
+
+The patterns described so far are oriented toward partitioning or distribution according to the function of units (vertical distribution).
+However, data can also be distributed (horizontal distribution).
+In this case, the data belonging to a functional component is distributed across several instances of this component.
+
+Edge cases are pure data providers and purely functional units without data of their own.
+
+In general, the corresponding components are scaled horizontally in order to increase the throughput of request processing or to reduce the disk/memory footprint of a single instance.
+
+In such scenarios, two areas must be distinguished:
+- How is shared data storage handled?
+- How is the state of a sequence of requests handled?
+
+#### Data Storage
+
+Various scenarios arise here:
+
+- **Scaling purely functional components**
+
+  If a component holds no data that needs to be persisted, any instance of the same component can process any request/call. Calls can be directed by using components to potentially any instance.
+
+  To remain transparent to the caller, this can be done via a load balancer. If the callers are also scaled horizontally, fixed instances can instead be assigned to each caller instance (local groups with a fixed usage relationship), or any combination of the two can be used.
+
+
+  <p align="center">
+  <img src="../media/functional.png" style="width:40%" />
+  </p>
+
+
+  Such replication can take place both at the level of abstract system architecture and within the scope of software architecture inside a program. In the latter case, parallel mechanisms such as threads or goroutines are involved. Load balancing is typically achieved via queues.
+
+- **Stateful components**
+
+  If a component is to be scaled that holds data of its own with significance beyond the individual instance (unlike, e.g., metrics), there are two basic patterns for distributing this data across the instances. The third option is to externalize it. In the first two cases, unlike with purely functional components, interaction between the instances is typically required.
+
+  Both components that combine functions and data and pure data storage components (e.g., etcd) are possible here. In the latter case, the API of the component is reduced to managing data.
+
+  - **Data replication**
+
+    Each instance of the component holds a copy of the entire required data set. Changes must accordingly be replicated across all instances. This can be done, for example, using protocols such as Raft.
+
+  - **Data partitioning**
+
+    Each instance contains only a defined part of the data. If an instance needs data from other instances, it must obtain it from them. This is usually done via peer-to-peer architectures, e.g., index-based architectures, hypercube architectures, or ring-based systems such as Chord.
+
+  - **Data externalization**
+
+    Instead of holding data itself, a component can fall back on a combination of other patterns. It is therefore not a pattern in its own right, but the combination of scaling purely functional components with a vertical distribution pattern. The instances themselves become purely functional components, and data storage is moved to a shared layer. This can be, for example, a central database or a component for distributed data storage as in the previous case.
+
+#### Session-Based Requests
+
+Not only the data storage underlying the component is to be regarded as the state of an instance. A sequence of requests can also require a temporary state. It needs neither to be persisted as system state nor to be shared with other sequences, but it serves the provider as intermediate storage for the related requests. Such a state is typically called a session.
+
+For such a session-based component, it must be ensured that the processing instance has access to the session state. This can be achieved through different mechanisms:
+- *The session state is regarded as part of the component state and is identified, e.g., by a session ID or a user identity.*
+  A session ID only makes sense if a session can be resumed after being interrupted by the user and/or if a session timeout is used so that orphaned sessions can be removed from the component state. Using static keys, such as a user identity, on the other hand, ties the session to an external life cycle.
+- *The session state is held by the requester.*
+  It is passed along with every request, and the result of an operation returns the new state or a state change. (In the case of web UIs, this can be done, e.g., via cookies or URL parameters.) This means that every request can again be distributed freely across the available instances.
+- *The session state is held in one instance.*
+  To this end, it must be ensured that all requests within a session are handled by the same instance. Such an instance can then again be regarded as stateless (apart from the session state).
+  - *Connection-oriented session.*
+    Requests within a session are handled over a standing connection between the parties involved. A break in this connection must be detected so that the state can be removed.
+  - *Preserving the assignment between requester and executing instance through load balancing.*
+    A requester is identified by an ID that load balancing uses to forward follow-up requests to the same instance. Here, too, a session timeout is needed so that the instance is able to remove orphaned sessions. In load balancers, this behavior is typically called stickiness or session affinity; the assignment is made, e.g., via the source IP address or a cookie. In Kubernetes, this can be configured for *Services*, and for *Ingress* resources depending on the Ingress controller used.
+
+#### Caching
+
+In addition to these patterns, the scaled instances can also maintain local caches.
+Mechanisms for cache consistency must be used here.
+
+Since typically not all instances need all data, each instance requests only the parts it needs and keeps them up to date via an event bus pattern.
+
+### Mapping
+
+These fundamental patterns are then implemented specifically in the respective architectural domains.
+Special communication mechanisms and distribution scenarios are used for this purpose.
+This results in specific pattern mappings for the domains. For different scenarios, quite different implementations of the same pattern may result, but their basic behavior can always be described by the underlying patterns.
+
+## Conclusion
+
+A clear separation of areas of responsibility, as shown by the assignment of the models to development and operations, can also be applied to the concept of architecture.
+The distinction between abstract and concrete system architecture makes it possible to cleanly separate the different domains of system architecture.
+For an abstract system architecture that describes what a software system is capable of, different concrete system architectures can thus be modeled for different types of execution environments.
+Finally, the deployment model describes the instantiation of a concrete system architecture in a concrete execution environment, and the runtime component model describes the resulting observable runtime state. The transitions between these levels form predetermined breaking points at which, depending on the scenario, responsibility can pass between vendor, platform team, and operator.
+
+The most important effect of this structure, however, is conceptual: it gives the parties involved a common language. Only when the areas are named and given a defined meaning can they be talked about at all. Only then can responsibilities be assigned and the predetermined breaking points be made explicit and negotiated as interfaces between the parties. Without this conceptual separation, none of this would be possible.
+
+Describing fundamental architectural patterns makes the commonalities between system and software architecture visible. The patterns become reusable and transferable. In addition, a clear distinction can be made between implementation variants and the underlying patterns.
+
+## Appendix A: Glossary
+
+**Abstract system architecture.** Decomposition of the software into autonomous, deployable software components with their capabilities and the rules that apply to their instantiation, independently of any execution environment. It describes the components from the outside and forms the explicit interface to the concrete system architecture.
+
+**Concrete system architecture.** Result of mapping the abstract system architecture onto the element types of a particular type of execution environment. It describes how the system can be deployed on this type of execution environment and is, in a sense, an instance of the abstract system architecture for this type.
+
+**Data plane, control plane, work plane.** Distinction between data storage (data plane), the entirety of the controllers (control plane), and the environment built up by the control plane (work plane). It deliberately deviates from the two-way split common in Kubernetes.
+
+**Deployment model.** Instantiation of a concrete system architecture on a particular instance of the type of execution environment for which the architecture was designed. It is not an architectural model.
+
+**Execution environment.** Set of all technical and logical elements, together with their provisioning interface, that can be used when deploying a software system in order to turn the software into concrete instances on this environment, e.g., dedicated computers, an IaaS provider, or Kubernetes. Execution environments can be nested within one another.
+
+**Fundamental architectural pattern.** A pattern that is described independently of the architectural domain and can, in principle, be implemented at every level of decomposition of a software system, in the abstract system architecture as well as in the software architecture, e.g., the layer, pipeline, or blackboard pattern.
+
+**Instantiation.** Transformation of a concrete system architecture into elements of a particular instance of an execution environment. Its result is a deployment model.
+
+**Level of interpretation.** The level at which a term is used: to denote a type or class of arbitrarily instantiable elements (type level), to denote concrete instances (instance level), or in a hybrid way for an essentially arbitrary instance within a system.
+
+**Logical elements.** Artificial deployment constructs that the execution environment maps on its own onto other logical and ultimately technical elements, e.g., a Kubernetes *Deployment* from which *Pods* are created.
+
+**Mapping.** Transformation of the elements of the abstract system architecture into element combinations of a particular type of execution environment. Its result is a concrete system architecture.
+
+**Predetermined breaking point.** Transition between two models at which responsibility can pass from one party to another. It is at the same time the interface at which requirements are negotiated between the parties, and it only holds if it is made explicit.
+
+**Runtime component model.** Complete set of the elements of an execution environment (instance) that belong to a software system at a given point in time, with their relationships to one another and to the elements of the deployment model. It is not designed but can only be observed.
+
+**Self-adaptation.** Autonomous adaptation of a running system to changed conditions. Three classes are distinguished: application adaptation, change of the deployment model, and change of the runtime component model.
+
+**Software architecture.** Description of the internal structure of the software components, i.e., how code elements such as functions, modules, or classes are composed into software or software components.
+
+**Space of possibilities.** The set of concrete system architectures that an abstract system architecture permits. Self-adaptation always moves within this space.
+
+**Technical elements.** Direct technical elements for executing system operations and functions, e.g., IP addresses, VMs, containers, processes, load balancers, or networks.
+
+## Appendix B: Related Approaches
+
+Individual aspects of the structure described here can also be found in other work and specifications. However, each of them addresses only part of the question. (Result of a search using Anthropic Claude)
+
+**Classical architectural views.** The *physical view* in Kruchten's 4+1 view model describes the mapping of the software onto the hardware and thus corresponds to the traditional, undivided concept of system architecture as described in the problem areas. The deployment view in arc42 describes the technical infrastructure and the mapping of the building blocks onto it; where there are several environments (e.g., development, test, production), it is to be created for each environment. In its deployment diagrams, C4 explicitly distinguishes between the elements of the static model and their instances (*software system instances*, *container instances*) in a particular environment. Both thus essentially describe what is called the deployment model here. Neither provides for an abstract system architecture independent of the execution environment or a concrete system architecture for a type of execution environment as models in their own right.
+
+**Model Driven Architecture (MDA).** The OMG distinguishes between a platform-independent model (PIM) and platform-specific models (PSM), which are derived from the PIM through a mapping. Structurally, this corresponds to the relationship between abstract and concrete system architecture. MDA, however, aims at generating implementations for middleware platforms, not at deployment onto execution environments or at assigning areas of responsibility.
+
+**TOSCA.** The OASIS specification TOSCA distinguishes between node types, topology templates, and the instance model of a running service. This largely corresponds to the sequence of element types of an execution environment, concrete system architecture or deployment model, and runtime component model. TOSCA explicitly sees itself as a technology-neutral and vendor-neutral language. Abstract node templates, which the orchestrator replaces with concrete implementations only at deployment time, also make it possible to describe a level that is independent of the concrete platform. The focus, however, is on the topology of a service, not on the capabilities and constraints of the components in the sense of the abstract system architecture.
+
+**Essential Deployment Metamodel (EDMM).** Derived at the University of Stuttgart from an analysis of 13 deployment technologies, EDMM describes deployments independently of a particular deployment technology, and its models can be transformed into concrete technologies such as Terraform, Ansible, or Kubernetes. It thus abstracts from the tool used to implement an installation, but not from the type of execution environment: an EDMM model still describes concrete components such as VMs from a particular provider or a particular database service. It therefore corresponds more closely to a concrete system architecture formulated in a tool-neutral way.
+
+**Open Application Model (OAM) and Score.** OAM separates *components*, which are provided by development, from *traits* such as autoscaling, upgrade strategies, or ingress routing, which according to the specification represent *operator concerns* and are added by the application operator role. The reference implementation is KubeVela. Score, a CNCF sandbox project, draws a similar line between the environment-agnostic description of a workload, which is the developer's responsibility, and its environment-specific implementation by the platform; the specification explicitly sees itself as a contract between development and operations. Both thus implement the idea of the predetermined breaking point as a specification format; the workload description acts, in a sense, as a contract between development and the platform team.
+
+**Models@run.time.** This line of research understands a runtime model as a causally connected self-representation of a running system that reflects its structure, behavior, or goals and can be manipulated at runtime; it serves as the basis for self-adaptation in the sense of MAPE-K. The focus is often on behavioral models, such as Markov chains or queueing models for evaluating and predicting quality attributes. The runtime component model, by contrast, is a purely structural, observed model of the elements actually present. It comes closest to architecture-based approaches to self-adaptation such as Rainbow, which use an architectural model of the running system as the basis for adaptations.
+
+**Patterns.** That architectural and design patterns differ mainly in the granularity of their elements is frequently noted in the literature. A systematic reduction to common fundamental patterns, as outlined here, is by contrast not widespread.
+
+Compared with these approaches, this article focuses on three points: deriving the structure from the type/instance dilemma of the concept of system architecture, the variable assignment of the models to different parties via explicit predetermined breaking points, and the significance of the conceptual separation as a common language. Within this framework, the specifications mentioned can be classified as concrete manifestations of individual levels or transitions.
+
+### Sources
+
+- P. Kruchten: [The 4+1 View Model of Architecture](https://www.ics.uci.edu/~michele/Teaching/INF117-S08/Krutchten%204+1View%20SWArch.pdf), IEEE Software 12(6), 1995
+- [arc42](https://arc42.org/) and [C4 Model](https://c4model.com/)
+- OMG: [Model Driven Architecture (MDA)](https://www.omg.org/mda/specs.htm)
+- OASIS: [TOSCA Version 2.0](https://docs.oasis-open.org/tosca/TOSCA/v2.0/TOSCA-v2.0.html)
+- M. Wurster et al.: [The Essential Deployment Metamodel: A Systematic Review of Deployment Automation Technologies](https://arxiv.org/abs/1905.07314) ([DOI 10.1007/s00450-019-00412-x](https://doi.org/10.1007/s00450-019-00412-x))
+- [Open Application Model Specification](https://github.com/oam-dev/spec)
+- [Score Specification](https://github.com/score-spec/spec) and [documentation](https://docs.score.dev/docs/)
+- N. Bencomo, S. Götz, H. Song: [Models@run.time: a guided tour of the state of the art and research challenges](https://publications.aston.ac.uk/id/eprint/37117), Software and Systems Modeling 18(5), 2019
+- D. Garlan et al.: [Rainbow: Architecture-Based Self-Adaptation with Reusable Infrastructure](https://www.cs.cmu.edu/~able/publications/computer04/), IEEE Computer 37(10), 2004
+
+## Appendix C: Literature and Technologies Mentioned
+
+### Literature
+
+- M. van Steen, A. S. Tanenbaum: [Distributed Systems](https://www.distributed-systems.net/), 3rd edition, 2017
+- E. Gamma, R. Helm, R. Johnson, J. Vlissides: *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, 1994
+- E. Evans: *Domain-Driven Design: Tackling Complexity in the Heart of Software*, Addison-Wesley, 2003
+- J. O. Kephart, D. M. Chess: *The Vision of Autonomic Computing*, IEEE Computer 36(1), 2003 (origin of the MAPE-K model)
+- D. Ongaro, J. Ousterhout: [In Search of an Understandable Consensus Algorithm](https://www.usenix.org/node/184041), USENIX ATC 2014 (Raft, see also [raft.github.io](https://raft.github.io/))
+- I. Stoica et al.: [Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications](https://pdos.csail.mit.edu/archive/6.824-2012/papers/stoica-chord.pdf), ACM SIGCOMM 2001
+- M. Fowler: [CQRS](https://martinfowler.com/bliki/CQRS.html)
+
+### Kubernetes and Ecosystem
+
+- [Kubernetes](https://kubernetes.io/), in particular [Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) and [Server-Side Apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)
+- [Cluster Autoscaler](https://github.com/kubernetes/autoscaler)
+- [kcp](https://github.com/kcp-dev/kcp)
+- [Gardener](https://gardener.cloud/)
+- [Helm](https://helm.sh/)
+- [Container Network Interface (CNI)](https://www.cni.dev/) and [Container Storage Interface (CSI)](https://github.com/container-storage-interface/spec)
+- [etcd](https://etcd.io/)
+
+### Amazon Web Services
+
+- [Amazon EC2 Auto Scaling](https://aws.amazon.com/ec2/autoscaling/)
+- [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/)
+- [Elastic IP Addresses](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
+
+### Messaging and Other
+
+- [Apache Kafka](https://kafka.apache.org/), [NATS](https://nats.io/), [RabbitMQ](https://www.rabbitmq.com/), [Redis](https://redis.io/)
+- [NGINX](https://nginx.org/)
+- [Java Swing](https://docs.oracle.com/javase/tutorial/uiswing/)

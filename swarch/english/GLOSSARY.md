@@ -75,6 +75,7 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | strukturelle Muster | structural patterns | |
 | Replikationsmuster | replication patterns | |
 | Musterabbildung | pattern mapping | |
+| Dekompositionsebene | level of decomposition | |
 | Beauftragung | request | |
 | Beauftragungsmuster | request pattern | |
 | Auftraggeber / Auftragnehmer | requester / provider | |

@@ -152,10 +152,10 @@ Dies erlaubt jetzt ganz verschiedene konkrete Architekturen für Deployments auf
    - ein lokales Netzwerk für die beiden Server zur internen Kommunikation
 4. Auf einem Kubernetes-Cluster verwenden wir:
     - Container-Images für die beiden Komponenten
-    - ein Deployment für die Applikation und ein StatefulSet mit PersistentVolumeClaim für die Datenhaltung
-    - einen Service (ohne Stickiness)
-    - einen Ingress für diesen Service (ohne Stickiness)
-    - einen HorizontalPodAutoscaler für das Applikations-Deployment
+    - ein *Deployment* für die Applikation und ein *StatefulSet* mit *PersistentVolumeClaim* für die Datenhaltung
+    - einen *Service* (ohne Stickiness)
+    - einen *Ingress* für diesen *Service* (ohne Stickiness)
+    - einen *HorizontalPodAutoscaler* für das Applikations-*Deployment*
 
 Alle diese (konkreten) Architekturen sind grundlegend verschieden, obwohl sie die gleichen Komponenten der Entwicklung verwenden. Damit ist genau die eingangs genannte Eigenschaft klassischer technischer Systeme aufgehoben: Ein Softwaresystem desselben Typs ist nicht mehr zwingend aus den gleichen Komponenten aufgebaut, die auf die gleiche Art und Weise miteinander interagieren. Die Umsetzung der Softwarekomponenten eröffnet einen Möglichkeitsraum, legt aber nicht zwingend eine bestimmte Umsetzung auf einer bestimmten Ausführungsumgebung fest.
 Viele weitere Architekturen sind denkbar; auch andere Typen von Ausführungsumgebungen können andere konkrete Architekturen erlauben oder gar erfordern.
@@ -374,8 +374,8 @@ Self-Adaptation lässt sich entlang der eingeführten Modelle in drei grundsätz
 Zur dritten Klasse zählt bereits ein Teil der logischen Elemente einer Ausführungsumgebung; sie bilden eine generische Form der Self-Adaptation. Das gilt nicht für Elemente, die lediglich eine formale Umsetzung auf eine Gruppe anderer (technischer) Elemente beschreiben, sondern nur für solche, die eine Anpassung auf Basis des aktuellen Systemzustands beschreiben, etwa ein *HorizontalPodAutoscaler*. Alle Anpassungen, die allein mit Standardmetriken auf der Ebene der Ausführungsumgebung möglich sind, übernimmt damit die Umgebung selbst.
 
 In unserem Beispiel der Kubernetes-Ausführungsumgebung findet die dritte Klasse sogar auf mehreren Ebenen statt:
-- *Bezogen auf die Anwendungsinstanz:* Abhängig von Metriken der Pods und von umgebungsspezifischen Fehlern (z. B. Crash wegen Speichermangel oder Problemen auf Cluster-Knoten) werden Pods hinzugefügt oder entfernt, um auf Fehler oder ein verändertes Nutzungsprofil zu reagieren. Die Anpassung betrifft zwar die Anwendung, wird aber vollständig durch Mechanismen der Ausführungsumgebung umgesetzt. Die Anwendungskomponenten müssen dazu höchstens Metriken bereitstellen. Das Änderungsmanagement entsprechend dem MAPE-K-Modell wird komplett durch die Umgebung gewährleistet und erfordert keine anwendungsspezifische Lösung.
-- *Bezogen auf die Ausführungsumgebung selbst:* Der Kubernetes-Cluster ist hier selbst die Anwendung und passt sich an veränderte Last- oder Fehlersituationen an, indem z. B. über einen Cluster-Autoscaler weitere Knoten hinzugefügt werden, um einer sich verändernden Zahl an Pods Rechnung zu tragen.
+- *Bezogen auf die Anwendungsinstanz:* Abhängig von Metriken der *Pods* und von umgebungsspezifischen Fehlern (z. B. Crash wegen Speichermangel oder Problemen auf Cluster-Knoten) werden *Pods* hinzugefügt oder entfernt, um auf Fehler oder ein verändertes Nutzungsprofil zu reagieren. Die Anpassung betrifft zwar die Anwendung, wird aber vollständig durch Mechanismen der Ausführungsumgebung umgesetzt. Die Anwendungskomponenten müssen dazu höchstens Metriken bereitstellen. Das Änderungsmanagement entsprechend dem MAPE-K-Modell wird komplett durch die Umgebung gewährleistet und erfordert keine anwendungsspezifische Lösung.
+- *Bezogen auf die Ausführungsumgebung selbst:* Der Kubernetes-Cluster ist hier selbst die Anwendung und passt sich an veränderte Last- oder Fehlersituationen an, indem z. B. über einen Cluster-Autoscaler weitere Knoten hinzugefügt werden, um einer sich verändernden Zahl an *Pods* Rechnung zu tragen.
 
 Änderungen des Deployment-Modells (Klasse 2) sind beispielsweise erforderlich, falls keine entsprechenden logischen Elemente in der Ausführungsumgebung bereitgestellt werden oder strukturelle Änderungen des Deployments notwendig werden. Dies könnte z. B. die Ausbreitung des Deployments auf mehrere Kubernetes-Cluster sein oder zusätzliche Softwareinstanzen für bestimmte Nutzungsprofile oder neue Nutzergruppen.
 
@@ -390,6 +390,8 @@ Solche Anpassungen sind allerdings nur möglich, wenn sie in der Architektur vor
 Der dritte Problembereich bezieht sich auf die architektonischen Muster und ihre Bedeutung in den beiden Architekturbereichen der abstrakten Systemarchitektur und der Softwarearchitektur. Wie wir gesehen haben, lassen sich viele, wenn nicht sogar die meisten der in diesen Bereichen identifizierten Muster als technische Umsetzungen grundsätzlicherer Struktur- und Interaktionsmuster betrachten.
 
 Es bietet sich daher an, diese Muster zunächst unabhängig von den beiden Architekturbereichen zu betrachten und grundsätzlicher zu formulieren. Dies soll hier nur anhand einiger weniger Beispiele erfolgen, um die dahinterstehende Idee zu verdeutlichen.
+
+Solche grundlegenden Muster sind dabei nicht an eine bestimmte Ebene gebunden. Sie lassen sich im Prinzip auf allen Dekompositionsebenen eines Softwaresystems anwenden: von der Aufteilung eines Systems in Subsysteme und deploybare Komponenten über die innere Struktur einzelner Komponenten bis hin zu Modulen, Klassen und Funktionen.
 
 Am Anfang steht der Wunsch, die Funktionalität von Software und Softwaresystemen zu strukturieren, um bei nicht trivialen Anwendungen separat handhabbare, kleinere Einheiten mit einem fest umrissenen funktionalen Fokus betrachten zu können.
 
@@ -588,7 +590,7 @@ Die Beschreibung grundlegender Architekturmuster macht die Gemeinsamkeiten von S
 
 **Deployment-Modell.** Instanziierung einer konkreten Systemarchitektur auf einer bestimmten Instanz des Typs von Ausführungsumgebung, für den die Architektur entworfen wurde. Es ist kein Architekturmodell.
 
-**Grundlegendes Architekturmuster.** Muster, das unabhängig vom Architekturbereich beschrieben wird und sich sowohl in der abstrakten Systemarchitektur als auch in der Softwarearchitektur umsetzen lässt, z. B. das Schichten-, Pipeline- oder Schwarzes-Brett-Muster.
+**Grundlegendes Architekturmuster.** Muster, das unabhängig vom Architekturbereich beschrieben wird und sich im Prinzip auf allen Dekompositionsebenen eines Softwaresystems umsetzen lässt, in der abstrakten Systemarchitektur ebenso wie in der Softwarearchitektur, z. B. das Schichten-, Pipeline- oder Schwarzes-Brett-Muster.
 
 **Instanziierung.** Überführung einer konkreten Systemarchitektur in Elemente einer bestimmten Instanz einer Ausführungsumgebung. Ihr Ergebnis ist ein Deployment-Modell.
 
