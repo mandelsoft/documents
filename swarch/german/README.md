@@ -33,14 +33,14 @@ Zunächst betrachten wir die gängige Definition der beiden Begriffe Systemarchi
 
 2. Softwarearchitektur (The Code Realm)
 
-   Die Softwarearchitektur ist konzeptionell eine Teilmenge der Systemarchitektur, fokussiert sich jedoch rein auf den digitalen und logischen Raum des Quellcodes.
+   Die Softwarearchitektur ist konzeptionell eine Teilmenge der Systemarchitektur, fokussiert sich jedoch rein auf den logischen Raum des Quellcodes.
 
    Typische Fragestellungen:
    - Wie ist die modulare Struktur eines Controllers oder Operators aufgebaut (z. B. Trennung von Reconcile-Loop, API-Definitionen und Business-Logik)?
    - Welche Entwurfsmuster (z. B. Observer, Factory, Adapter) werden verwendet, um lose Kopplung zu erreichen?
    - Wie wird Server-Side Apply oder ein API-Schema in Go für Custom Resource Definitions (CRDs) implementiert?
 
-   Bezug: Sie sorgt dafür, dass der Code auch bei wachsender Komplexität erweiterbar, testbar und fehlerarm bleibt.
+   Bezug: Sie sorgt dafür, dass der Code auch bei wachsender Komplexität wartbar, erweiterbar, testbar und fehlerarm bleibt.
 
 In verteilten Systemen (wie modernen Cloud-Plattformen) greifen beide Architekturen eng ineinander. Betrachten wir z. B. die Architektur eines Service-Providers auf Basis von kcp oder Kubernetes:
 
@@ -78,7 +78,7 @@ Mit dem Aufkommen von Software und damit von Softwaresystemen wurde diese Bedeut
 
 Software wurde zunächst als ein weiterer Bestandteil eines technischen Systems gesehen. Sie lief typischerweise auf einem oder wenigen sorgfältig verwalteten Rechnern, in einem engen Rahmen, den die Entwicklung vorgab. Bei technischen Anwendungen war sie weiterhin tief mit den Gegebenheiten des zugrundeliegenden technischen Systems, wie Aktoren und Sensoren, verwoben.
 
-Der Fokus lag also zunächst auf der Softwarearchitektur. Reine Desktop-Komponenten (z. B. MS Excel oder Adobe Acrobat) vereinen die Benutzerschnittstelle mit der kompletten Logik und u. U. auch der Datenpersistenz. Systemarchitektur bedeutet hier, festzulegen, auf welcher Hardware das Softwareprodukt installierbar ist. Unter Umständen umfasst dies auch die Verteilung der Anwendung auf mehrere Prozesse. Auch hier ist die Architektur eines Systems eng mit der Software verbunden.
+Der Fokus lag also zunächst auf der Softwarearchitektur. Zentrale Systeme und später Desktop-Komponenten (z. B. MS Excel oder Adobe Acrobat) werden lokale bedient und vereinen die Benutzerschnittstelle mit der kompletten Logik und u. U. auch der Datenpersistenz. Systemarchitektur bedeutet hier, festzulegen, auf welcher Hardware das Softwareprodukt installierbar ist. Unter Umständen umfasst dies auch die Verteilung der Anwendung auf mehrere Prozesse. Auch hier ist die Architektur eines Systems eng mit der Software verbunden.
 
 Der nächste Schritt waren zentrale Anwendungen, auf die Nutzer von ihren Endgeräten aus über ein Netzwerk zugreifen. Im einfachsten Fall waren diese Clients generische Terminals, die Inhalte zentraler Server darstellten.
 
@@ -93,15 +93,15 @@ Die Verwendung des Begriffs 'verteiltes System' bezieht sich auf die Definition 
 > A distributed system is a collection of autonomous computing elements
 that appears to its users as a single coherent system.
 
-Trotz verteilter Anwendungen war die IT geprägt durch manuell verwaltete und mehr oder weniger statische IT-Landschaften. Sie bestanden aus sorgsam konfigurierten Servern mit ihren Softwareinstallationen. Auch heute sind solche Umgebungen noch weit verbreitet. Hosting-Anbieter und IT-Infrastrukturen wie die von VMware bauen darauf.
+Trotz verteilter Anwendungen war die IT geprägt durch manuell verwaltete und mehr oder weniger statische IT-Landschaften. Sie bestanden aus sorgsam konfigurierten Servern mit ihren Softwareinstallationen. Auch heute sind solche Umgebungen noch weit verbreitet. Hosting-Anbieter und IT-Infrastrukturen wie die von VMware bauen ihr Geschäftsmodell darauf auf.
 
 Auf den Erfahrungen und Softwarestrukturen dieser Zeit gründet sich die heutige Definition von System- und Softwarearchitektur, also auf einer Zeit vor der allgegenwärtigen Verwendung verteilter Software in agilen Deployment-Umgebungen. Mit dem Wandel dieser Umgebungen passt sie jedoch immer weniger zu den Szenarien, die sie beschreiben soll.
 
-Ein erster Hinweis darauf zeigt sich in einem wesentlichen Unterschied von Softwaresystemen gegenüber traditionellen technischen Systemen: Software selbst ist ein rein passives Element. Es benötigt eine technische Umgebung zu seiner Ausführung: Speicher, Prozessoren oder, abstrakter, Computersysteme oder eine ganze IT-Infrastruktur.
+Ein erster Hinweis darauf zeigt sich in einem wesentlichen Unterschied von Softwaresystemen gegenüber traditionellen technischen Systemen: Software selbst ist ein rein passives Element. Es benötigt eine technische Umgebung zu seiner Ausführung: Speicher, Prozessoren oder, abstrakter, Computersysteme oder eine ganze IT-Infrastruktur bzw. den von den Hyperscalern unterstützten Abstraktionen.
 
 Anfangs waren Ausführungsumgebung und Software eng verzahnt. Mit elastischen Cloud-Umgebungen, ob Public oder Private Cloud, hat sich das grundlegend geändert. In solchen elastischen Umgebungen können IT-Strukturen wie Server-Landschaften, Netzwerkarchitekturen und Softwareinstallationen dynamisch erzeugt und bei Bedarf automatisiert angepasst werden. Die Verteilung und das Deployment von Applikationen werden nicht mehr vollständig durch die Entwicklung bestimmt. Die Entwicklung setzt lediglich den Rahmen, indem sie Möglichkeiten und Beschränkungen des Deployments definiert. Die Ausführungsumgebung wird damit zunehmend unabhängig von der Software.
 
-Interessanterweise bleibt die Einheit von System- und Softwarearchitektur auch in modernen Cloud-basierten DevOps-Umgebungen oft erhalten: Dienste werden zentral bereitgestellt und konsumiert, eine eigene Installation ist nicht nötig. Die Entwicklung oder zumindest der Anbieter betreibt die Software selbst. Auch hier liegt die Systemarchitektur im herkömmlichen Sinne direkt in einer Hand. 
+Interessanterweise bleibt die Interpretation von System- und Softwarearchitektur auch in modernen Cloud-basierten DevOps-Umgebungen oft erhalten: Dienste werden zentral bereitgestellt und konsumiert, eine eigene Installation ist nicht nötig. Die Entwicklung oder zumindest der Anbieter betreibt die Software selbst. Auch hier liegt die Systemarchitektur im herkömmlichen Sinne direkt in einer Hand. 
 
 Also, alles kein Problem? Leider nicht, da dabei zwei wesentliche Aspekte ausser Acht gelassen werden:
 - Anwendungen verwenden zunehmend Komponenten anderer Hersteller, die in der eigenen Ausführungsumgebung betrieben werden.
@@ -111,7 +111,7 @@ Die Verantwortung verteilt sich damit tatsächlich auf unabhängige Bereiche, wi
 
 Damit gerät der Architekturbegriff in das bekannte Dilemma zwischen Typ (oder Klasse) und Instanz. Ein Begriff kann auf zwei unterschiedlichen Interpretationsebenen verwendet werden: zur Bezeichnung eines Typs oder einer Klasse von beliebig instanziierbaren Elementen oder zur Bezeichnung der Instanzen selbst.
 
-Aussagen mit solchen Begriffen gelten häufig auf beiden Ebenen, aber nicht immer. Oft werden solche Begriffe auch hybrid verwendet, nämlich für eine im Prinzip beliebige Instanz innerhalb eines Systems.
+Aussagen mit solchen Begriffen gelten häufig auf beiden Ebenen, aber nicht immer. Oft werden solche Begriffe auch hybrid verwendet, nämlich für eine im Prinzip beliebige Instanz dieses Typs innerhalb eines Systems.
 
 | Interpretation | Beispiel                                                                     |
 |----------------|------------------------------------------------------------------------------|
@@ -157,7 +157,7 @@ Dies erlaubt jetzt ganz verschiedene konkrete Architekturen für Deployments auf
     - einen *Ingress* für diesen *Service* (ohne Stickiness)
     - einen *HorizontalPodAutoscaler* für das Applikations-*Deployment*
 
-Alle diese (konkreten) Architekturen sind grundlegend verschieden, obwohl sie die gleichen Komponenten der Entwicklung verwenden. Damit ist genau die eingangs genannte Eigenschaft klassischer technischer Systeme aufgehoben: Ein Softwaresystem desselben Typs ist nicht mehr zwingend aus den gleichen Komponenten aufgebaut, die auf die gleiche Art und Weise miteinander interagieren. Die Umsetzung der Softwarekomponenten eröffnet einen Möglichkeitsraum, legt aber nicht zwingend eine bestimmte Umsetzung auf einer bestimmten Ausführungsumgebung fest.
+Alle diese (konkreten) Architekturen sind grundlegend verschieden, obwohl sie die gleichen Komponenten der Entwicklung verwenden. Damit ist genau die eingangs genannte Eigenschaft klassischer technischer Systeme aufgehoben: Ein Softwaresystem desselben Typs ist nicht mehr zwingend aus den gleichen technischen Komponenten aufgebaut, die auf die gleiche Art und Weise miteinander interagieren. Die Umsetzung der Softwarekomponenten eröffnet einen Möglichkeitsraum, legt aber nicht zwingend eine bestimmte Umsetzung auf einer bestimmten Ausführungsumgebung fest.
 Viele weitere Architekturen sind denkbar; auch andere Typen von Ausführungsumgebungen können andere konkrete Architekturen erlauben oder gar erfordern.
 
 Was beschreibt also die Systemarchitektur? Wird sie unabhängig von der Interpretationsebene (Typ/Instanz) verwendet, vermischt sie Zuständigkeiten und schränkt den Möglichkeitsraum unnötig ein.
@@ -300,7 +300,7 @@ Die Elemente eines Deployment-Modells sind damit durch den Typ der Ausführungsu
 
 Damit ergeben sich drei aufeinander aufbauende Ebenen:
 - Die *abstrakte Systemarchitektur* beschreibt die deploybaren Softwarekomponenten mit ihren Fähigkeiten und Beschränkungen, unabhängig von einer Ausführungsumgebung.
-- Eine *konkrete Systemarchitektur* beschreibt, wie das System auf einem bestimmten Typ von Ausführungsumgebung deployt werden kann. Sie ist gewissermassen eine Instanz der abstrakten Systemarchitektur für diesen Typ.
+- Eine *konkrete Systemarchitektur* beschreibt, wie das durch die abstrakte Systemarchitektur beschriebene System auf einem bestimmten Typ von Ausführungsumgebung deployt werden kann. Sie ist gewissermassen eine Instanz der abstrakten Systemarchitektur für diesen Typ.
 - Ein *Deployment-Modell* beschreibt die Instanziierung einer konkreten Systemarchitektur auf einer dedizierten Instanz der Ausführungsumgebung. Es ist damit die Instanz der konkreten Systemarchitektur in dieser Umgebung.
 
 
@@ -368,7 +368,7 @@ All das setzt voraus, dass die beteiligten Bereiche überhaupt benannt und mit e
 Self-Adaptation lässt sich entlang der eingeführten Modelle in drei grundsätzliche Klassen aufteilen:
 
 1. *Anpassung der Anwendung:* Spezifische Anwendungskomponenten werden über speziell dafür vorgesehene Schnittstellen beeinflusst, etwa durch Konfiguration oder Verhaltenssteuerung. Diese Anpassungen sind applikationsspezifisch und müssen von der Software selbst vorgesehen sein.
-2. *Änderung des Deployment-Modells:* Die Instanziierung der konkreten Systemarchitektur wird verändert, z. B. durch zusätzliche Instanzen von Komponenten oder die Ausdehnung auf weitere Umgebungen. Dies liegt in der Verantwortung des Betriebs bzw. einer von ihm eingesetzten Steuerung.
+2. *Änderung des Deployment-Modells:* Die Instanziierung der konkreten Systemarchitektur wird verändert, z. B. durch zusätzliche Instanzen von Komponenten oder die Ausdehnung auf weitere Umgebungen. Dies liegt in der Verantwortung des Betriebs bzw. einer von ihm eingesetzten Steuerung als Teil des System-Managements.
 3. *Änderung des Runtime-Komponenten-Modells:* Die Ausführungsumgebung passt auf Basis ihrer eigenen Mechanismen und der logischen Elemente des Deployment-Modells die technischen Elemente selbstständig an.
 
 Zur dritten Klasse zählt bereits ein Teil der logischen Elemente einer Ausführungsumgebung; sie bilden eine generische Form der Self-Adaptation. Das gilt nicht für Elemente, die lediglich eine formale Umsetzung auf eine Gruppe anderer (technischer) Elemente beschreiben, sondern nur für solche, die eine Anpassung auf Basis des aktuellen Systemzustands beschreiben, etwa ein *HorizontalPodAutoscaler*. Alle Anpassungen, die allein mit Standardmetriken auf der Ebene der Ausführungsumgebung möglich sind, übernimmt damit die Umgebung selbst.
@@ -415,7 +415,7 @@ Für die Resultatsynchronisation gibt es wiederum mehrere Muster:
    - Polling: Der Aufrufer fragt aktiv zu selbstgewählten Zeitpunkten, ob bereits ein Ergebnis vorliegt und ob die Operation abgeschlossen ist.
    - Callback: Bei Abschluss der Operation oder bei Verfügbarkeit von Zwischenresultaten erfolgt ein Callback an eine beim Aufruf mitgeteilte Operation.
 
-Darüber lässt sich das Verhalten von Implementierungen für herkömmliche Prozeduraufrufe, objektbasierte Methodenaufrufe, Interaktion von Threads oder Coroutinen, aber auch die Beauftragung zwischen verteilten Komponenten, wie Client-Server-Beziehungen, HTTP(S)-Requests (mit oder ohne Callbacks) ableiten und beschreiben.
+Darüber lässt sich das Verhalten von Implementierungen für herkömmliche Prozeduraufrufe, objektbasierte Methodenaufrufe, Interaktion von Threads oder Coroutinen, aber auch die Beauftragung zwischen verteilten Komponenten, wie Client-Server-Beziehungen, HTTP(S) oder RPC-Requests (mit oder ohne Callbacks) ableiten und beschreiben.
 
 Statt dedizierter Aufrufe kann die Interaktion auch durch die Übertragung eines Datenstroms (Stream)
 erfolgen. Dieser kann strukturiert oder unstrukturiert, unidirektional oder bidirektional sein. Der Sender schickt einen Datenstrom an einen Empfänger, der ihn interpretiert und weiterverarbeitet, bis der Datenfluss endet.
@@ -517,7 +517,7 @@ Dazu ergeben sich verschiedene Szenarien:
   </p>
 
 
-  Eine solche Replikation kann sowohl auf Ebene der abstrakten Systemarchitektur erfolgen als auch im Rahmen der Softwarearchitektur innerhalb eines Programms. Im zweiten Fall sind parallele Mechanismen, wie z. B. Threads oder Go-Routinen, beteiligt. Das Load-Balancing wird typischerweise über Queues erreicht.
+  Eine solche Replikation kann sowohl auf Ebene der abstrakten Systemarchitektur erfolgen als auch im Rahmen der Softwarearchitektur innerhalb eines Programms. Im zweiten Fall sind parallele Mechanismen, wie z. B. Threads oder Go-Routinen, beteiligt. Das Load-Balancing wird typischerweise über Queues erreicht. Als typisches Beispiel können Webserver dienen, bei denen Requests durch mehrere Threads bearbeitet werden.
 
 - **Zustandsbehaftete Komponenten**
 
@@ -536,6 +536,8 @@ Dazu ergeben sich verschiedene Szenarien:
   - **Auslagerung der Daten**
 
     Statt selbst Daten zu halten, kann auf eine Kombination anderer Muster zurückgegriffen werden. Es ist also kein eigenständiges Muster, sondern die Kombination der Skalierung rein funktionaler Komponenten mit einem vertikalen Verteilungsmuster. Die Instanzen selbst werden zu rein funktionalen Komponenten und die Datenhaltung wird in eine gemeinsam benutzte Schicht verlagert. Diese kann z. B. eine zentrale Datenbank sein oder eine Komponente zur verteilten Datenhaltung entsprechend dem vorigen Fall. 
+
+Daneben sind beliebige Kombinationen möglich, z. B. die Verwendung eines Caches für häufig benötigte Daten, die als Original nicht auf der jeweiligen Instanz gespeichert sind.
 
 #### Session-basierte Beauftragung
 

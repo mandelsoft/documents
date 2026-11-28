@@ -39,7 +39,7 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 
 | Deutsch | Englisch | Anmerkung |
 |---|---|---|
-| Sollbruchstelle | predetermined breaking point | |
+| Sollbruchstelle | cut point | beim ersten Auftreten *designated cut point* |
 | Verantwortungsbereich | area of responsibility | |
 | Zuständigkeit | responsibility | |
 | Hersteller | vendor | Hersteller von Software |
