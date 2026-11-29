@@ -371,7 +371,7 @@ Self-Adaptation lässt sich entlang der eingeführten Modelle in drei grundsätz
 2. *Änderung des Deployment-Modells:* Die Instanziierung der konkreten Systemarchitektur wird verändert, z. B. durch zusätzliche Instanzen von Komponenten oder die Ausdehnung auf weitere Umgebungen. Dies liegt in der Verantwortung des Betriebs bzw. einer von ihm eingesetzten Steuerung als Teil des System-Managements.
 3. *Änderung des Runtime-Komponenten-Modells:* Die Ausführungsumgebung passt auf Basis ihrer eigenen Mechanismen und der logischen Elemente des Deployment-Modells die technischen Elemente selbstständig an.
 
-Zur dritten Klasse zählt bereits ein Teil der logischen Elemente einer Ausführungsumgebung; sie bilden eine generische Form der Self-Adaptation. Das gilt nicht für Elemente, die lediglich eine formale Umsetzung auf eine Gruppe anderer (technischer) Elemente beschreiben, sondern nur für solche, die eine Anpassung auf Basis des aktuellen Systemzustands beschreiben, etwa ein *HorizontalPodAutoscaler*. Alle Anpassungen, die allein mit Standardmetriken auf der Ebene der Ausführungsumgebung möglich sind, übernimmt damit die Umgebung selbst.
+Zur dritten Klasse zählt bereits ein Teil der logischen Elemente einer Ausführungsumgebung; sie bilden eine generische Form der Self-Adaptation. Das gilt nicht für Elemente, die lediglich eine formale Umsetzung auf eine statische Gruppe anderer (technischer) Elemente beschreiben, sondern nur für solche, die eine dynamische Anpassung auf Basis des aktuellen Systemzustands beschreiben, etwa ein *HorizontalPodAutoscaler*. Alle Anpassungen, die allein mit Standardmetriken auf der Ebene der Ausführungsumgebung möglich sind, übernimmt damit die Umgebung selbst.
 
 In unserem Beispiel der Kubernetes-Ausführungsumgebung findet die dritte Klasse sogar auf mehreren Ebenen statt:
 - *Bezogen auf die Anwendungsinstanz:* Abhängig von Metriken der *Pods* und von umgebungsspezifischen Fehlern (z. B. Crash wegen Speichermangel oder Problemen auf Cluster-Knoten) werden *Pods* hinzugefügt oder entfernt, um auf Fehler oder ein verändertes Nutzungsprofil zu reagieren. Die Anpassung betrifft zwar die Anwendung, wird aber vollständig durch Mechanismen der Ausführungsumgebung umgesetzt. Die Anwendungskomponenten müssen dazu höchstens Metriken bereitstellen. Das Änderungsmanagement entsprechend dem MAPE-K-Modell wird komplett durch die Umgebung gewährleistet und erfordert keine anwendungsspezifische Lösung.
@@ -393,7 +393,7 @@ Es bietet sich daher an, diese Muster zunächst unabhängig von den beiden Archi
 
 Solche grundlegenden Muster sind dabei nicht an eine bestimmte Ebene gebunden. Sie lassen sich im Prinzip auf allen Dekompositionsebenen eines Softwaresystems anwenden: von der Aufteilung eines Systems in Subsysteme und deploybare Komponenten über die innere Struktur einzelner Komponenten bis hin zu Modulen, Klassen und Funktionen.
 
-Am Anfang steht der Wunsch, die Funktionalität von Software und Softwaresystemen zu strukturieren, um bei nicht trivialen Anwendungen separat handhabbare, kleinere Einheiten mit einem fest umrissenen funktionalen Fokus betrachten zu können.
+Am Anfang steht der Wunsch, die Funktionalität von Software und Softwaresystemen zu strukturieren, um bei nicht trivialen Anwendungen separat handhabbare, kleinere, überschaubare Einheiten mit einem fest umrissenen funktionalen Fokus betrachten zu können.
 
 ### Interaktionsmuster
 
@@ -415,7 +415,7 @@ Für die Resultatsynchronisation gibt es wiederum mehrere Muster:
    - Polling: Der Aufrufer fragt aktiv zu selbstgewählten Zeitpunkten, ob bereits ein Ergebnis vorliegt und ob die Operation abgeschlossen ist.
    - Callback: Bei Abschluss der Operation oder bei Verfügbarkeit von Zwischenresultaten erfolgt ein Callback an eine beim Aufruf mitgeteilte Operation.
 
-Darüber lässt sich das Verhalten von Implementierungen für herkömmliche Prozeduraufrufe, objektbasierte Methodenaufrufe, Interaktion von Threads oder Coroutinen, aber auch die Beauftragung zwischen verteilten Komponenten, wie Client-Server-Beziehungen, HTTP(S) oder RPC-Requests (mit oder ohne Callbacks) ableiten und beschreiben.
+Darüber lässt sich das Verhalten von Implementierungen für herkömmliche Prozeduraufrufe, objektbasierte Methodenaufrufe, Nachrichtenaustausch, Interaktion von Threads oder Coroutinen, aber auch die Beauftragung zwischen verteilten Komponenten, wie Client-Server-Beziehungen, HTTP(S) oder RPC-Requests (mit oder ohne Callbacks) ableiten und beschreiben.
 
 Statt dedizierter Aufrufe kann die Interaktion auch durch die Übertragung eines Datenstroms (Stream)
 erfolgen. Dieser kann strukturiert oder unstrukturiert, unidirektional oder bidirektional sein. Der Sender schickt einen Datenstrom an einen Empfänger, der ihn interpretiert und weiterverarbeitet, bis der Datenfluss endet.
@@ -423,7 +423,7 @@ Beide Seiten verwenden dabei Beauftragungen zum Senden oder Empfangen von Datenb
 
 Dabei wird jedoch die Abstraktionsebene gewechselt. Dies zeigt zweierlei:
 - Bei der Beschreibung und Betrachtung solcher Muster muss darauf geachtet werden, nicht verschiedene Abstraktionsebenen oder Detaillierungsgrade zu vermischen, um sauber zwischen einem Muster und seiner Implementierung zu unterscheiden.
-- Auf verschiedenen Architektur- oder Abstraktionsebenen können die Muster gemischt werden. Das gilt insbesondere auch für Systeme und Subsysteme.
+- Auf verschiedenen Architektur-, Dekompositions- oder Abstraktionsebenen können die Muster gemischt werden. Das gilt insbesondere auch für Systeme und Subsysteme.
 
 ### Strukturelle Muster
 
@@ -465,7 +465,7 @@ Im Bereich der Softwarearchitektur fallen z. B. Plugin-Modelle unter dieses Must
 
 #### Event-Bus / Publish-Subscribe
 
-Eine spezialisierte Variante der Sternarchitektur ist ein Event-Bus. Hier reduziert sich das zentrale Element auf die Propagierung von Zustandsänderungen. Verbundene Elemente liefern typisierte Ereignisse oder Zustandsänderungen an andere Elemente, die sich auf für sie interessante Ereignisse registrieren können. Erzeuger und Konsumenten von Ereignissen müssen hierbei nichts voneinander wissen. 
+Eine spezialisierte Variante der Sternarchitektur ist ein Event-Bus. Hier reduziert sich das zentrale Element auf die Propagierung von Zustandsänderungen. Verbundene Elemente liefern typisierte Ereignisse oder Zustandsänderungen an andere Elemente, die sich auf für sie interessante Ereignisse registrieren können. Erzeuger und Konsumenten von Ereignissen müssen hierbei nichts voneinander wissen (Entkopplung). 
 
 In der abstrakten Systemarchitektur findet sich der Event-Bus als autonome zentrale Komponente wieder, wie z. B. Redis Pub/Sub oder RabbitMQ, an der sich andere Komponenten registrieren können, um Events zu senden und zu empfangen.
 
