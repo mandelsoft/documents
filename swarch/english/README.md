@@ -1,6 +1,6 @@
 # System-Architecture vs Software-Architecture Revisited
 
-The original German version can be found [here](../german/README.md).
+The original German version can be found [here](../german/README.md). This English version was translated with the help of Anthropic Claude.
 
 ## Abstract
 
@@ -119,6 +119,8 @@ Statements using such terms often hold at both levels, but not always. Such term
 | Type           | The component is maintained by company Acme corp.           |
 | Instance       | In my installation, component XYZ has a problem.            |
 | Hybrid         | In my setup, components A and B run on different machines.  |
+
+The article [The Concept of a Component](component.md) shows how many layers this dilemma has even for the term component itself.
 
 For software architecture, the level of interpretation is usually the type, as far as separately executable elements are concerned, that is, software in the strict sense. Instances only come into existence when the software is executed in a particular execution environment. Code elements such as functions, methods, modules, packages, or libraries, by contrast, are better regarded as instances that are composed into programs.
 Software architecture thus describes how instances of its elements are composed into software or software components, which in turn can be instantiated within an execution environment.

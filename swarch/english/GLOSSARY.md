@@ -1,6 +1,6 @@
 # Glossar Deutsch → Englisch
 
-Verbindliche Terminologie für die englische Fassung von `../german/README.md`.
+Verbindliche Terminologie für die englischen Fassungen von `../german/README.md` und `../german/component.md`.
 
 **Regel für Übersetzung und stilistische Überarbeitung:** Die Begriffe in diesem Glossar werden durchgängig genau so verwendet. Synonyme oder stilistische Variationen sind nicht zulässig (z. B. nicht abwechselnd *execution environment* und *runtime platform*), da der Artikel von der präzisen Unterscheidung der Begriffe lebt.
 
@@ -97,6 +97,25 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Session-basierte Beauftragung | session-based requests | |
 | Stickiness | stickiness (session affinity) | |
 | Ausprägung (eines Musters) | manifestation | |
+
+## Komponenten (`component.md`)
+
+| Deutsch | Englisch | Anmerkung |
+|---|---|---|
+| Komponente | component | |
+| Komponententyp | component type | Klassifikation, nicht Typ-Ebene |
+| Komponentenversion | component version | |
+| Komponentenmodell | component model | |
+| Behälter | container | Komponentenversion als Behälter; nicht mit *container image* verwechseln |
+| Komponentisierung | componentization | |
+| Subkomponente | subcomponent | |
+| Teilsystem | partial system | Synonym zu Subsystem nur in Klammern |
+| bereitgestellte Schnittstelle | provided interface | |
+| geforderte Schnittstelle | required interface | |
+| Umgang mit (Komponentenversionen) | handling of | |
+| Verwaltungsumgebung | management environment | |
+| Granularität / Granularitätsebene | granularity / level of granularity | |
+| eng umrissene Funktionalität | narrowly defined (unit of) functionality | *functionality* als Massennomen; nicht *a functionality* |
 
 ## Konventionen
 

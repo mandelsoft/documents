@@ -120,6 +120,8 @@ Aussagen mit solchen Begriffen gelten häufig auf beiden Ebenen, aber nicht imme
 | Instanz        | In meiner Installation hat die Komponente XYZ ein Problem.                   |
 | Hybrid         | Die Komponenten A und B laufen bei mir auf verschiedenen Rechnern.           |                 
 
+Wie vielschichtig dieses Dilemma schon beim Begriff der Komponente selbst ist, beschreibt der Artikel [Der Begriff der Komponente](component.md).
+
 Bei der Softwarearchitektur ist die Interpretationsebene in der Regel der Typ, soweit es um separat ausführbare Elemente geht, also um Software im eigentlichen Sinne. Instanzen entstehen erst, wenn die Software in einer bestimmten Ausführungsumgebung ausgeführt wird. Code-Bestandteile wie Funktionen, Methoden, Module, Pakete oder Bibliotheken sind dagegen eher als Instanzen anzusehen, die zu Programmen zusammengesetzt werden.
 Die Softwarearchitektur beschreibt also, wie Instanzen ihrer Elemente zu Software oder Softwarekomponenten komponiert werden, die selbst wieder im Rahmen einer Ausführungsumgebung instanziiert werden können. 
 
