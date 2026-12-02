@@ -4,7 +4,7 @@ The original German version can be found [here](../german/component.md). This En
 
 ## Abstract
 
-In software development, the term component is hopelessly overloaded. It is used for modules, building blocks, subsystems, or entire systems, and in the process it silently shifts between type and instance. This article shows that the common labels do not denote fundamentally different concepts; they merely describe the granularity at which a component is viewed. What all levels have in common is the definition of a component as a narrowly defined unit of functionality.
+In software development, the term component is hopelessly overloaded. It is used for modules, building blocks, subsystems, or entire systems, and in the process it silently shifts between type and instance. This article shows that the common labels do not denote fundamentally different concepts; they merely describe the granularity at which a component is viewed, or how it is embedded in a system. What all levels have in common is the definition of a component as a narrowly defined unit of functionality. This definition yields a principle for cutting components (clear boundaries, and coupling weaker than internal cohesion) that differs from common, rather goal-oriented criteria such as independent deployability or team assignment.
 
 To name the level of interpretation unambiguously, the article distinguishes between component (type level) and component version (instance level), with the instance level always relative to the environment under consideration. Finally, the component model separates the functionality of a component from the way it is handled: the component version becomes a container with an interface of its own, and properties such as separate delivery or the technical process of replacement belong to the model, not to the component itself.
 
@@ -44,7 +44,7 @@ In system and software architecture, the term is commonly used to describe a par
 
 2. The **component** (the architectural view)
 
-   A component is a self-contained system element with a clear, contractually guaranteed interface (interface/contract) that encapsulates specific responsibilities.
+   A component is a self-contained system element with a clear, contractually guaranteed interface (contract) that encapsulates specific responsibilities.
 
    - *Focus*: Encapsulation of behavior and state, replaceability, and composability (composable architecture).
    - *Level*: System architecture.
@@ -108,7 +108,7 @@ How a given piece of functionality is classified thus depends either on its tech
 - Subsystem: A large component that encapsulates an entire domain or layer as a standalone partial system.
 - System: The overarching structure made up of all of these.
 
-Depending on how far you zoom out, a complex subsystem suddenly becomes a simple component again, and when you zoom in, a supposed "component" turns into an entire subsystem with its own internal structure.
+The coarser the view, the more likely a complex subsystem becomes a simple component again; the finer the view, the more likely a supposed "component" turns into an entire subsystem with its own internal structure.
 
 Moreover, all levels ultimately reflect the basic meaning of a component. Reserving the term for a single level is therefore a matter of practicality rather than of intrinsic properties.
 
@@ -116,7 +116,7 @@ So what makes something a component? And how is it structured?
 
 ## Properties of Components
 
-### General
+### Core Aspects
 
 To approach the concept of a component, we start with the original meaning of the word: part of a whole.
 As such, the term takes on a specific meaning within a larger context. In a technical setting, this means a particular piece of functionality. In the physical world, however, a part of a whole usually refers to a concrete object. The term thus runs into the unavoidable dilemma of type (or class) versus instance. It can describe a purely abstract functionality without referring to a particular implementation, or a particular implementation used in an overall system. The Go module system illustrates this: modules are versioned structural units, but any use always references a concrete version of a module. The level of interpretation thus depends implicitly on the context, which may or may not be unambiguous. Hybrid usage is also common, in which the type is used to refer to a particular instance.
@@ -143,20 +143,63 @@ A component version thus describes a concrete instance of a component. This allo
 
 The instance level must always be understood relative to the environment under consideration: in the component model, the component version is the instance of a component. For an execution environment, however, it is itself a type again, one that is only instantiated at deployment.
 
-These definitions are independent of the architectural level under consideration. The conventional terms system, component, and module are thus specialized terms for the granularity at which the component is viewed in relation to an overall system. At every level, the definition should be kept in mind: narrowly defined functionality. This always applies only to the level under consideration. Components at the same level should be set apart from one another by a clear focus, reflecting that the functionality they contain is more closely related internally than it is to other components. The finer the granularity, the narrower the focus: the interface of a component becomes more specific, while its reusability becomes more general. Moving upward, the opposite holds: larger components offer more comprehensive functionality but are more tightly bound to a particular context of use. Much as with type compatibility in programming languages, the interface thus behaves covariantly, becoming finer with the granularity, while reusability behaves contravariantly, becoming more general in the opposite direction.
+These definitions are independent of the architectural level under consideration. The conventional terms system, component, and module are thus specialized terms for the granularity at which the component is viewed in relation to an overall system. At every level, the definition should be kept in mind: narrowly defined functionality, always with respect to the level under consideration only. This leads to the following principle:
 
-These are, at the same time, the general rules of componentization (how do I divide something into parts?), and they apply at every level.
+> Components at the same level must be clearly set apart from one another and, compared with their internal cohesion, be less tightly coupled to one another.
+
+The finer the granularity, the narrower the focus: the interface of a component becomes more specific, while its reusability becomes more general. Moving upward, the opposite holds: larger components offer more comprehensive functionality but are more tightly bound to a particular context of use. Much as with type compatibility in programming languages, the interface thus behaves covariantly, becoming finer with the granularity, while reusability behaves contravariantly, becoming more general in the opposite direction.
+
+This principle is, at the same time, the general rule of componentization (how do I divide something into parts?), and it applies at every level. In every case, this means achieving loose coupling and high cohesion, so that the architecture remains maintainable and testable and goals such as scalability become achievable in the first place. The dedicated focus of the functionality represented by a component allows for high internal cohesion. The requirement that a component's relationship to other components at the same level be weaker than its internal cohesion calls for coupling that is as loose as possible, which leaves room for local changes without affecting the entire web of components. This already covers two principles of a good (software or system) architecture:
+*decoupling* and *separation of concerns*. If the identified functionality of a component is then lifted out of its original context of use and generalized, it can be made available to a wider range of application scenarios. This also addresses the third central principle of software development: *abstraction*. These three principles thus follow directly from the definition of a component; abstraction, and with it reusability, is made possible but is not mandatory.
+
+### Goals vs. Criteria
+
+In practice, the following indicators are commonly cited as criteria for identifying components:
+1. Domain criteria (domain-driven design)
+   - *Domain boundaries (bounded context)*:
+     Ideally, a component should represent a self-contained domain concept or subdomain (e.g., order management or inventory). Changes to a given domain topic then ideally affect only that one component.
+
+   - *Responsibility (single responsibility)*:
+     Each component should have exactly one clearly defined purpose or main responsibility ("a module should have only one reason to change").
+
+2. Technical and structural criteria
+   - *High cohesion (internal coherence)*:
+     Everything that logically belongs together (data, logic, validation for a particular aspect) should be enclosed within the same component.
+
+   - *Low coupling (loose coupling to the outside)*:
+     Components should be as independent of one another as possible. Communication may only take place via explicitly defined interfaces (provided and required interfaces). Internal details must remain strictly hidden (black-box principle).
+
+   - *Replaceability and independence*:
+     It must be possible to completely rewrite the internal implementation of a component, or to replace a component with another one (with the same interface), without breaking the rest of the system.
+
+3. Life cycle and operations criteria (deployment and scaling)
+   - *Independent deployability*:
+     Can (and should) the component be built, tested, and rolled out independently of other parts of the system? (A key criterion when moving to microservices or modular monoliths.)
+
+   - *Scalability and state*:
+     Can the component be scaled out horizontally on its own under high load? (Stateless components are much easier to handle in this respect than stateful ones.)
+
+   - *Fault tolerance (isolation of failures)*:
+     Ideally, the failure of a component should not bring down the entire system (fault isolation, e.g., through circuit breakers).
+
+4. Organizational criteria (Conway's law)
+   - *Team responsibility (single-team ownership)*:
+     A component should be clearly assignable to one team. Conway's law states that the architecture of a system often mirrors the communication structure of the organization: if a single team is solely responsible for a component, this minimizes interface problems and communication overhead.
+
+Cohesion, coupling, and a clear assignment of responsibility coincide with the principles described above; independent deployability, scalability, fault tolerance, or team assignment, by contrast, describe goals. This list thus contains many criteria, or rather indicators, that correspond more to the goals that separating components is meant to achieve. Such criteria, however, are only of limited use for defining a component, because they do not necessarily lead to a good cut, whereas the principles described above always lead to a sensible decomposition, which in turn makes the other criteria achievable. Achievable here means that the structure enables them and does not contradict them, but that they need not be present in a given context. Components, for example, are a sensible cut point for assigning teams, but they can also be developed by a single team. The same applies to replaceability: whether it is an intended goal or a reality in a given context, and whether replacement in a running system is supported, depends on the circumstances and the concrete implementation; for how components are cut, it plays only a minor role.
+
+Including goals (e.g., dynamic replaceability) in the concept of a component extends its meaning to aspects of how a component is embedded in a (primarily technical) environment, without affecting the component's role as a structuring element. This leads directly to the way components are understood in explicit component models, and thus to how they are handled.
 
 ### The Component as a Container
 
 Let us now take a closer look at software development.
 Besides the abstract concept of a component, there are also purely technical component models at the code level. OSGi is one example. It describes *bundles* as dynamically loadable components (modules) in a Java VM environment. A bundle groups a set of classes and declares dependencies (with version ranges), so it essentially corresponds to a module. As such, it has a name, that is, the name of the component (as a type), and a version (it contains implementations and is thus a component interpreted as an instance). The dependency model operates at the package level, with API versions that are independent of the bundle versions. From this point of view, the bundle is more of a component version, and the packages take on the role of modules. Depending on the perspective, a bundle can thus be classified either as a module or as a component version, which is yet another example of the ambiguity of the term.
 
-What matters here, however, is not an unambiguous classification of terms (based on the original definitions), but a further property of a component. In OSGi, a bundle has a life cycle managed by the surrounding infrastructure: it can be installed, resolved, started, stopped, and uninstalled again. In other words, the concept of a component forms a frame with an interface of its own. This interface is the same for all components; it is defined by their embedding in an infrastructure and is completely decoupled from the functional role of the component.
+What matters here, however, is not an unambiguous classification of terms (based on the original definitions), but a further property of a component. In OSGi, a bundle has a life cycle managed by the surrounding infrastructure: it can be installed, resolved, started, stopped, and uninstalled again. In other words, the concept of a component provides a frame with an interface of its own. This interface is the same for all components; it is defined by their embedding in an infrastructure and is completely decoupled from the functional role of the component.
 
 This is an essential property of technical components. Components (or, more precisely, component versions) can be handled in ways that have nothing to do with the functionality they represent or implement. This handling is described by an interface that is defined not by the individual component but by the component model; every component (as a type/class) carries it for all of its versions. This also gives us a name for this shared role: component. Each instance (that is, each component version) offers this interface to its management environment. This environment represents the infrastructure defined by a specific component model.
 
-For OSGi (as a runtime model), this is the OSGi runtime, which is able to manage and control the life cycle of a bundle. A component model, however, need not be limited to a runtime model. It can also be, for example, a pure description model for software artifacts, such as OCM (Open Component Model). Here, too, the model describes components and component versions (in principle at any level of granularity, since component versions can contain other component versions – technically as an aggregation via references, not as dependencies), but not with the intention of executing them. Instead, the goal is to describe groups of technical artifacts (e.g., to stay with the example, OSGi bundles, or container images, executables, installers, documentation) that are closely related in the sense of the component definition, and to be able to exchange (transport) them technically between different environments.
+For OSGi (as a runtime model), this is the OSGi runtime, which is able to manage and control the life cycle of a bundle. A component model, however, need not be limited to a runtime model. It can also be, for example, a pure description model for software artifacts, such as OCM (Open Component Model). Here, too, the model describes components and component versions (in principle at any level of granularity, since component versions can contain other component versions; technically, this is aggregation via references, not dependencies), but not with the intention of executing them. Instead, the goal is to describe groups of technical artifacts (e.g., OSGi bundles, to stay with the example, but also container images, executables, installers, or documentation) that are closely related in the sense of the component definition, and to be able to exchange (transport) them technically between different environments.
 
 > A **component model** is a framework whose elements are components and component versions. It governs the handling of component versions at a level outside the functionality represented by the components.
 
@@ -164,13 +207,13 @@ The component model thus defines how the content of a component version is to be
 
 > A component in a component model serves as the class of all its component versions and describes the ways in which they can be handled. A component version serves as a **container** for an implementation of the functionality described by the component, with an interface of its own that is defined solely by the component model.
 
-A component (within a component model) thus represents not only particular functionality that can be executed after deployment, but also an interface describing how a user can manage component versions. Executing the component's functionality need not be the focus, or even necessary at all.
+A component (within a component model) thus represents not only particular functionality that can be executed after deployment, but also an interface describing how a user can manage component versions. Executing the component's functionality need not be the focus, or even necessary at all. Component models can also address stages in a component's life cycle outside an execution environment, as OCM does with description (including a bill of materials) and transport.
 
 These definitions now allow a clear separation between functionality and the way it is handled. Properties that are often attributed to particular notions of components, such as
 - that they can be delivered separately, or
 - that they can be replaced separately at runtime,
 
-are properties of the component model rather than of the component as an element describing functionality. A component version may, however, have to meet certain prerequisites to enable such properties. These are typically already covered by the definition of the version concept, which includes, for example, a specification of the interface. Using semantic versioning at this point makes it possible to at least formally promise compatibility when a version is replaced. Replaceability in principle thus already follows from the definition of component and component version; whether and how a replacement can actually take place, for example at runtime, is governed by the component model.
+are properties of the component model rather than of the component itself, which describes functionality. A component version may, however, have to meet certain prerequisites to enable such properties. These are typically already covered by the definition of the version concept, which includes, for example, a specification of the interface. Using semantic versioning at this point makes it possible to at least formally promise compatibility when a version is replaced. Replaceability in principle thus already follows from the definition of component and component version; whether and how a replacement can actually take place, for example at runtime, is governed by the component model.
 
 Likewise, what using a component (or its functionality) looks like technically depends on the surrounding component model, not on the concept of a component itself.
 One example is the description of compile-time dependencies via module locations and versions in Go, which the compiler environment maps onto network or file system addresses and access protocols (e.g., HTTP(S)).
@@ -181,9 +224,9 @@ It turns out that this applies not only to software components, but also to hard
 
 ## Conclusion
 
-The concept of a component is hard to pin down not because it is vague, but because it is so general. "Part of a whole" applies at every level: to the package as well as to the module, the component in the narrower sense, the subsystem, and ultimately even to the system as part of a larger environment. The conventional labels are therefore not fundamentally different concepts, but names for the granularity at which a component is currently being viewed. Depending on the zoom level, one turns into the other.
+The concept of a component is hard to pin down not because it is vague, but because it is so general. "Part of a whole" applies at every level: to the package as well as to the module, the component in the narrower sense, the subsystem, and ultimately even to the system as part of a larger environment. The conventional labels are therefore not fundamentally different concepts, but names for the granularity at which a component is currently being viewed, or for the role it plays in a system. Depending on the granularity chosen, one turns into the other.
 
-What connects all levels is the definition of a component as a narrowly defined unit of functionality. It also gives rise to the rules of componentization: every component sets itself apart from its neighbors at the same level through a clear focus.
+What connects all levels is the definition of a component as a narrowly defined unit of functionality. It also gives rise to the rules of componentization: every component sets itself apart from its neighbors at the same level through a clear focus and is more weakly coupled to them than it is internally cohesive. By contrast, many common criteria, such as independent deployability, scalability, or team assignment, describe goals that a good cut enables but does not justify.
 
 The real difficulty lies in the level of interpretation. Without context, it remains open whether "component" refers to a classification, an abstract functionality, or a concrete implementation. Distinguishing between component and component version makes these levels nameable; the component type, by contrast, merely denotes a classification attribute, not a level of interpretation of its own. The instance level is always relative to the environment under consideration: the component version, an instance in the component model, is again a type for the execution environment, one that is only instantiated at deployment.
 
@@ -192,6 +235,8 @@ Finally, the component model separates the functionality of a component from the
 Whenever we talk about components, we should therefore always say at which level, in which interpretation, and within which component model. Only then does an overloaded term become a precise tool.
 
 ## References
+
+The current version of this document can be found at [https://github.com/mandelsoft/documents/blob/main/swarch/english/component.md](https://github.com/mandelsoft/documents/blob/main/swarch/english/component.md).
 
 ### Component Models and Specifications
 
@@ -205,6 +250,14 @@ Whenever we talk about components, we should therefore always say at which level
 
 - A. Cockburn: [Hexagonal Architecture (Ports & Adapters)](https://alistair.cockburn.us/hexagonal-architecture/)
 - B. Liskov, J. Wing: *A Behavioral Notion of Subtyping*, ACM Transactions on Programming Languages and Systems 16(6), 1994, [DOI 10.1145/197320.197383](https://doi.org/10.1145/197320.197383) (covariance and contravariance in type compatibility)
+
+### Criteria for Cutting Components
+
+- W. P. Stevens, G. J. Myers, L. L. Constantine: *Structured Design*, IBM Systems Journal 13(2), 1974, [DOI 10.1147/sj.132.0115](https://doi.org/10.1147/sj.132.0115) (cohesion and coupling)
+- R. C. Martin: [The Single Responsibility Principle](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html), 2014
+- E. Evans: *Domain-Driven Design: Tackling Complexity in the Heart of Software*, Addison-Wesley, 2003 (bounded context)
+- M. E. Conway: [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html), Datamation 14(4), 1968 (Conway's law)
+- M. T. Nygard: [*Release It!*](https://pragprog.com/titles/mnee2/release-it-second-edition/), 2nd edition, Pragmatic Bookshelf, 2018; see also M. Fowler: [Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 ### Technologies Mentioned
 

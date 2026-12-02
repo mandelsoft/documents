@@ -2,7 +2,7 @@
 
 ## Zusammenfassung
 
-Der Begriff der Komponente ist in der Softwareentwicklung hoffnungslos überladen. Er bezeichnet Module, Bausteine, Subsysteme oder ganze Systeme und wechselt dabei unbemerkt zwischen Typ und Instanz. Dieser Artikel zeigt, dass die gängigen Bezeichnungen keine grundsätzlich verschiedenen Konzepte sind, sondern lediglich die Granularität beschreiben, in der eine Komponente betrachtet wird. Gemeinsam ist allen Ebenen die Definition als möglichst eng umrissene Funktionalität.
+Der Begriff der Komponente ist in der Softwareentwicklung hoffnungslos überladen. Er bezeichnet Module, Bausteine, Subsysteme oder ganze Systeme und wechselt dabei unbemerkt zwischen Typ und Instanz. Dieser Artikel zeigt, dass die gängigen Bezeichnungen keine grundsätzlich verschiedenen Konzepte sind, sondern lediglich die Granularität beschreiben, in der eine Komponente betrachtet wird oder wie sie in ein System eingebettet wird. Gemeinsam ist allen Ebenen die Definition als möglichst eng umrissene Funktionalität. Aus dieser Definition folgt ein Grundsatz für den Schnitt von Komponenten – klare Abgrenzung und geringere Kopplung als innere Kohäsion –, der sich von gängigen, eher zielorientierten Kriterien wie unabhängiger Deploybarkeit oder Team-Zuordnung unterscheidet.
 
 Um die Interpretationsebene eindeutig benennen zu können, unterscheidet der Artikel zwischen Komponente (Typ-Ebene) und Komponentenversion (Instanzebene), wobei die Instanzebene immer relativ zur betrachteten Umgebung ist. Schliesslich trennt das Komponentenmodell die Funktionalität einer Komponente vom Umgang mit ihr: Die Komponentenversion wird zum Behälter mit einer eigenen Schnittstelle, und Eigenschaften wie separate Auslieferung oder der technische Vorgang des Austauschs gehören zum Modell, nicht zur Komponente selbst.
 
@@ -106,7 +106,7 @@ Die Einordnung einer bestimmten Funktionalität hängt also entweder an ihrer te
 - Subsystem: Eine grosse Komponente, die einen ganzen Fach- oder Schichtenbereich als eigenständiges Teilsystem kapselt.
 - System: Das übergeordnete Gefüge aus all dem.
 
-Je nachdem, wie weit man herauszoomt, wird aus einem komplexen Subsystem plötzlich wieder eine einfache Komponente – und aus einer vermeintlichen "Komponente" wird beim Hineinzoomen ein ganzes Subsystem mit eigener innerer Struktur.
+Je gröber die Betrachtung, desto eher wird aus einem komplexen Subsystem wieder eine einfache Komponente – und je feiner, desto eher wird aus einer vermeintlichen "Komponente" ein ganzes Subsystem mit eigener innerer Struktur.
 
 Hinzu kommt, dass letztlich alle Ebenen die Grundbedeutung einer Komponente widerspiegeln. Den Begriff nur für eine Ebene zu verwenden, ist daher eher praktisch als durch intrinsische Eigenschaften begründet.
 
@@ -114,10 +114,10 @@ Was also macht eine Komponente aus? Und wie ist sie aufgebaut?
 
 ## Eigenschaften von Komponenten
 
-### Allgemein
+### Kernaspekte
 
 Um uns dem Begriff der Komponente zu nähern, beginnen wir mit seiner ursprünglichen Wortbedeutung: Teil eines Ganzen.
-Als solcher beschreibt der Begriff eine spezifische Bedeutung im Kontext des Gesamtzusammenhangs. In einer technischen Umgebung bedeutet das eine bestimmte Funktionalität. Als Teil eines Ganzen ist in der physischen Welt allerdings meist ein konkretes Objekt gemeint. Damit gerät der Begriff in das unvermeidliche Dilemma zwischen Typ (oder Klasse) und Instanz. Er kann also die rein abstrakte Funktionalität beschreiben, ohne eine bestimmte Implementierung zu meinen, oder eine bestimmte Implementierung, die in einem Gesamtsystem verwendet wird. Das wird z. B. im Go-Modulsystem deutlich: Hier sind Module versionsbehaftete Struktureinheiten. Bei der Verwendung wird aber immer eine konkrete Version des Moduls referenziert. Die Interpretationsebene hängt also implizit am Bedeutungszusammenhang; dieser kann eindeutig sein, muss es aber nicht. Typisch ist auch eine hybride Verwendung, bei der der Begriff verwendet wird, um über den Typ eine bestimmte Instanz zu benennen.
+Als solcher erhält der Begriff eine spezifische Bedeutung im Kontext des Gesamtzusammenhangs. In einer technischen Umgebung bedeutet das eine bestimmte Funktionalität. Als Teil eines Ganzen ist in der physischen Welt allerdings meist ein konkretes Objekt gemeint. Damit gerät der Begriff in das unvermeidliche Dilemma zwischen Typ (oder Klasse) und Instanz. Er kann also die rein abstrakte Funktionalität beschreiben, ohne eine bestimmte Implementierung zu meinen, oder eine bestimmte Implementierung, die in einem Gesamtsystem verwendet wird. Das wird z. B. im Go-Modulsystem deutlich: Hier sind Module versionsbehaftete Struktureinheiten. Bei der Verwendung wird aber immer eine konkrete Version des Moduls referenziert. Die Interpretationsebene hängt also implizit am Bedeutungszusammenhang; dieser kann eindeutig sein, muss es aber nicht. Typisch ist auch eine hybride Verwendung, bei der der Begriff verwendet wird, um über den Typ eine bestimmte Instanz zu benennen.
 
 Erschwert wird eine eindeutige Benennung der Interpretationsebene noch durch die Verwendung des Typs zur Charakterisierung oder Klassifikation der Komponente. Im UML-Komponentendiagramm wird z. B. zwischen «subsystem», «service», «executable» oder «library» unterschieden. Diese Information kann dann von einem Generator verwendet werden, um verschiedene Umsetzungen zu erzeugen. Das macht die genaue sprachliche Benennung der jeweils gemeinten Bedeutung extrem schwierig.
 
@@ -141,14 +141,57 @@ Eine Komponentenversion beschreibt also eine konkrete Instanz einer Komponente. 
 
 Die Instanzebene ist dabei immer relativ zur betrachteten Umgebung zu verstehen: Im Komponentenmodell ist die Komponentenversion die Instanz einer Komponente. Für eine Ausführungsumgebung ist sie dagegen selbst wieder ein Typ, der erst beim Deployment instanziiert wird.
 
-Diese Definitionen sind unabhängig von der betrachteten Architekturebene. Die herkömmlichen Begriffe System, Komponente oder Modul sind also spezialisierte Begriffe, die stellvertretend die Granularität umschreiben, in der die Komponente in Bezug auf ein Gesamtsystem betrachtet wird. Dabei sollte auf jeder Ebene immer die Definition im Auge behalten werden, nämlich die eng umrissene Funktionalität. Dies bezieht sich aber immer ausschliesslich auf die jeweils betrachtete Ebene. Komponenten derselben Ebene sollten sich voneinander durch einen klaren Fokus abgrenzen, der einen höheren inneren Zusammenhang der enthaltenen Funktionalität im Vergleich zu dem Bezug zu den anderen Komponenten widerspiegelt. Je feiner die Granularität, desto enger wird dabei der Fokus: Die Schnittstelle einer Komponente wird spezieller, ihre Wiederverwendbarkeit dagegen allgemeiner. Nach oben verhält es sich umgekehrt: Grössere Komponenten bieten eine umfassendere Funktionalität, sind dafür aber stärker an einen bestimmten Einsatzkontext gebunden. Ähnlich wie bei der Typkompatibilität in Programmiersprachen verhält sich die Schnittstelle also kovariant – sie verfeinert sich mit der Granularität –, die Wiederverwendbarkeit dagegen kontravariant: Sie wird in entgegengesetzter Richtung allgemeiner.
+Diese Definitionen sind unabhängig von der betrachteten Architekturebene. Die herkömmlichen Begriffe System, Komponente oder Modul sind also spezialisierte Begriffe, die stellvertretend die Granularität umschreiben, in der die Komponente in Bezug auf ein Gesamtsystem betrachtet wird. Dabei sollte auf jeder Ebene immer die Definition im Auge behalten werden, nämlich die eng umrissene Funktionalität. Dies bezieht sich aber immer ausschliesslich auf die jeweils betrachtete Ebene. Daraus ergibt sich folgender Grundsatz:
 
-Dies sind dann auch direkt die allgemeinen Regeln zur Komponentisierung (wie unterteile ich etwas in mehrere Teile?); sie gelten auf allen Ebenen.
+> Komponenten auf einer Ebene müssen sich klar voneinander abgrenzen und, im Vergleich zu ihrer inneren Kohäsion, eine geringere Kopplung untereinander haben.
+
+Je feiner die Granularität, desto enger wird dabei der Fokus: Die Schnittstelle einer Komponente wird spezieller, ihre Wiederverwendbarkeit dagegen allgemeiner. Nach oben verhält es sich umgekehrt: Grössere Komponenten bieten eine umfassendere Funktionalität, sind dafür aber stärker an einen bestimmten Einsatzkontext gebunden. Ähnlich wie bei der Typkompatibilität in Programmiersprachen verhält sich die Schnittstelle also kovariant – sie verfeinert sich mit der Granularität –, die Wiederverwendbarkeit dagegen kontravariant: Sie wird in entgegengesetzter Richtung allgemeiner.
+
+Dieser Grundsatz ist damit zugleich die allgemeine Regel zur Komponentisierung (wie unterteile ich etwas in mehrere Teile?); er gilt auf allen Ebenen. Es geht also immer darum, eine lose Kopplung (Loose Coupling) und eine hohe Kohäsion (High Cohesion) zu erreichen, damit die Architektur wartbar und testbar bleibt und Ziele wie Skalierbarkeit überhaupt erst umsetzbar werden. Der dedizierte Fokus einer durch die Komponente repräsentierten Funktionalität erlaubt eine hohe innere Kohäsion. Die Forderung, dass der Bezug zu anderen Komponenten derselben Ebene geringer ist als der innere Zusammenhang, bedeutet eine möglichst lose Kopplung, um lokale Freiheitsgrade für Änderungen zu ermöglichen, ohne dass das ganze Geflecht betroffen ist. Damit sind bereits zwei Prinzipien einer guten (Software- bzw. System-)Architektur aufgegriffen:
+*Decoupling* und *Separation of Concerns*. Wird nun die identifizierte Funktionalität einer Komponente aus ihrem ursprünglichen Verwendungszusammenhang herausgehoben und verallgemeinert, kann sie einem grösseren Kreis an Anwendungsszenarien zugänglich gemacht werden. Damit wird auch dem dritten zentralen Prinzip der Softwareentwicklung Rechnung getragen, der *Abstraktion*. Diese drei Prinzipien ergeben sich also unmittelbar aus der Definition einer Komponente; die Abstraktion und damit die Wiederverwendbarkeit wird dabei ermöglicht, ist aber nicht zwingend.
+
+### Ziele vs. Kriterien
+
+In der Praxis werden gerne die folgenden Indikatoren als Kriterien zur Identifikation von Komponenten genannt:
+1. Fachliche Kriterien (Domain-Driven Design / Fachlichkeit)
+   - *Fachlicher Schnitt (Bounded Context / Domänengrenzen)*:
+     Eine Komponente sollte idealerweise ein geschlossenes fachliches Konzept oder eine Subdomäne abbilden (z. B. eine Bestellverwaltung oder eine Lagerhaltung). Fachliche Änderungen an einem Thema betreffen dann im Idealfall nur genau diese eine Komponente.
+
+   - *Verantwortlichkeit (Single Responsibility)*:
+     Jede Komponente sollte genau einen klar definierten Zweck oder eine Hauptverantwortlichkeit haben („Ein Baustein sollte nur einen Grund haben, sich zu verändern“).
+
+2. Technische und strukturelle Kriterien
+   - *Hohe Kohäsion (Zusammengehörigkeit im Inneren)*:
+     Alles, was logisch zusammengehört (Daten, Logik, Validierung für einen bestimmten Aspekt), sollte innerhalb derselben Komponente eingeschlossen sein.
+
+   - *Geringe Kopplung (Loose Coupling nach aussen)*:
+     Komponenten sollten so unabhängig wie möglich voneinander sein. Die Kommunikation darf nur über explizit definierte Schnittstellen (bereitgestellte und geforderte Interfaces) erfolgen. Interne Details müssen strikt verborgen bleiben (Black-Box-Prinzip).
+
+   - *Austauschbarkeit und Unabhängigkeit*:
+     Es muss möglich sein, die interne Implementierung einer Komponente komplett neu zu schreiben oder eine Komponente durch eine andere (mit gleichem Interface) zu ersetzen, ohne dass das restliche System dadurch beeinträchtigt wird.
+
+3. Lebenszyklus- und Betriebskriterien (Deployment und Skalierung)
+   - *Unabhängige Deploybarkeit*:
+     Kann (und sollte) die Komponente unabhängig von anderen Teilen des Systems gebaut, getestet und ausgerollt werden? (Ein zentrales Kriterium beim Übergang zu Microservices oder modularen Monolithen.)
+
+   - *Skalierbarkeit und Zustand*:
+     Lässt sich die Komponente bei hoher Last separat horizontal skalieren? (Zustandslose Komponenten sind hierfür deutlich einfacher zu handhaben als zustandsbehaftete.)
+
+   - *Fehlertoleranz (Isolation of Failures)*:
+     Fällt eine Komponente aus, sollte sie im Idealfall nicht das Gesamtsystem mitreissen (Fehlerkapselung, z. B. durch Circuit Breaker).
+
+4. Organisatorische Kriterien (Conway’s Law)
+   - *Team-Verantwortung (Single-Team Ownership)*:
+     Eine Komponente sollte klar einem Team zugeordnet werden können. Conway’s Law besagt, dass die Architektur eines Systems oft der Kommunikationsstruktur der Organisation entspricht: Wenn ein Team allein für eine Komponente verantwortlich ist, minimiert das Schnittstellenprobleme und Kommunikationsaufwand.
+
+Kohäsion, Kopplung und eine klare Verantwortlichkeit fallen dabei mit den oben genannten Prinzipien zusammen; unabhängige Deploybarkeit, Skalierbarkeit, Fehlertoleranz oder Team-Zuordnung beschreiben dagegen Ziele. In dieser Aufzählung kommen also viele Kriterien, oder besser Indikatoren, vor, die mehr den Zielen entsprechen, die mit der Trennung von Komponenten erreicht werden sollen. Solche Kriterien sind allerdings nur bedingt zur Definition einer Komponente geeignet, denn sie führen nicht unbedingt zu einem guten Schnitt von Komponenten, während die vorher genannten Prinzipien immer zu einer sinnvollen Komponentenbildung führen, die dann die anderen Kriterien umsetzbar macht. Umsetzbar soll hier bedeuten, dass die Strukturierung sie ermöglicht und ihnen nicht widerspricht, sie in einem konkreten Kontext aber nicht vorhanden sein müssen. So sind Komponenten z. B. eine sinnvolle Sollbruchstelle zur Team-Zuordnung, können aber auch durch ein einzelnes Team entwickelt werden. Ähnliches gilt für die Austauschbarkeit: Ob sie ein angestrebtes Ziel oder in einem Kontext Wirklichkeit ist und ob ein Austausch im laufenden System unterstützt wird, hängt von den Gegebenheiten und der konkreten Implementierung ab; für den Schnitt der Komponenten spielt sie nur eine untergeordnete Rolle.
+
+Bei der Einbeziehung von Zielen (z. B. dynamische Austauschbarkeit) in den Komponentenbegriff wird seine Bedeutung um Aspekte der Einbettung einer Komponente in eine (vor allem technische) Umgebung erweitert, ohne dass ihre Rolle als Strukturierungselement davon betroffen wäre. Das führt direkt zum Komponentenbegriff in expliziten Komponentenmodellen und damit zum Umgang mit Komponenten.
 
 ### Die Komponente als Behälter
 
 Schauen wir uns jetzt den Bereich der Softwareentwicklung etwas genauer an.
-Hier gibt es neben dem abstrakten Komponentenbegriff auch noch rein technische Komponentenmodelle auf Code-Ebene. Hier ist z. B. OSGi zu nennen. Es beschreibt *Bundles* als nachladbare Komponenten (Module) in einer Java-VM-Umgebung. Ein Bundle bündelt eine Menge von Klassen und beschreibt Abhängigkeiten (mit Versionsbereichen), entspricht also im Prinzip einem Modul. Als solches hat es einen Namen, also den Namen der Komponente (als Typ), und eine Version (es enthält Implementierungen und ist somit eine Komponente, interpretiert als Instanz). Das Abhängigkeitsmodell agiert auf Paketebene mit API-Versionen, die unabhängig von den Bundle-Versionen sind. Aus dieser Sicht ist das Bundle eher eine Komponentenversion, und die Pakete übernehmen die Rolle der Module. Je nach Blickwinkel lässt sich ein Bundle also als Modul oder als Komponentenversion einordnen – ein weiteres Beispiel für die Mehrdeutigkeit des Begriffs.
+Hier gibt es neben dem abstrakten Komponentenbegriff auch noch rein technische Komponentenmodelle auf Code-Ebene. Ein Beispiel ist OSGi. Es beschreibt *Bundles* als nachladbare Komponenten (Module) in einer Java-VM-Umgebung. Ein Bundle bündelt eine Menge von Klassen und beschreibt Abhängigkeiten (mit Versionsbereichen), entspricht also im Prinzip einem Modul. Als solches hat es einen Namen, also den Namen der Komponente (als Typ), und eine Version (es enthält Implementierungen und ist somit eine Komponente, interpretiert als Instanz). Das Abhängigkeitsmodell agiert auf Paketebene mit API-Versionen, die unabhängig von den Bundle-Versionen sind. Aus dieser Sicht ist das Bundle eher eine Komponentenversion, und die Pakete übernehmen die Rolle der Module. Je nach Blickwinkel lässt sich ein Bundle also als Modul oder als Komponentenversion einordnen – ein weiteres Beispiel für die Mehrdeutigkeit des Begriffs.
 
 Entscheidend ist hier aber nicht die eindeutige Begriffseinordnung (auf Basis der ursprünglichen Definitionen), sondern eine weitere Eigenschaft einer Komponente. In OSGi hat das Bundle einen Lebenszyklus, der von der umgebenden Infrastruktur verwaltet wird: Es kann installiert, aufgelöst, gestartet, gestoppt und wieder deinstalliert werden. Das heisst, der Begriff der Komponente bildet einen Rahmen mit einer eigenen Schnittstelle. Diese Schnittstelle ist für alle Komponenten gleich; sie wird durch ihre Einbettung in eine Infrastruktur definiert und ist komplett von der funktionalen Rolle der Komponente entkoppelt.
 
@@ -162,13 +205,13 @@ Das Komponentenmodell legt also fest, wie der Inhalt einer Komponentenversion, u
 
 > Eine Komponente in einem Komponentenmodell dient als Klasse für alle Komponentenversionen und beschreibt die Möglichkeiten zum Umgang mit ihnen. Eine Komponentenversion dient als **Behälter** für eine Umsetzung der durch die Komponente beschriebenen Funktionalität, der über eine eigene, einzig durch das Komponentenmodell definierte Schnittstelle verfügt.
 
-Eine Komponente (im Rahmen eines Komponentenmodells) repräsentiert also nicht nur eine bestimmte Funktionalität, die nach einem Deployment ausgeführt werden kann, sondern auch eine Schnittstelle, die beschreibt, wie ein Verwender Komponentenversionen verwalten kann. Dabei muss die Ausführung der Komponentenfunktionalität nicht im Mittelpunkt stehen oder überhaupt notwendig sein.
+Eine Komponente (im Rahmen eines Komponentenmodells) repräsentiert also nicht nur eine bestimmte Funktionalität, die nach einem Deployment ausgeführt werden kann, sondern auch eine Schnittstelle, die beschreibt, wie ein Verwender Komponentenversionen verwalten kann. Dabei muss die Ausführung der Komponentenfunktionalität nicht im Mittelpunkt stehen oder überhaupt notwendig sein. Komponentenmodelle können sich auch auf Phasen im Lebenszyklus einer Komponente ausserhalb einer Ausführungsumgebung beziehen, wie z. B. OCM auf Beschreibung (einschliesslich Stückliste) und Transport.
 
 Diese Definitionen erlauben nun eine klare Trennung der Funktionalität vom Umgang mit ihr. Eigenschaften, die gerne bestimmten Komponentenbegriffen zugeschrieben werden, etwa
 - dass sie separat geliefert werden können oder
 - dass sie separat zur Laufzeit ersetzt werden können,
 
-sind eher Eigenschaften des Komponentenmodells, aber nicht der Komponente als beschreibendes Element einer Funktionalität. Allerdings muss eine Komponentenversion u. U. gewisse Voraussetzungen erfüllen, um derartige Eigenschaften zu ermöglichen. Diese sind aber typischerweise bereits durch die Definition des Versionsbegriffs abgedeckt. Sie schliesst z. B. eine Spezifikation der Schnittstelle ein. Durch Verwendung einer semantischen Versionierung an dieser Stelle kann die Kompatibilität bei einem Austausch zumindest formal zugesichert werden. Die prinzipielle Austauschbarkeit ergibt sich damit bereits aus der Definition von Komponente und Komponentenversion; ob und wie ein Austausch tatsächlich erfolgen kann, etwa zur Laufzeit, regelt das Komponentenmodell.
+sind eher Eigenschaften des Komponentenmodells, nicht aber der Komponente selbst, die eine Funktionalität beschreibt. Allerdings muss eine Komponentenversion u. U. gewisse Voraussetzungen erfüllen, um derartige Eigenschaften zu ermöglichen. Diese sind aber typischerweise bereits durch die Definition des Versionsbegriffs abgedeckt. Sie schliesst z. B. eine Spezifikation der Schnittstelle ein. Durch Verwendung einer semantischen Versionierung an dieser Stelle kann die Kompatibilität bei einem Austausch zumindest formal zugesichert werden. Die prinzipielle Austauschbarkeit ergibt sich damit bereits aus der Definition von Komponente und Komponentenversion; ob und wie ein Austausch tatsächlich erfolgen kann, etwa zur Laufzeit, regelt das Komponentenmodell.
 
 Auch die Art und Weise, wie die Verwendung (der Funktionalität) einer Komponente technisch aussieht, hängt am umgebenden Komponentenmodell und nicht am Begriff der Komponente selbst.
 Ein Beispiel sind die Beschreibungen von Compile-Time-Abhängigkeiten über Modullokationen und Versionen in Go, die durch die Compiler-Umgebung auf Netzwerk- oder Dateisystemadressen und Zugriffsprotokolle (z. B. HTTP(S)) abgebildet werden.
@@ -179,9 +222,9 @@ Es zeigt sich, dass dies durchaus nicht nur für Softwarekomponenten gilt, sonde
 
 ## Fazit
 
-Der Begriff der Komponente ist nicht deshalb so schwer zu fassen, weil er unscharf wäre, sondern weil er so allgemein ist. „Teil eines Ganzen“ trifft auf jeder Ebene zu: auf das Paket ebenso wie auf das Modul, die Komponente im engeren Sinne, das Subsystem und letztlich auch auf das System als Teil einer grösseren Umgebung. Die herkömmlichen Bezeichnungen sind daher keine grundsätzlich verschiedenen Konzepte, sondern Namen für die Granularität, in der eine Komponente gerade betrachtet wird. Je nach Zoomstufe wird aus dem einen das andere.
+Der Begriff der Komponente ist nicht deshalb so schwer zu fassen, weil er unscharf wäre, sondern weil er so allgemein ist und gleichzeitig gerne mit speziellen technische Mechanismen oder Kontexten verbunden wird. „Teil eines Ganzen“ trifft auf jeder Ebene zu: auf das Paket ebenso wie auf das Modul, die Komponente im engeren Sinne, das Subsystem und letztlich auch auf das System als Teil einer grösseren Umgebung. Die herkömmlichen Bezeichnungen sind daher keine grundsätzlich verschiedenen Konzepte, sondern Namen für die Granularität, in der eine Komponente gerade betrachtet wird, oder für die Rolle, die sie in einem System einnimmt. Je nach gewählter Granularität wird aus dem einen das andere.
 
-Was alle Ebenen verbindet, ist die Definition als möglichst eng umrissene Funktionalität. Aus ihr ergeben sich zugleich die Regeln der Komponentisierung: Jede Komponente grenzt sich durch einen klaren Fokus von ihren Nachbarn auf derselben Ebene ab.
+Was alle Ebenen verbindet, ist die Definition als möglichst eng umrissene Funktionalität. Aus ihr ergeben sich zugleich die Regeln der Komponentisierung: Jede Komponente grenzt sich durch einen klaren Fokus von ihren Nachbarn auf derselben Ebene ab und ist mit ihnen schwächer gekoppelt als in sich. Viele gängige Kriterien wie unabhängige Deploybarkeit, Skalierbarkeit oder Team-Zuordnung beschreiben dagegen Ziele, die ein guter Schnitt ermöglicht, aber nicht begründet.
 
 Die eigentliche Schwierigkeit liegt in der Interpretationsebene. Ohne Kontext bleibt offen, ob mit „Komponente“ eine Klassifikation, eine abstrakte Funktionalität oder eine konkrete Umsetzung gemeint ist. Die Unterscheidung von Komponente und Komponentenversion macht diese Ebenen benennbar; der Komponententyp bezeichnet dagegen lediglich ein Klassifikationsattribut und keine eigene Interpretationsebene. Dabei ist die Instanzebene immer relativ zur betrachteten Umgebung: Was im Komponentenmodell eine Instanz ist, die Komponentenversion, ist für die Ausführungsumgebung wieder ein Typ, der erst beim Deployment instanziiert wird.
 
@@ -190,6 +233,8 @@ Schliesslich trennt das Komponentenmodell die Funktionalität einer Komponente v
 Wer über Komponenten spricht, sollte also immer mitsagen, auf welcher Ebene, in welcher Interpretation und im Rahmen welches Komponentenmodells. Erst dann wird aus einem überladenen Begriff ein präzises Werkzeug.
 
 ## Referenzen
+
+Die aktuelle Version dieses Dokuments findet sich unter [https://github.com/mandelsoft/documents/blob/main/swarch/german/component.md](https://github.com/mandelsoft/documents/blob/main/swarch/german/component.md).
 
 ### Komponentenmodelle und Spezifikationen
 
@@ -203,6 +248,14 @@ Wer über Komponenten spricht, sollte also immer mitsagen, auf welcher Ebene, in
 
 - A. Cockburn: [Hexagonal Architecture (Ports & Adapters)](https://alistair.cockburn.us/hexagonal-architecture/)
 - B. Liskov, J. Wing: *A Behavioral Notion of Subtyping*, ACM Transactions on Programming Languages and Systems 16(6), 1994, [DOI 10.1145/197320.197383](https://doi.org/10.1145/197320.197383) (Ko- und Kontravarianz bei der Typkompatibilität)
+
+### Kriterien für den Komponentenschnitt
+
+- W. P. Stevens, G. J. Myers, L. L. Constantine: *Structured Design*, IBM Systems Journal 13(2), 1974, [DOI 10.1147/sj.132.0115](https://doi.org/10.1147/sj.132.0115) (Kohäsion und Kopplung)
+- R. C. Martin: [The Single Responsibility Principle](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html), 2014
+- E. Evans: *Domain-Driven Design: Tackling Complexity in the Heart of Software*, Addison-Wesley, 2003 (Bounded Context)
+- M. E. Conway: [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html), Datamation 14(4), 1968 (Conway's Law)
+- M. T. Nygard: [*Release It!*](https://pragprog.com/titles/mnee2/release-it-second-edition/), 2nd edition, Pragmatic Bookshelf, 2018; siehe auch M. Fowler: [Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 ### Erwähnte Technologien
 
