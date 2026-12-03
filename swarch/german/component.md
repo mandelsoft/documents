@@ -216,6 +216,18 @@ sind eher Eigenschaften des Komponentenmodells, nicht aber der Komponente selbst
 Auch die Art und Weise, wie die Verwendung (der Funktionalität) einer Komponente technisch aussieht, hängt am umgebenden Komponentenmodell und nicht am Begriff der Komponente selbst.
 Ein Beispiel sind die Beschreibungen von Compile-Time-Abhängigkeiten über Modullokationen und Versionen in Go, die durch die Compiler-Umgebung auf Netzwerk- oder Dateisystemadressen und Zugriffsprotokolle (z. B. HTTP(S)) abgebildet werden.
 
+Bei den drei genannten Komponentenmodellen sehen Verwendung und Umgang mit Komponenten ganz unterschiedlich aus:
+
+| Aspekt               | Go-Modulsystem                       | OCM                                                                      | OSGi                                                      |
+|----------------------|--------------------------------------|--------------------------------------------------------------------------|-----------------------------------------------------------|
+| Format               | Quelldateien in Repositories         | Komponentendeskriptor und Artefakte (Blobs) in Repositories              | JAR-Dateien (Bundles)                                     |
+| Abhängigkeiten       | Beschrieben im Deskriptor (`go.mod`) | Artefaktspezifisch, als separate Artefakte oder als Teil der Artefakte   | Beschrieben im Deskriptor (`MANIFEST.MF`), auf Paketebene |
+
+| Verwendungszeitpunkt | Compile-Time                         | Auslieferung (Transport) und Installation                                | Runtime                                                   |
+| Verwendungskontext   | Komposition von Programmen           | Bereitstellung von Artefakten zur Installation in Zielumgebungen         | Einbinden zur Ausführung in einer Java-VM                 |
+
+Der hier definierte Komponentenbegriff bleibt davon jedoch unberührt: In allen drei Modellen repräsentiert eine Komponente eine eng umrissene Funktionalität, und eine Komponentenversion dient als Behälter für deren Umsetzung.
+
 Andere Eigenschaften, wie z. B. die Wiederverwendbarkeit, liegen bereits in der Definition begründet. Sie sind jedoch nicht zwingend, da eine Komponente so speziell sein kann, dass sie nur in einem bestimmten Systemkontext einsetzbar ist. Das nimmt ihr aber nicht die Eigenschaft, eine Komponente zu sein.
 
 Es zeigt sich, dass dies durchaus nicht nur für Softwarekomponenten gilt, sondern auch für Hardwarekomponenten, also auch für den technischen Bereich der Informatik. Module oder Subsysteme, wie ganze Computer, müssen nicht nur über ihre Schnittstellen verdrahtet, sondern auch über Logistikprozesse beschafft und in technische Umgebungen, wie Racks oder bestimmte Topologien, eingepasst werden. Solche Umgebungen sind in gewisser Weise mit dem beschriebenen Komponentenmodell vergleichbar.

@@ -218,6 +218,17 @@ are properties of the component model rather than of the component itself, which
 Likewise, what using a component (or its functionality) looks like technically depends on the surrounding component model, not on the concept of a component itself.
 One example is the description of compile-time dependencies via module locations and versions in Go, which the compiler environment maps onto network or file system addresses and access protocols (e.g., HTTP(S)).
 
+Across the three component models mentioned, how components are used and handled differs considerably:
+
+| Aspect          | Go module system                         | OCM                                                                  | OSGi                                                          |
+|-----------------|------------------------------------------|----------------------------------------------------------------------|---------------------------------------------------------------|
+| Format          | Source files in repositories             | Component descriptor and artifacts (blobs) in repositories           | JAR files (bundles)                                           |
+| Dependencies    | Declared in a descriptor (`go.mod`)      | Artifact-specific, as separate artifacts or as part of the artifacts | Declared in a descriptor (`MANIFEST.MF`), at the package level |
+| Time of use     | Compile time                             | Delivery (transport) and installation                                | Runtime                                                       |
+| Context of use  | Composing programs                       | Providing artifacts for installation in target environments          | Loading for execution in a Java VM                            |
+
+The concept of a component as defined here, however, remains untouched by this: in all three models, a component represents a narrowly defined unit of functionality, and a component version serves as a container for its implementation.
+
 Other properties, such as reusability, are already rooted in the definition. They are not mandatory, however, since a component can be so specific that it can only be used in a particular system context. That does not make it any less of a component.
 
 It turns out that this applies not only to software components, but also to hardware components, and thus to the technical side of computer science as well. Modules or subsystems, such as entire computers, must not only be wired up via their interfaces, but also procured through logistics processes and fitted into technical environments such as racks or particular topologies. In a sense, such environments are comparable to the component model described above.
