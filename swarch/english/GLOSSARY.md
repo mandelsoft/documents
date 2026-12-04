@@ -1,6 +1,6 @@
 # Glossar Deutsch → Englisch
 
-Verbindliche Terminologie für die englischen Fassungen von `../german/README.md` und `../german/component.md`.
+Verbindliche Terminologie für die englischen Fassungen von `../german/README.md`, `../german/component.md` und `../german/clientserver.md`.
 
 **Regel für Übersetzung und stilistische Überarbeitung:** Die Begriffe in diesem Glossar werden durchgängig genau so verwendet. Synonyme oder stilistische Variationen sind nicht zulässig (z. B. nicht abwechselnd *execution environment* und *runtime platform*), da der Artikel von der präzisen Unterscheidung der Begriffe lebt.
 
@@ -116,6 +116,23 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Verwaltungsumgebung | management environment | |
 | Granularität / Granularitätsebene | granularity / level of granularity | |
 | eng umrissene Funktionalität | narrowly defined (unit of) functionality | *functionality* als Massennomen; nicht *a functionality* |
+
+## Client-Server (`clientserver.md`)
+
+| Deutsch | Englisch | Anmerkung |
+|---|---|---|
+| Beauftragungsbeziehung | request relationship | |
+| Adaption | adaptation | |
+| Adaptionszustand | adaptation state | |
+| Beauftragungstechnologie | request technology | |
+| Datenhoheit / Hoheit über ihre Daten | data authority / authority over its data | |
+| Zustandsmodell | state model | Modell, in dem der Adapter seinen Adaptionszustand führt |
+| Beauftragungsmodell | request model | Modell, über das der Client den Server beauftragt |
+| Darstellungsmodell | presentation model | z. B. HTML oder Dynpro als generisches Zustandsmodell |
+| Bedeutungsebene | level of meaning | |
+| Auftraggeber (geschäftlich) | customer | nicht *client*, um Verwechslung mit dem technischen Client zu vermeiden |
+| Nutzer (nutzende Einheit) | consuming party | nicht *user*, da kein Mensch gemeint ist |
+| programmatische Clients | programmatic clients | |
 
 ## Konventionen
 

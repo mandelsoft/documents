@@ -226,7 +226,7 @@ Hier sind einige Paare von im Prinzip analogen Mustern:
   - Architekturmuster (ESB / Event Broker / Message Broker): Skaliert dieses Prinzip auf verteilte Microservices oder Subsysteme. Ein zentraler Message-Broker (wie Kafka, NATS oder RabbitMQ) oder ein ESB entkoppelt die Dienste, sodass Sender und Empfänger keine Punkt-zu-Punkt-Verbindungen kennen müssen.
 4. Trennung von Zuständigkeit und Daten: Model-View-Controller (MVC) $\leftrightarrow$ Client-Server-Architektur
  - Entwurfsmuster (MVC): Teilt eine einzelne Anwendungskomponente strikt in Datenhaltung (Model), Darstellung (View) und Steuerung (Controller) auf.
- - Architekturmuster (Client-Server/Layered): Wendet diese strikte Rollentrennung auf das gesamte System oder Netzwerk an. Der Client übernimmt die Präsentations- und Eingabelogik (View/Controller), während der Server als eigenständiger Knoten für Datenhaltung und Geschäftslogik zuständig ist (Model) und weiter zwischen Diensten zur Umsetzung der Geschäftslogik und dem Geschäftsmodell unterscheiden kann.
+ - Architekturmuster (Client-Server/Layered): Wendet diese strikte Rollentrennung auf das gesamte System oder Netzwerk an. Der Client übernimmt die Präsentations- und Eingabelogik (View/Controller), während der Server als eigenständiger Knoten für Datenhaltung und Geschäftslogik zuständig ist (Model) und weiter zwischen Diensten zur Umsetzung der Geschäftslogik und dem Geschäftsmodell unterscheiden kann. Diese Zuordnung beschreibt allerdings nur die übliche Ausprägung mit einem menschlichen Benutzer; was das Client-Server-Muster eigentlich ausmacht, untersucht der Artikel [Über die Schwierigkeit, Architekturmuster genau zu erfassen](clientserver.md).
 5. Asynchrone Entkopplung: Observer $\leftrightarrow$ Publish-Subscribe (Pub/Sub) / Event-Driven Architecture
   - Entwurfsmuster (Observer): Ein Objekt (Subject) führt eine Liste von abhängigen Objekten (Observers) und benachrichtigt diese automatisch bei Zustandsänderungen (Publish-Subscribe im Kleinen).
   - Architekturmuster (Event-Driven / Pub-Sub): Hebt dieses Prinzip auf Systemebene. Dienste oder Microservices publizieren Events in einen Event-Stream oder Message-Bus, und andere Dienste abonnieren diese Events, ohne dass der Absender die Empfänger kennen muss.
@@ -426,6 +426,8 @@ Beide Seiten verwenden dabei Beauftragungen zum Senden oder Empfangen von Datenb
 Dabei wird jedoch die Abstraktionsebene gewechselt. Dies zeigt zweierlei:
 - Bei der Beschreibung und Betrachtung solcher Muster muss darauf geachtet werden, nicht verschiedene Abstraktionsebenen oder Detaillierungsgrade zu vermischen, um sauber zwischen einem Muster und seiner Implementierung zu unterscheiden.
 - Auf verschiedenen Architektur-, Dekompositions- oder Abstraktionsebenen können die Muster gemischt werden. Das gilt insbesondere auch für Systeme und Subsysteme.
+
+Wie leicht diese Ebenen vermischt werden und welche widersprüchlichen Vorstellungen daraus entstehen, zeigt der Artikel [Über die Schwierigkeit, Architekturmuster genau zu erfassen](clientserver.md) am Beispiel der Client-Server-Architektur.
 
 ### Strukturelle Muster
 

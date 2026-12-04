@@ -225,7 +225,7 @@ Here are some pairs of essentially analogous patterns:
   - Architectural pattern (ESB / Event Broker / Message Broker): Scales this principle to distributed microservices or subsystems. A central message broker (such as Kafka, NATS, or RabbitMQ) or an ESB decouples the services so that senders and receivers do not need to know about point-to-point connections.
 4. Separation of responsibility and data: Model-View-Controller (MVC) $\leftrightarrow$ client-server architecture
  - Design pattern (MVC): Strictly divides a single application component into data management (model), presentation (view), and control (controller).
- - Architectural pattern (client-server/layered): Applies this strict separation of roles to the entire system or network. The client takes over the presentation and input logic (view/controller), while the server, as an independent node, is responsible for data management and business logic (model) and can further distinguish between services implementing the business logic and the business model.
+ - Architectural pattern (client-server/layered): Applies this strict separation of roles to the entire system or network. The client takes over the presentation and input logic (view/controller), while the server, as an independent node, is responsible for data management and business logic (model) and can further distinguish between services implementing the business logic and the business model. This assignment, however, only describes the usual manifestation with a human user; what actually defines the client-server pattern is examined in the article [On the Difficulty of Pinning Down Architectural Patterns](clientserver.md).
 5. Asynchronous decoupling: Observer $\leftrightarrow$ Publish-Subscribe (Pub/Sub) / event-driven architecture
   - Design pattern (Observer): An object (subject) maintains a list of dependent objects (observers) and notifies them automatically of state changes (publish-subscribe on a small scale).
   - Architectural pattern (event-driven / pub-sub): Lifts this principle to the system level. Services or microservices publish events to an event stream or message bus, and other services subscribe to these events without the sender needing to know the receivers.
@@ -423,6 +423,8 @@ Both sides use requests to send or receive blocks of data. Conversely, a request
 In doing so, however, the level of abstraction changes. This highlights two key considerations:
 - When describing and examining such patterns, care must be taken not to mix different levels of abstraction or detail, to distinguish cleanly between a pattern and its implementation.
 - Patterns can be mixed across different architectural, decomposition, or abstraction levels. This applies in particular to systems and subsystems.
+
+How easily these levels get mixed up, and what contradictory notions result, is shown in the article [On the Difficulty of Pinning Down Architectural Patterns](clientserver.md), using client-server architecture as an example.
 
 ### Structural Patterns
 

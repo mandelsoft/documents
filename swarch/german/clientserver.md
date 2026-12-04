@@ -1,0 +1,291 @@
+# Über die Schwierigkeit, Architekturmuster genau zu erfassen, am Beispiel der Client-Server-Architektur
+
+Client-Server gilt als gängiges Architekturmuster. Es wird gerne als Beauftragungsbeziehung zwischen zwei autonom betriebenen Instanzen verstanden.
+Ein Client verwendet über ein Netzwerk eine durch einen Server bereitgestellte Funktionalität. Als solches wäre es eine Umsetzung eines simplen Beauftragungsmusters auf der Ebene der Systemarchitektur. Die Schwierigkeit dabei lässt sich an einer Konversation mit Gemini (frei verfügbares Standardmodell, 4. Dezember 2026) sehr gut veranschaulichen:
+
+## Ein Gespräch mit Gemini
+
+> > Was bedeutet Client Server
+>
+>Client-Server (Client-Server-Modell) ist ein architektonisches Grundkonzept in der Informatik und im Netzwerkbereich, bei dem Aufgaben und Dienste innerhalb eines Netzwerks aufgeteilt werden. Die Kommunikation erfolgt nach dem Prinzip von Anfrage (Request) und Antwort (Response).
+>
+>Das Modell unterscheidet zwei Hauptrollen:
+>
+> - Client (Kunde/Anforderer): Das ist das Programm oder das Gerät (z. B. Ihr Webbrowser, eine Smartphone-App oder Ihr PC), das eine Dienstleistung oder Information anfordert. Der Client initiiert die Verbindung.
+>
+> - Server (Diener/Anbieter): Das ist ein leistungsstarker Computer oder eine Software, die im Hintergrund läuft, auf Anfragen wartet, diese verarbeitet und die gewünschten Daten oder Dienste bereitstellt (z. B. ein Webserver, der Internetseiten ausliefert, oder ein E-Mail-Server).
+>
+>Klassische Beispiele aus dem Alltag
+> 1. Web-Browsing:
+>
+>    - Client: Ihr Browser (Safari, Firefox, Chrome) auf Ihrem Computer oder Smartphone.
+>
+>    - Server: Der Computer von Google, Wikipedia oder Amazon, auf dem die Website gespeichert ist. Wenn Sie eine Adresse eingeben, schickt Ihr Browser eine Anfrage an den Server, und der Server schickt Ihnen die Website als Antwort zurück.
+>
+> 2. E-Mail:
+>
+>    - Client: Ihr E-Mail-Programm (z. B. Apple Mail oder Outlook).
+>
+>    - Server: Der Mailserver Ihres Anbieters, der Ihre E-Mails speichert und verwaltet.
+>
+>Abgrenzung: Client-Server vs. Peer-to-Peer
+> - Client-Server: Es gibt eine klare Rollenverteilung. Server sind meist zentralisiert und für viele Clients da (z. B. Zentrale Datenbank eines Unternehmens). Fällt der Server aus, steht der Dienst.
+>
+> - Peer-to-Peer (P2P): Alle Geräte (Peers) sind gleichberechtigt. Jedes Gerät kann sowohl Client als auch Server sein (z. B. bei BitTorrent oder manchen Blockchain-Netzwerken).
+>
+> > Inwiefern macht bei einer reinen Auftragsbeziehung die Unterscheidung zwischen thin und fat client Sinn?
+>
+>In einer reinen Auftragsbeziehung (z. B. zwischen Auftraggeber und Auftragnehmer, B2B-Projekten oder im klassischen Principal-Agent-Verhältnis) verschiebt sich die Bedeutung der Unterscheidung von rein technischen Latenzfragen hin zu vertraglichen, organisatorischen und risikoreichen Dimensionen.
+>
+>Hier macht die Trennung zwischen Thin und Fat Client vor allem in vier Bereichen Sinn:
+>
+> 1. Geistiges Eigentum (IP) und Know-how-Schutz
+>    - Thin Client (Logik beim Auftragnehmer/Server): 
+> 
+>      Der Auftragnehmer behält die vollständige Kontrolle über den Quellcode, die Geschäftslogik und proprietäre Algorithmen. Der Client ist nur eine austauschbare Darstellungsschicht. Das schützt das Know-how des Auftragnehmers vor unautorisiertem Zugriff oder Reverse Engineering durch den Auftraggeber.
+>
+>    - Fat Client (Logik beim Auftraggeber):
+> 
+>      Der Auftragnehmer muss ausführbare Artefakte (Binaries, Quellcode, Container) an den Auftraggeber übergeben. Das wirft vertragliche Fragen bezüglich des Schutzes von Geschäftsgeheimnissen und Lizenzmodellen auf.
+>
+> 2. Betriebsverantwortung, Gewährleistung und SLAs
+>    - Thin Client (SaaS / Managed Service):
+> 
+>      Der Auftragnehmer betreibt die Logik auf eigener Infrastruktur. Er steuert den Lifecycle, Updates und Fehlerbehebungen zentral. Die Gewährleistung lässt sich klar über Verfügbarkeits-SLAs (Service Level Agreements) definieren („Der Dienst läuft zu 99,9 % auf unseren Servern“).
+> 
+>    - Fat Client (On-Premises / Dezentral):
+> 
+>      Der Auftragnehmer liefert ein Produkt, aber der Betrieb findet in der Verantwortung des Auftraggebers statt. Tritt ein Fehler auf, entsteht sofort die Grauzone: Liegt es am gelieferten Code oder an der lokalen Ausführungsumgebung des Auftraggebers (Infrastruktur, Konfiguration, Berechtigungen)?
+>
+> 3. Datensouveränität und Compliance
+>    - Thin Client:
+>      Sensible Daten müssen an den Server des Auftragnehmers übertragen und dort verarbeitet werden. Das kollidiert in strengen Auftragsbeziehungen oft mit Datenschutzvorgaben (DSGVO, Geheimhaltungsvereinbarungen, Vertraulichkeitsstufen), da der Auftragnehmer physischen oder logischen Zugriff auf die Rohdaten erhält.
+>
+>    - Fat Client:
+> 
+>      Die Verarbeitung findet lokal beim Auftraggeber statt („Data at rest“ und „Data in transit“ verbleiben im geschützten Perimeter des Auftraggebers). Der Client holt sich im Idealfall nur anonymisierte Metadaten oder führt Berechnungen komplett offline aus.
+>
+> 4. Änderungsautonomie und Kopplungsgrad
+>    - Thin Client:
+> 
+>      Änderungen an der Geschäftslogik können vom Auftragnehmer jederzeit zentral eingespielt werden, ohne dass der Auftraggeber aktiv mitwirken muss (Continuous Deployment).
+>
+>    - Fat Client:
+>
+>      Jedes Update erfordert einen Rollout-Prozess beim Auftraggeber. Dies führt zu Abhängigkeiten, Versionsfragmentierung (verschiedene Clients im Feld) und oft zu vertraglichen Streitigkeiten über Wartungsaufwände für Altreleases.
+
+
+Gemini versteht die Auftragsbeziehung hier offenbar als Geschäftsbeziehung zwischen Auftraggeber und Auftragnehmer und nicht als technisches Aufrufmuster. Die genannten Gründe sind durchaus gut, haben aber nichts mit der Beauftragungsbeziehung zu tun, sondern mit der Platzierung der Domänenlogik oder der Daten. Fragen wir also nach:
+
+> >Das würde aber heißen, dass man Domain Logic zwischen Client und Server verschiebt, bei einer reinen Beauftragungbeziehung würde man das aber doch niemals tun, da es sowohl Separation of Concern als auch der Kapselung widerspricht, das Client Server Muster muss also etwas mehr sein, als eine Beauftragungsbeziehung
+>
+> Absolut korrekt. Sie benennen damit exakt den Punkt, an dem eine rein begriffliche Analogie (wie „Auftragsbeziehung“) in die Irre führt und architektonisch gefährlich wird.
+>
+> Wenn man Client-Server nur als eine Art Remote-Beauftragung („Client schickt Zettel mit Aufgabe hin, Server rechnet und schickt Ergebnis zurück“) versteht, bricht man tatsächlich mit Separation of Concerns und Kapselung, sobald Domänenlogik verschoben wird.
+>
+> Genau deshalb ist das Client-Server-Muster eben mehr als eine reine Beauftragung:
+
+Aha
+
+> 1. Trennung von Authority und Projection (Nicht von Auftrag und Ausführung)
+>
+>    Im echten Client-Server-Modell findet keine willkürliche Verschiebung von Domänenlogik statt, weil die Rollen fundamental unterschiedlich definiert sind:
+>
+>    - Der Server ist die alleinige Instanz für Authority (Wahrheit und Invarianzen):
+> 
+>      Hier wohnt die komplette Domänenlogik, die Geschäftsregeln und der Zustand. Der Server entscheidet, ob eine Transaktion gültig ist.
+>    - Der Client ist lediglich eine Projektions- und Interaktionsschicht:
+>
+>      Er hat keine eigene Domänenlogik. Was auf dem Client läuft, ist rein technische Anwendungs- oder Präsentationslogik (z. B. UI-Zustände, Routing, Formatierung, reaktives Feedback für den Nutzer).
+>
+> 2. Die Gefahr des "Fat Client" Anti-Patterns
+> 
+>    Wenn Entwickler anfangen, echte Domänenlogik in einen Fat Client zu verlagern (nur weil er "fett" an Rechenleistung ist), entsteht genau das von Ihnen beschriebene Problem: Die Kapselung bricht auf, Geschäftsregeln duplizieren sich oder widersprechen sich zwischen Client und Server, und die Datenintegrität ist gefährdet.
+>
+>    Ein sauberer Fat Client ändert nichts an der Domänenlogik; er übernimmt lediglich mehr Darstellungs- und Interaktionsverarbeitung (z. B. lokales Caching, aufwendiges Rendering), während die Geschäftsregeln unangetastet auf dem Server bleiben.
+>
+> 3. Warum das Client-Server-Muster über eine Auftragsbeziehung hinausgeht
+> 
+>    Eine reine Auftragsbeziehung (wie ein Funktionsaufruf oder eine synchrone RPC-Schnittstelle) ist zeitlich und logisch eng gekoppelt: Wer den Auftrag erteilt, wartet auf das Ergebnis und setzt meist voraus, dass der Ausführende die Regeln kennt.
+>
+>    Das Client-Server-Muster hingegen entkoppelt:
+>
+>    - Technologisch: Client und Server können auf völlig unterschiedlichen Stacks laufen und müssen nur das Protokoll kennen.
+>    - Organisatorisch/Architektonisch: Der Server schützt seine Domäne vor dem Client. Der Client wird explizit nicht als vertrauenswürdiger Ausführer von Geschäftslogik betrachtet, sondern als potenziell unsicheres Endgerät, dessen Eingaben der Server validieren muss („Never trust the client“).
+
+Nun, das ist durchaus auch in anderen Fällen sinnvoll, um die Konsistenz innerhalb des Domänenmodells sicherzustellen. Und auch die zeitliche Kopplung unterscheidet Client-Server nicht von einer Beauftragung: Eine typische Request-Response-Interaktion ist genauso synchron.
+
+> Das Client-Server-Muster ist folglich keine vertragliche oder prozedurale Beauftragung, sondern eine strukturelle Entkopplung von Datenhoheit (Server) und Benutzerinteraktion (Client).
+>
+
+Nun kommen wir der Sache schon näher, fragen wir wieder nach:
+
+> >  Das ist also der eigentliche Punkt. Der Client stellt eine Interaktionskomponente dar, als Vermittler zwischen der Server-Logik und einer Außenwelt (z.b. einem Enduser). Ist es dann aber nicht eigentlich eine Ausprägung des Adapter Design Patterns?
+>
+> Treffend analysiert. Aus Sicht der strukturellen Softwarearchitektur trifft diese Beobachtung den Nagel auf den Kopf: Der Client ist im Kern ein Adapter (oder ein Remote Facade / Anti-Corruption Layer), der zwei völlig inkompatible Welten miteinander verheiratet.
+>
+> Auf der einen Seite steht die menschliche Domäne (Kognition, Motorik, visuelle Wahrnehmung, analoge Absicht), auf der anderen Seite die maschinelle Domäne (Netzwerkprotokolle, TCP/IP, JSON/gRPC, deterministische Server-Logik). Da ein Mensch weder Binärdaten direkt einspeisen noch HTTP-Header interpretieren kann, schaltet sich der Client dazwischen und übersetzt die Schnittstellen.
+>
+> Dennoch gibt es feine, aber entscheidende architektonische Unterschiede zu einem klassischen GoF-Adapter (Gang of Four), die erklären, warum man hier von einem eigenständigen Muster spricht:
+>
+> 1. Wo die Analogie greift (Der Adapter-Kern)
+> 
+>    Schnittstellenkonversion: Der Client wandelt eine menschliche Interaktion („Klick auf Bestätigen“) in einen strukturierten Befehl (POST /orders, Payload: JSON) und die Antwort des Servers (Statuscode 200, JSON) in visuelle Realität (grüner Haken auf dem Bildschirm).
+>    Entkopplung der Parteien: Weder der Server muss wissen, ob vor dem Client ein Mensch, ein Screenreader oder ein automatisiertes Skript sitzt, noch muss der Endnutzer das Datenbankschema des Servers verstehen.
+>
+> 2. Wo die Analogie biegt (Die Besonderheiten des Client-Server-Musters)
+> 
+>   Ein klassischer Adapter läuft im selben Adressraum (In-Process). Der Client im Client-Server-Muster sprengt diesen Rahmen durch drei dimensionale Herausforderungen:
+>   - Die Netzwerkgrenze (Distributed Computing): Ein Adapter übersetzt Funktionsaufrufe im Speicher. Ein Client kommuniziert über ein unzuverlässiges, latenzbehaftetes Netzwerk. Er muss mit Timeouts, Paketverlusten, Verbindungsabbrüchen und asynchronen Zuständen umgehen.
+>   - Lokaler State und Presentation Logic: Ein reiner Adapter ist meist zustandslos. Ein moderner Client verwaltet massig eigenen Zustand: UI-Zustände (geöffnete Menüs, Fokus), lokale Caches, temporäre Formulareingaben (noch vor dem Absenden) und clientseitige Validierungen für sofortiges User-Feedback.
+>   - Asymmetrische Sicherheit (Untrusted Host): Der Server kontrolliert die Wahrheit, aber der Client läuft auf Hardware, die sich außerhalb der physischen und logischen Kontrolle des Serverbetreibers befindet (Endgerät des Nutzers). Daher ist der Client immer auch eine Schutzmauer (bzw. ein potenzielles Einfallstor), während ein klassischer In-Process-Adapter rein dem internen Design dient.
+>
+> Fazit
+>
+> Der Client ist funktional ein hochentwickelter, netzwerkübergreifender Adapter, der das menschliche Interaktionsmodell an die serverseitige Domänenarchitektur anpasst. Weil diese Übersetzung aber über Systemgrenzen hinweg mit eigener Logik, Zustandsverwaltung und Sicherheitsrisiken einhergeht, wurde sie als eigenständiges architektonisches Paradigma (Client-Server) formalisiert.
+
+Es ist hier immer die Rede von einem menschlichen Interaktionsmodell, bei dem die interaktive Seite technisch von der Logikseite bzw. der Modellhoheit getrennt ist. Dabei bedeutet *Thin*, dass der Server mit jeder Antwort den Zustand der Interaktion und die möglichen nächsten Schritte vorgibt und der Client lediglich eine für den Benutzer verständliche Präsentation der Daten und Möglichkeiten zur Navigation anbietet. *Fat* hingegen verlagert die Interaktionslogik oder Teile davon an den Client; die Serverfunktionalität reduziert sich dann auf die eines Datenlieferanten und auf die gesicherte Ausführung von Modelländerungen. Das kann durchaus auch Teile der Logik umfassen, wenn dies die Interaktion unterstützt.
+
+## Programmatische Clients
+
+Ist das Client-Server-Muster also auf die Interaktion mit Benutzern zu reduzieren?
+
+Eigentlich nicht, denn man spricht auch von Client-Server-Interaktion, wenn Anwendungen Dienste anderer Server oder Dienstleister (über ein Netzwerk) in Anspruch nehmen.
+Wie verträgt sich das?
+
+Dazu muss man sich andere technische Interaktionsformen anschauen. Ein wesentlicher Punkt wurde bereits von Gemini genannt: die technologische Entkopplung über ein Protokoll. Das wird insbesondere deutlich, wenn man die technische Seite und die daran beteiligten Rollen betrachtet:
+- Ein Server (als Auftragnehmer oder Dienstleister) stellt eine Funktionalität über eine bestimmte technische Schnittstelle bereit. Diese beschreibt, über welches formale Protokoll die Funktionalität verwendet werden kann.
+- Ein Client (als Auftraggeber oder Konsument) möchte diese Dienstleistung in seiner Umgebung in Anspruch nehmen.
+
+Diese Umgebung kann aber nicht nur die Präsentation gegenüber einem menschlichen Benutzer sein, sondern auch eine technische Umgebung. Hier muss die Schnittstelle bzw. das Protokoll an die jeweilige technische Umgebung angebunden werden. Im Softwarebereich wird eine solche Funktion Client-Library genannt. Sie macht eine fremde, vorgegebene Schnittstelle in einer Zielumgebung nutzbar. Ein typisches Beispiel sind APIs, die ein Server über eine REST-Schnittstelle bereitstellt. Die Client-Library kapselt diese technische Schnittstelle und stellt Operationen und Datenstrukturen in einer bestimmten Programmierumgebung bereit, z. B. in Go oder Java. Das ist immer ein Adapter.
+
+Im einfachsten Fall werden Operationen, die ein Verwender aufruft, direkt durch die Adaption (Datenformate und Operationsrepräsentation) an den Server weitergegeben. Das hört sich zunächst nach einem Thin-Client an. Allerdings werden auch hier typischerweise Modellelemente mit Mitteln der Zielumgebung repräsentiert, um sie dort zugänglich zu machen. Das Protokoll entkoppelt also zwar die Technologie, das Modell des Clients bildet aber das des Servers ab. Die Modelle sind damit fachlich gekoppelt: Der Client hängt vom Modell des Servers ab, nicht umgekehrt. Die Kopplung hängt somit nicht an der Unterscheidung zwischen *Thin* und *Fat*.
+Darüber hinaus gibt es viele Abstufungen der Dicke: Es können Caches verwendet werden, oder die Library baut aus Datenabfragen ein lokales, fallspezifisches Datenmodell auf (wie ein Fat-Client im Web-Browser, z. B. in JavaScript), auf dem gewisse Operationen ohne Round-Trip zum Server abgearbeitet werden können. Die Datenhoheit liegt aber immer beim Server. Zudem werden die Libraries immer mächtiger und vereinen u. U. mehrere Adapter zu einem gemeinsamen Modell auf Client-Seite. Ein Beispiel sind Libraries zum Umgang mit Container-Images wie go-containerregistry oder oras-go, die auch gleich verschiedene Repository-Schnittstellen zum Zugriff auf solche Images adaptieren. Sie stellen dann eine Kombination aus dem Adapter-Muster und, in Form von Abstraktionen, dem Strategy-Muster dar.
+
+Ist das noch ein Client-Server-Muster? Was ist also die genaue Bedeutung des Musters?
+Und was ist mit der Verteilung der Kontrolle über die Interaktion zwischen Client und Server, wie sie am Beispiel des Web-Browsers gerne angeführt wird?
+
+## Wo das übliche Bild nicht passt
+
+Ein interessantes Beispiel, an dem eine Analogie zur Verteilung der Kontrolle bei einer Präsentationsschicht deutlich wird, ist Perforce. Dabei handelt es sich um ein Versionierungssystem, das vor dem Aufkommen von Git weit verbreitet war und z. B. in der Spieleentwicklung bis heute stark genutzt wird. Die Serverseite hat hier die vollständige Hoheit über die Versionen. Über ein Kommandozeilen-Tool können Versionen und ganze Verzeichnisinhalte zwischen Server und Client synchronisiert werden – ein typischer Fall, in dem ein Client einen Server benutzt, um Daten zu synchronisieren. Das hört sich nach einem Fat-Client an, der je nach Aufgabe die Schnittstelle des Servers verwendet, um das jeweilige Ziel zu erreichen. Jede neue Funktionalität auf der Serverseite würde also bedeuten, den Client, also das Kommandozeilen-Tool, entsprechend zu erweitern. Also genau der Nachteil, der typischerweise mit einem Fat-Client im Client-Server-Muster verbunden wird. Perforce umgeht dieses Problem jedoch: Statt eines Fat-Clients verwendet es einen generischen Thin-Client und überlässt die operative Kontrolle komplett dem Server. Wie bei einem Web-Browser wird nur das präsentiert (oder hier eben ausgeführt), was der Server vorgibt – so jedenfalls die übliche Sicht. Ob es sich in beiden Fällen wirklich um dieselbe Art von Kontrolle handelt, wird sich weiter unten zeigen.
+Möglich wird das, indem der Client lediglich vom Server angeforderte Operationen auf der lokalen Seite (der Präsentation) ausführt. Dazu werden nur wenige Grundoperationen benötigt:
+- Ein- und Ausgaben (z. B. Meldungen, Passwortabfrage, Editor für Beschreibungen)
+- Dateisystemoperationen:
+  - Verzeichnisinhalte listen
+  - Dateien anlegen, löschen, lesen und schreiben
+
+Das gewünschte Kommando wird vom Client an den Server weitergegeben, seine Ausführung wird aber vom Server gesteuert: Er übermittelt entsprechende Anweisungen für die Client-Seite an das Kommandozeilen-Tool, das sie dort ausführt. Interessanterweise verkehren sich auf der Implementierungsebene also die Rollen von Client und Server.
+
+Es ist also durchaus möglich, die Variationsbreite des Kontrollaspekts in programmatischen Kontexten umzusetzen. Aber gehört er zwingend zum Client-Server-Muster?
+
+Noch deutlicher zeigt sich die Umkehr der Rollen beim X Window System (X11). Dort läuft der X-Server beim Benutzer: Er verwaltet Bildschirm, Tastatur und Maus und stellt Anzeige und Eingabe als Dienst bereit. Die Anwendung dagegen ist der X-Client, der sich, oft über das Netzwerk von einem entfernten Rechner aus, mit diesem Server verbindet und ihm sagt, was er zeichnen soll. Die Präsentation liegt hier also beim Server, die Domänenlogik der Anwendung beim Client.
+
+Ist das dann überhaupt noch ein Client-Server-Muster, wenn die Präsentationslogik beim Server liegt und die Domäne beim Client?
+
+## Der Kontrollaspekt
+
+Mit einem Thin-Client wird gerne verbunden, dass die Kontrolle beim Server liegt. Genau genommen müssen aber zwei Arten von Kontrolle unterschieden werden.
+
+**Kontrolle über den Adaptionszustand**: Der Client ist ein Adapter, der die Funktionalität des Servers in seiner Umgebung nutzbar macht und dafür einen eigenen Zustand hält, z. B. die angezeigte Seite, ein lokales Datenmodell oder einen Cache. Die Frage ist, wer diesen Zustand bestimmt. Liegt die Kontrolle vollständig beim Server, führt jede Aktion über den Adapter zu einem neuen, durch den Server bestimmten Zustand (Thin-Adapter). Ein Beispiel ist der klassische Web-Browser, der jede Aktion an den Server weiterleitet und als Antwort eine neue Seite erhält. Je dicker der Adapter, desto mehr verwaltet er seinen Zustand aufgrund der Beauftragungen (im Falle des Browsers sind dies Benutzeraktionen) selbst. Unabhängig vom Grad gilt aber immer: Die Aktionen gehen vom Client aus. Der Server bestimmt den Zustand, steuert aber nicht, was als Nächstes geschieht.
+
+**Kontrolle über die Aktionen**: Einen Ablauf wirklich steuern kann nur, wer beauftragen kann. Hier soll das die Authority sein, also der Server mit seiner Hoheit über seine Ressource. Innerhalb der Client-Server-Beziehung kann er das nicht, denn dort geht jede Beauftragung vom Client aus. Möglich wird es nur durch eine Umkehr der Rollen, wie bei Perforce, wo der Server den Client mit lokalen Operationen beauftragt. Eine solche Umkehr bedeutet aber immer einen Wechsel der Perspektive bzw. der Ebene. Bezogen auf die abstrakte Client-Server-Beziehung der oberen Ebene bleibt das Kommandozeilen-Tool der Client des Versionierungsdienstes; nur auf der unteren Ebene der Dateisystemoperationen ist es Auftragnehmer. Auf der oberen Ebene ist Client-Server dann kein Implementierungsmuster, sondern nur ein (abstraktes) Beziehungsmuster auf der Bedeutungsebene.
+
+Damit reduziert sich das Client-Server-Muster auf Beauftragung und Adaption. Die Kontrolle über den Adaptionszustand ist eine weitere Dimension, in der sich *Thin* und *Fat* unterscheiden. Die Kontrolle über die Aktionen gehört dagegen gar nicht zum Muster; sie entsteht erst durch eine weitere Client-Server-Beziehung auf einer anderen Ebene.
+
+## Das eigentliche Muster
+
+Trennt man die Ebenen sauber, lässt sich das Muster einfach beschreiben:
+
+> Das **Client-Server-Muster** beschreibt eine Beauftragungsbeziehung auf einer Ebene: Ein Server stellt eine Funktionalität über ein Protokoll bereit und hat die Hoheit über die dabei angebotene Ressource. Ein Client nimmt sie in Anspruch und macht sie durch Adaption in seiner Umgebung nutzbar. Dazu beauftragt er den Server über ein Beauftragungsmodell und kann einen Adaptionszustand in einem Zustandsmodell führen. Die Aktionen gehen dabei immer vom Client aus.
+
+Ein Protokoll entspricht dabei einer Schnittstelle im weiteren Sinne: Es regelt, wie zwei Entitäten formal und inhaltlich miteinander interagieren. Eine solche Schnittstelle beschreibt nicht nur die Signaturen der einzelnen Operationen, sondern auch die Regeln, wie diese zusammenwirken und wie sie angesprochen und in Kombination verwendet werden müssen. Auch ein Prozeduraufruf folgt in diesem Sinne einem Protokoll, das festlegt, wie Parameter, Resultate und die Aktivität übertragen werden.
+
+Zustands- und Beauftragungsmodell müssen dabei nicht übereinstimmen. Beim Web-Browser ist das Zustandsmodell HTML als Darstellungsmodell; das Beauftragungsmodell besteht aus formalen Aktionen und Daten (Links und Formulare, übertragen per HTTP), die über das Zustandsmodell definiert werden. Beide sind generisch, und der Browser ist damit, wie man es von einem Thin-Client erwartet, fachlich unabhängig vom Server. Eine Client-Library dagegen verwendet für beides das spezifische Anwendungsmodell des Servers, auch wenn sie nur durchreicht und damit ebenfalls *Thin* ist. *Thin* bedeutet also nicht automatisch entkoppelt. Die fachliche Kopplung ist keine Eigenschaft des Musters, sondern ergibt sich aus diesen beiden Modellen. In jedem Fall ist sie einseitig: Der Server bleibt unabhängig von seinen Clients.
+
+Im Kern ist das Muster damit ein Adapter auf eine Einheit mit Hoheit über ihre Daten, der einen Adaptionszustand führen kann; auch ein leerer Zustand ist dabei nur eine Ausprägung. Auf der Serverseite kommt nichts weiter hinzu, denn die Datenhoheit folgt bereits aus der Kapselung, unabhängig davon, ob es sich um ein Objekt, einen Thread, einen Prozess oder ein ganzes System handelt. Client-Server ist damit kein Spezialfall, sondern die allgemeine Nutzungsbeziehung zwischen gekapselten Einheiten, betrachtet aus Sicht des Nutzers, der eine fremde Schnittstelle in seine Umgebung adaptiert. Dass man in der Praxis meist erst dann von Client-Server spricht, wenn eine technische Grenze wie ein Netzwerk oder ein Prozess diese Adaption sichtbar macht, ist eine Frage der Implementierung auf einer bestimmten Architekturebene (siehe [README](README.md)) und nicht des Musters selbst.
+
+Die Eigenschaften, die dem Muster typischerweise zugeordnet werden, sind teilweise widersprüchlich: Der Server steuert, aber der Client handelt; die Präsentation liegt beim Client, bei X11 aber beim Server. Diese Widersprüche entstehen nur, weil verschiedene Bedeutungs- und Implementierungsebenen auf jeweils unterschiedliche Weise vermischt werden. Trennt man sie, gehört keine dieser Eigenschaften zum Muster selbst. Sie werden zu einfachen, eindeutigen Ausprägungen in voneinander unabhängigen Dimensionen:
+
+| Dimension                           | Ausprägungen                                                                          |
+|-------------------------------------|---------------------------------------------------------------------------------------|
+| Zielumgebung der Adaption           | Mensch (Web-Browser), Programmierumgebung (Client-Library, X-Client), technischer Dienst (Darstellungsdienst bei X11 auf der oberen Ebene) |
+| Kontrolle über den Adaptionszustand | vollständig beim Server (*Thin*) bis weitgehend beim Client (*Fat*)                       |
+| Zustandsmodell                      | keines, generisch (z. B. HTML oder Dynpro als Darstellungsmodell), lokal abgebildetes Modell des Servers oder eigenes Anwendungsmodell |
+| Beauftragungsmodell                 | aktionsbasiert, über das Zustandsmodell definiert (z. B. Links und Formulare), bis Modell des Servers (API); zusammen mit dem Zustandsmodell bestimmt es die fachliche Kopplung des Clients |
+| Ressource des Servers               | Domäne und Daten, Versionen (Perforce), Darstellung (X11)                             |
+| Zeitliche Kopplung                  | synchron (Request-Response) oder asynchron (z. B. Ereignisse bei X11, die der Server nur für vom Client registrierte Ereignistypen liefert – also Callbacks im Sinne des Beauftragungsmusters) |
+| Beauftragungstechnologie            | Prozeduraufruf, Kanal zwischen Threads, Interprozesskommunikation (z. B. lokaler Socket bei X11), Netzwerk; daraus ergeben sich die Anforderungen an den Umgang mit Ausfällen |
+
+Die Kontrolle über die Aktionen gehört, wie oben gezeigt, nicht zu diesen Dimensionen. Systeme wie Perforce oder X11 sind deshalb keine Abweichungen vom Muster, sondern Kompositionen mehrerer solcher Beziehungen auf verschiedenen Ebenen.
+
+### Einordnung der Beispiele
+
+Bekannte Interpretationen des Musters erweisen sich damit als bestimmte Kombinationen dieser Ausprägungen. Die ersten vier Spalten zeigen die Ausprägungen der Dimensionen, die letzten beiden die Folgen daraus:
+
+| Zustandsmodell | Beauftragungsmodell | Kontrolle über den Adaptionszustand | Beauftragungstechnologie | *Kopplung* | *Typische Interpretation* |
+|---|---|---|---|---|---|
+| keines | Modell des Servers | – | Prozeduraufruf | fachlich | klassischer Adapter (GoF) |
+| keines | Modell des Servers | – | Kanal zwischen Threads | fachlich | Nutzung eines Threads mit eigenem Zustand (Goroutine, `gen_server`) |
+| keines | Modell des Servers | – | Netzwerk oder lokaler Socket | fachlich (an die Domäne des Servers, die selbst generisch sein kann, z. B. Darstellung bei X11) | einfache Client-Library, X-Client |
+| Modell des Servers, lokal abgebildet | Modell des Servers | weitgehend beim Client | Prozeduraufruf | fachlich | zustandsbehafteter klassenbasierter Adapter |
+| Modell des Servers, lokal abgebildet | Modell des Servers | weitgehend beim Client | Netzwerk | fachlich | Client-Library mit lokalem Modell oder Cache, klassischer Fat-Client |
+| eigenes, abstrahiertes Modell über mehrere Server | Modelle mehrerer Server, über Strategien ausgewählt | beim Client | Netzwerk | fachlich, aber an eine gemeinsame Abstraktion statt an einen einzelnen Server | Client-Library mit mehreren Adaptern, z. B. für Container-Images (Adapter- und Strategy-Muster) |
+| adapterspezifisch, generisch (HTML als Darstellungsmodell) | aktionsbasiert, über das Zustandsmodell definiert (Links, Formulare) | vollständig beim Server | Netzwerk (HTTP) | lose | Web-Browser-Modell (Thin-Client) |
+| adapterspezifisch, generisch (Dynpro als Darstellungsmodell) | aktionsbasiert, über das Zustandsmodell definiert (Funktionscodes, Eingabefelder) | vollständig beim Server | Netzwerk (DIAG-Protokoll) | lose | SAP GUI für SAP R/3 (Thin-Client) |
+| generisch (DOM) mit eigenem Anwendungsmodell | Modell des Servers (API) | beim Client | Netzwerk (HTTP) | fachlich | Single-Page-Application (Fat-Client im Browser) |
+
+Perforce fehlt in der Tabelle bewusst, ebenso X11 mit seiner oberen Ebene: Beide sind keine einzelne Kombination von Ausprägungen, sondern Kompositionen zweier Client-Server-Beziehungen mit umgekehrten Rollen auf verschiedenen Ebenen. In der Tabelle erscheint X11 deshalb nur mit seiner unteren Ebene, dem X-Client.
+
+## Architektur- oder Softwaremuster?
+
+Client-Server wird üblicherweise als Architekturmuster eingeordnet und damit von Entwurfsmustern innerhalb eines Programms, wie dem Adapter, abgegrenzt. Genauso argumentiert auch Gemini am Ende der Konversation, um die Einordnung als eigenständiges Muster zu retten: Ein klassischer Adapter laufe im selben Adressraum, ein Client müsse dagegen über ein unzuverlässiges Netzwerk kommunizieren und mit Timeouts und Verbindungsabbrüchen umgehen. Die beiden anderen Unterschiede, die Gemini nennt, sind bereits beantwortet: Der lokale Zustand des Clients ist der oben beschriebene Adaptionszustand, und die Prüfung der Eingaben („Never trust the client“) gilt für jede Einheit mit Hoheit über ihre Daten. Es bleiben also vor allem zwei Argumente: die Entkopplung über ein Netzwerk und die Notwendigkeit, mit Ausfällen umzugehen.
+
+**Entkopplung über ein Netzwerk**: Das Netzwerk ist nur eine Beauftragungstechnologie unter mehreren und damit ein Implementierungsaspekt auf einer bestimmten Architekturebene. Auch innerhalb eines Programms lässt sich das Muster genauso verwenden, z. B. wenn mehrere Threads über Kanäle oder speicherbasierte, synchronisierte Austauschmechanismen interagieren. In Go ist eine Goroutine, die einen Zustand besitzt und Anfragen über Kanäle bedient, ein verbreitetes Idiom; in Erlang/OTP heisst die entsprechende Standardabstraktion sogar ausdrücklich `gen_server`. Es gelten dieselben Regeln: Ein Thread hat die Hoheit über seine Daten, andere nehmen seine Funktionalität über ein Protokoll in Anspruch. Selbst ein einfacher klassenbasierter Adapter kann einen Adaptionszustand führen, der sich genau nach diesen Regeln betrachten lässt, vom reinen Durchreichen (*Thin*) bis zu einem eigenen, lokal verwalteten Modell (*Fat*).
+
+**Umgang mit Ausfällen**: Auch dieses Argument trägt nicht weit. Zum einen ist der Umgang mit Ausfällen eine Eigenschaft der eingesetzten Beauftragungstechnologie (Netzwerk vs. Prozeduraufruf) und nicht des Musters. Zum anderen muss man auch bei Prozeduraufrufen mit Problemen umgehen, z. B. mit Exceptions; sie sind nur technisch anders verursacht und anders sichtbar.
+
+Gewichtiger ist der Einwand, dass ein entfernter Aufruf ein qualitativ anderes Fehlerbild hat: Bei einem Teilausfall kann das Ergebnis unbekannt bleiben – wurde der Auftrag nach einem Timeout ausgeführt oder nicht? Unter anderem damit begründen J. Waldo, G. Wyant, A. Wollrath und S. Kendall in *A Note on Distributed Computing* (Sun Microsystems Laboratories, SMLI TR-94-29, 1994), dass lokale und entfernte Aufrufe grundsätzlich verschieden seien. Doch auch dieses Fehlerbild entsteht nicht durch das Netzwerk, sondern dadurch, dass Client und Server unabhängig voneinander ablaufen. Zwei Threads, die über einen Kanal kommunizieren, haben dasselbe Problem: Der bedienende Thread kann hängen oder abbrechen, und der Client braucht einen Timeout. Nur beim synchronen Prozeduraufruf im selben Ablauf gibt es keinen Teilausfall. Auch hier bestimmt also die Beauftragungstechnologie das Fehlerbild, nicht das Muster. Zudem lässt sich die Absicherung auch bei unzuverlässiger Kommunikation in einer Kommunikationsschicht kapseln, etwa durch Wiederholungen idempotenter Aufträge, Bestätigungen oder Transaktionen, sodass das Muster oder dessen Ausprägung nicht zwingend involviert werden muss. Ganz verbergen lässt sich ein Ausfall zwar nicht; was nicht abgesichert werden kann, erscheint dann aber wie bei einem Prozeduraufruf als Fehler.
+
+Client-Server ist damit weder ein Architektur- noch ein Softwaremuster im engeren Sinne, sondern ein allgemeines Beziehungsmuster, das auf jeder Ebene vorkommt. Seine Einordnung als Architekturmuster verdankt es allein der Ebene, auf der es am häufigsten implementiert und dadurch sichtbar wird.
+
+## Fazit
+
+Die Beispiele zeigen, dass die Schwierigkeit weniger im Muster selbst liegt als in der Art, wie es betrachtet und umgesetzt wird. Zwei Dinge werden dabei typischerweise vermischt:
+
+1. **Abstraktionsebenen**: Client und Server sind Rollen in einer bestimmten Beziehung auf einer bestimmten Ebene. Bei X11 ist die Anwendung aus Sicht des Benutzers der Dienstleister, im Verhältnis zum Darstellungsdienst aber Client – und nur auf diese Ebene beziehen sich die Namen. Bei Perforce ist das Kommandozeilen-Tool bezogen auf den Versionierungsdienst Client, bezogen auf die lokalen Dateisystemoperationen dagegen Auftragnehmer des Servers. Die Implementierung verstärkt diese Vermischung, weil gerade die Protokolle der tieferen Ebene über das Netzwerk gehen und damit als Architekturgrenze sichtbar werden.
+
+2. **Ein wörtliches Verständnis von Präsentation**: Nach dem Vorbild des Web-Browsers wird Präsentation mit der Darstellung für einen Menschen gleichgesetzt und fest mit dem Client verbunden. Abstrakt bedeutet Präsentation aber, eine Funktionalität bzw. ein Modell in einer bestimmten Zielumgebung nutzbar zu machen. Diese Umgebung kann ein Mensch sein, eine Programmierumgebung wie bei der Client-Library oder beim X-Client oder eben ein Darstellungsdienst wie bei X11 auf der oberen Ebene. Bei X11 gilt das auf beiden Ebenen: Auf der unteren Ebene macht die Anwendung als X-Client den generischen Darstellungsdienst des X-Servers in ihrer Programmumgebung nutzbar. Auf der oberen Ebene präsentiert sie mit seiner Hilfe ihre Domäne dem Benutzer; der X-Server gehört dabei zur Umgebung des Benutzers. Die scheinbare Umkehr entsteht nur, wenn man beide Ebenen in eine Beziehung zusammenzieht.
+
+Löst man beides auf, bleibt das oben beschriebene Muster aus Beauftragung und Adaption auf einer Ebene. Damit lassen sich auch die offenen Fragen beantworten:
+
+- Die Client-Library ist ein Client im Sinne des Musters, denn sie macht die Funktionalität des Servers in einer technischen Umgebung nutzbar. Sie ist damit zugleich ein Adapter.
+- X11 ist ein Client-Server-Muster, genauer eine Komposition zweier solcher Beziehungen mit umgekehrten Rollen des X-Servers.
+- Die Kontrolle, die gerne mit einem Thin-Client verbunden wird, ist nur die Kontrolle über den Adaptionszustand. Eine Steuerung der Aktionen durch den Server gehört nicht zum Muster; sie erfordert eine Umkehr der Rollen und damit einen Ebenenwechsel.
+- Client-Server ist kein Architekturmuster im engeren Sinne. Netzwerk und Ausfallverhalten sind Eigenschaften der Beauftragungstechnologie; das Muster selbst kommt auf jeder Ebene vor.
+
+Gerade bei Mustern, die als Architekturmuster gelten, fliesst also eine ganze Vielfalt von Aspekten und Interpretationsmöglichkeiten ein, da es sich typischerweise um umsetzungsspezifische Kombinationen aus fundamentaleren, implementierungsunabhängigen Mustern handelt. Beim Client-Server-Muster sind das vor allem die Beauftragung und die Adaption, verbunden mit einer Entkopplung über ein Protokoll. Genau fassen lässt sich ein solches Muster deshalb nur, wenn man angibt, auf welcher Ebene und in welcher Interpretation es gemeint ist.
+
+Je genauer man ein Architekturmuster betrachtet, allgemeine oder plakative Beschreibungen seiner Eigenschaften hinterfragt und sie zu konkretisieren versucht, um eine präzise Beschreibung zu erhalten, desto komplexer wird die Sicht auf das Muster – auch wenn sein Kern dabei, wie hier, einfacher wird. Um Widersprüche zwischen verschiedenen Interpretationen und der Musterdefinition zu vermeiden, müssen die Eigenschaften als Ausprägungen unabhängiger Dimensionen identifiziert werden. Schlägt man auch nur eine Ausprägung einer Dimension dem Muster selbst zu, etwa die Präsentation beim Client oder das Netzwerk als Beauftragungstechnologie, geraten die verschiedenen Interpretationen des Musters zwangsläufig in Widerspruch zueinander, hier etwa mit X11 oder mit `gen_server`. Aus vermeintlich einfachen und offensichtlichen Mustern werden so teilweise komplexe Gebilde, die einen ganz neuen Möglichkeitsraum beschreiben – einen Raum, den zu erkunden sich lohnen kann.
+
+
+## Referenzen
+
+Die aktuelle Version dieses Dokuments findet sich unter [https://github.com/mandelsoft/documents/blob/main/swarch/german/clientserver.md](https://github.com/mandelsoft/documents/blob/main/swarch/german/clientserver.md).
+
+### Literatur
+
+- E. Gamma, R. Helm, R. Johnson, J. Vlissides: *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, 1994 (Adapter- und Strategy-Muster)
+- J. Waldo, G. Wyant, A. Wollrath, S. Kendall: *A Note on Distributed Computing*, Sun Microsystems Laboratories, SMLI TR-94-29, 1994
+- R. T. Fielding: [Architectural Styles and the Design of Network-based Software Architectures](https://ics.uci.edu/~fielding/pubs/dissertation/top.htm), Dissertation, University of California, Irvine, 2000 (REST)
+
+### Erwähnte Technologien und Produkte
+
+- [Gemini](https://gemini.google.com/)
+- [Perforce P4](https://www.perforce.com/products/p4) (früher Helix Core) und [Git](https://git-scm.com/)
+- [X Window System](https://de.wikipedia.org/wiki/X_Window_System), [X.Org](https://www.x.org/) und die [X11-Protokollspezifikation](https://xorg.freedesktop.org/archive/X11R7.7/doc/xproto/x11protocol.html)
+- Erlang/OTP: [`gen_server`](https://www.erlang.org/doc/apps/stdlib/gen_server.html)
+- Go: [Effective Go – Share by communicating](https://go.dev/doc/effective_go#sharing) und [Share Memory By Communicating](https://go.dev/blog/codelab-share)
+- WHATWG: [HTML Living Standard](https://html.spec.whatwg.org/) und [DOM Living Standard](https://dom.spec.whatwg.org/); IETF: [RFC 9110 – HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
+- [Single-Page-Application](https://developer.mozilla.org/en-US/docs/Glossary/SPA) (MDN)
+- [SAP R/3 bzw. SAP ERP](https://de.wikipedia.org/wiki/SAP_ERP), [Dynpro](https://de.wikipedia.org/wiki/Dynpro) und [SAP GUI](https://help.sap.com/docs/sap_gui_for_windows)
+- Libraries für Container-Images: [go-containerregistry](https://github.com/google/go-containerregistry), [oras-go](https://github.com/oras-project/oras-go) ([ORAS](https://oras.land/)) und [containers/image](https://github.com/containers/image)
