@@ -128,6 +128,7 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Datenhoheit / Hoheit über ihre Daten | data authority / authority over its data | |
 | Zustandsmodell | state model | Modell, in dem der Adapter seinen Adaptionszustand führt |
 | Beauftragungsmodell | request model | Modell, über das der Client den Server beauftragt |
+| Ressourcenmodell (des Servers) | resource model (of the server) | Modell der Ressource, über die der Server die Hoheit hat |
 | Darstellungsmodell | presentation model | z. B. HTML oder Dynpro als generisches Zustandsmodell |
 | Bedeutungsebene | level of meaning | |
 | Auftraggeber (geschäftlich) | customer | nicht *client*, um Verwechslung mit dem technischen Client zu vermeiden |

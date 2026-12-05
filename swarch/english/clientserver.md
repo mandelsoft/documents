@@ -161,7 +161,7 @@ To answer this, we need to look at other forms of technical interaction. Gemini 
 
 This environment, however, need not be a presentation to a human user; it can also be a technical environment. In that case, the interface, or the protocol, has to be bound to the respective technical environment. In software, such a function is called a client library. It makes a foreign, given interface usable in a target environment. A typical example is an API that a server provides via a REST interface. The client library encapsulates this technical interface and provides operations and data structures in a particular programming environment, e.g., in Go or Java. This is always an adapter.
 
-In the simplest case, operations invoked by a user of the library are passed directly to the server via the adaptation (data formats and representation of operations). At first, this sounds like a thin client. However, model elements are typically represented here, too, with the means of the target environment in order to make them accessible there. So although the protocol decouples the technology, the client's model mirrors that of the server. The models are thus coupled at the domain level: the client depends on the server's model, not the other way around. Coupling therefore does not hinge on the distinction between *thin* and *fat*.
+In the simplest case, operations invoked by a user of the library are passed directly to the server via the adaptation (data formats and representation of operations). At first, this sounds like a thin client. However, model elements are typically represented here, too, with the means of the target environment in order to make them accessible there. So although the protocol decouples the technology, the client's model mirrors that of the server. The models are thus coupled at the domain level: the client depends on the server's resource model, not the other way around. Coupling therefore does not hinge on the distinction between *thin* and *fat*.
 Beyond that, there are many degrees of thickness: caches can be used, or the library can build a local, case-specific data model from queries (like a fat client in a web browser, e.g., in JavaScript), on which certain operations can be processed without a round trip to the server. Data authority, however, always remains with the server. Moreover, libraries are becoming ever more powerful and may combine several adapters into a common model on the client side. Examples are libraries for handling container images, such as go-containerregistry or oras-go, that also adapt various repository interfaces for accessing such images. They then represent a combination of the adapter pattern and, in the form of abstractions, the strategy pattern.
 
 Is this still a client-server pattern? So what exactly does the pattern mean?
@@ -202,7 +202,9 @@ If the levels are cleanly separated, the pattern can be described simply:
 
 A protocol here corresponds to an interface in the broader sense: it governs how two entities interact with each other, both formally and in terms of content. Such an interface describes not only the signatures of the individual operations, but also the rules for how they work together and how they must be invoked and used in combination. In this sense, a procedure call also follows a protocol, one that specifies how parameters, results, and the flow of control are transferred.
 
-The state model and the request model need not coincide. In a web browser, the state model is HTML, a presentation model; the request model consists of formal actions and data (links and forms, transmitted via HTTP) that are defined via the state model. Both are generic, so the browser is, as one would expect of a thin client, independent of the server at the domain level. A client library, by contrast, uses the server's specific application model for both, even if it merely passes calls through and is thus *thin* as well. *Thin* therefore does not automatically mean decoupled. Coupling at the domain level is not a property of the pattern; it results from these two models. In any case, it is one-sided: the server remains independent of its clients.
+The state model and the request model need not coincide. In a web browser, the state model is HTML, a presentation model; the request model consists of formal actions and data (links and forms, transmitted via HTTP) that are defined via the state model. Both are generic, so the browser is, as one would expect of a thin client, independent of the server at the domain level. A client library, by contrast, orients its request model toward the server's resource model. There is always a request model, even if the library maintains no state model, i.e., merely passes calls through and is thus *thin* as well. *Thin* therefore does not automatically mean decoupled.
+
+Only the request model is decisive for coupling at the domain level: if it is oriented exclusively toward the adapter's state model, coupling is loose; if it is oriented toward the server's resource model, coupling is tight. The single-page application shows this: its state model (DOM) is generic, but its request model (API) is not, so it is tightly coupled. If the state model and the resource model coincide, the request model is necessarily oriented toward both, and coupling is always tight. Coupling at the domain level is thus not a property of the pattern but of the request model and how it is bound to the respective models on the client side and the server side. In any case, it is one-sided: the server remains independent of its clients.
 
 At its core, the pattern is thus an adapter onto a unit with authority over its data, an adapter that can maintain an adaptation state; an empty state, too, is merely one manifestation. Nothing further is added on the server side, since authority over the data already follows from encapsulation, regardless of whether the unit is an object, a thread, a process, or an entire system. Client-server is therefore not a special case, but the general usage relationship between encapsulated units, viewed from the perspective of the consuming party that adapts a foreign interface to its environment. That in practice we usually only speak of client-server once a technical boundary such as a network or a process makes this adaptation visible is a matter of implementation at a particular architectural level (see [README](README.md)), not of the pattern itself.
 
@@ -212,8 +214,8 @@ The properties typically attributed to the pattern are partly contradictory: the
 |-----------------------------------|-------------------------------------------------------------------------------------------------------------|
 | Target environment of adaptation  | Human (web browser), programming environment (client library, X client), technical service (display service in X11 at the upper level) |
 | Control over the adaptation state | Entirely with the server (*thin*) to largely with the client (*fat*)                                            |
-| State model                       | None, generic (e.g., HTML or Dynpro as the presentation model), a local mirror of the server's model, or an application model of its own |
-| Request model                     | Action-based, defined via the state model (e.g., links and forms), to the model of the server (API); together with the state model, it determines the client's coupling at the domain level |
+| State model                       | None, generic (e.g., HTML or Dynpro as the presentation model), a local mirror of the server's resource model, or an application model of its own |
+| Request model                     | Action-based, defined via the state model (e.g., links and forms), to the resource model of the server (API); it alone determines the client's coupling at the domain level |
 | Resource of the server            | Domain and data, versions (Perforce), display (X11)                                                         |
 | Coupling in time                  | Synchronous (request-response) or asynchronous (e.g., events in X11, which the server delivers only for event types the client has registered for—i.e., callbacks in the sense of the request pattern) |
 | Request technology                | Procedure call, channel between threads, inter-process communication (e.g., local socket in X11), network; the requirements for dealing with failures follow from this |
@@ -224,17 +226,17 @@ Control over the actions, as shown above, is not one of these dimensions. System
 
 Well-known interpretations of the pattern thus turn out to be particular combinations of these manifestations. The first four columns show the manifestations of the dimensions, the last two their consequences:
 
-| State model | Request model | Control over the adaptation state | Request technology | *Coupling* | *Typical interpretation* |
+| State model | Request model | Control over the adaptation state | Request technology | *Coupling to the server's resource model* | *Typical interpretation* |
 |---|---|---|---|---|---|
-| None | Model of the server | – | Procedure call | At the domain level | Classic adapter (GoF) |
-| None | Model of the server | – | Channel between threads | At the domain level | Use of a thread with its own state (goroutine, `gen_server`) |
-| None | Model of the server | – | Network or local socket | At the domain level (to the server's domain, which may itself be generic, e.g., display in X11) | Simple client library, X client |
-| Model of the server, mirrored locally | Model of the server | Largely with the client | Procedure call | At the domain level | Stateful class-based adapter |
-| Model of the server, mirrored locally | Model of the server | Largely with the client | Network | At the domain level | Client library with a local model or cache, classic fat client |
-| Abstract model of its own spanning several servers | Models of several servers, selected via strategies | With the client | Network | At the domain level, but to a shared abstraction rather than a single server | Client library with several adapters, e.g., for container images (adapter and strategy patterns) |
+| None | Resource model of the server | – | Procedure call | Tight | Classic adapter (GoF) |
+| None | Resource model of the server | – | Channel between threads | Tight | Use of a thread with its own state (goroutine, `gen_server`) |
+| None | Resource model of the server | – | Network or local socket | Tight (the resource model may itself be generic, e.g., display in X11) | Simple client library, X client |
+| Resource model of the server, mirrored locally | Resource model of the server | Largely with the client | Procedure call | Tight | Stateful class-based adapter |
+| Resource model of the server, mirrored locally | Resource model of the server | Largely with the client | Network | Tight | Client library with a local model or cache, classic fat client |
+| Abstract model of its own spanning several servers | Resource models of several servers, selected via strategies | With the client | Network | Tight (to each server, one per strategy); the library's user, by contrast, is coupled only to the shared abstraction | Client library with several adapters, e.g., for container images (adapter and strategy patterns) |
 | Adapter-specific, generic (HTML as the presentation model) | Action-based, defined via the state model (links, forms) | Entirely with the server | Network (HTTP) | Loose | Web browser model (thin client) |
 | Adapter-specific, generic (Dynpro as the presentation model) | Action-based, defined via the state model (function codes, input fields) | Entirely with the server | Network (DIAG protocol) | Loose | SAP GUI for SAP R/3 (thin client) |
-| Generic (DOM) with an application model of its own | Model of the server (API) | With the client | Network (HTTP) | At the domain level | Single-page application (fat client in the browser) |
+| Generic (DOM) with an application model of its own | Resource model of the server (API) | With the client | Network (HTTP) | Tight | Single-page application (fat client in the browser) |
 
 Perforce is deliberately absent from the table, as is the upper level of X11: neither is a single combination of manifestations; both are compositions of two client-server relationships with reversed roles at different levels. X11 therefore appears in the table only with its lower level, the X client.
 
@@ -263,11 +265,60 @@ Once both are untangled, what remains is the pattern described above: request an
 - The client library is a client in the sense of the pattern, since it makes the server's functionality usable in a technical environment. It is thus at the same time an adapter.
 - X11 is a client-server pattern, or more precisely a composition of two such relationships in which the X server plays opposite roles.
 - The control commonly associated with a thin client is only control over the adaptation state. Control over the actions by the server is not part of the pattern; it requires a reversal of roles and thus a change of level.
+- The client's coupling at the domain level does not depend on *thin* or *fat*, but solely on whether its request model is oriented toward its own state model or toward the server's resource model.
 - Client-server is not an architectural pattern in the narrower sense. The network and failure behavior are properties of the request technology; the pattern itself occurs at every level.
 
 Especially with patterns regarded as architectural patterns, a wide variety of aspects and possible interpretations thus come into play, since they are typically implementation-specific combinations of more fundamental, implementation-independent patterns. For the client-server pattern, these are above all request and adaptation, combined with decoupling via a protocol. Such a pattern can therefore only be pinned down precisely if one states at which level, and in which interpretation, it is meant.
 
 The more closely one examines an architectural pattern, questions general or catchy descriptions of its properties, and tries to make them concrete in order to arrive at a precise description, the more complex one's view of the pattern becomes—even if, as here, its core becomes simpler in the process. To avoid contradictions between different interpretations and the definition of the pattern, its properties have to be identified as manifestations along independent dimensions. Attributing even a single manifestation of one dimension to the pattern itself, such as presentation on the client or the network as request technology, inevitably brings the various interpretations of the pattern into conflict with one another, here for instance with X11 or with `gen_server`. Seemingly simple and obvious patterns thus sometimes turn into complex structures that describe an entirely new space of possibilities—one that may well be worth exploring.
+
+## Glossary
+
+**Adaptation.** Making a server's functionality usable in the client's environment, e.g., for a human, in a programming environment, or via a technical service. Understood abstractly, it corresponds to presentation.
+
+**Adaptation state.** State that a client maintains as an adapter for using the server, e.g., a displayed page, a local model, or a cache. An empty state is also a manifestation.
+
+**Client.** Role in a request relationship: uses a piece of functionality and makes it usable in its environment through adaptation. Actions always originate with the client.
+
+**Client-server pattern.** Request relationship at a single level in which a server provides functionality via a protocol and a client makes it usable in its environment through adaptation. At its core, an adapter onto a unit with authority over its data.
+
+**Composition.** Combination of several client-server relationships at different levels, often with reversed roles, e.g., in Perforce or X11.
+
+**Control over the actions.** Control of a flow by issuing requests. It is not part of the pattern and is only possible for the server through a reversal of roles at another level.
+
+**Control over the adaptation state.** The question of who determines the adapter's state: entirely the server (*thin*) to largely the client (*fat*).
+
+**Coupling at the domain level.** The client's dependence on the server's resource model. It is tight if the request model is oriented toward the resource model, and loose if it is oriented exclusively toward the state model. It is always one-sided.
+
+**Data authority.** A unit's authority over its data, or over the resource it offers. It already follows from encapsulation.
+
+**Dimension.** Independent axis along which manifestations of the pattern differ, e.g., target environment, control over the adaptation state, state and request model, or request technology.
+
+**Fat.** Manifestation in which the client largely manages its adaptation state itself.
+
+**Level of meaning.** Level at which a relationship is considered abstractly, independently of its implementation. At this level, client-server can be a pure relationship pattern.
+
+**Manifestation.** Concrete value of a dimension. Properties commonly attributed to the client-server pattern are manifestations, not parts of the pattern.
+
+**Presentation model.** Generic state model used for presentation, e.g., HTML or Dynpro.
+
+**Protocol.** Interface in the broader sense: governs, formally and in terms of content, how two entities interact, including the rules for how operations work together and are combined. A procedure call also follows a protocol.
+
+**Request model.** Model via which the client issues requests to the server. It always exists, even without a state model, and alone determines the client's coupling at the domain level.
+
+**Request relationship.** Relationship in which one unit (client) requests another (server) to perform some functionality. The basis of the client-server pattern.
+
+**Request technology.** Technical mechanism used for requests: procedure call, channel between threads, inter-process communication, or network. The requirements for dealing with failures follow from it.
+
+**Resource model.** Model of the resource over which the server has authority, e.g., domain and data, versions, or display.
+
+**Reversal of roles.** Swapping the roles of client and server at another level, e.g., when the server instructs the client to perform local operations. It always means a change of level.
+
+**Server.** Role in a request relationship: provides functionality via a protocol and has authority over the resource it offers.
+
+**State model.** Model in which the client maintains its adaptation state. It need not coincide with the request model and may be absent.
+
+**Thin.** Manifestation in which the server entirely determines the client's adaptation state. *Thin* does not automatically mean loosely coupled.
 
 ## References
 

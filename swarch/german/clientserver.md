@@ -159,7 +159,7 @@ Dazu muss man sich andere technische Interaktionsformen anschauen. Ein wesentlic
 
 Diese Umgebung kann aber nicht nur die Präsentation gegenüber einem menschlichen Benutzer sein, sondern auch eine technische Umgebung. Hier muss die Schnittstelle bzw. das Protokoll an die jeweilige technische Umgebung angebunden werden. Im Softwarebereich wird eine solche Funktion Client-Library genannt. Sie macht eine fremde, vorgegebene Schnittstelle in einer Zielumgebung nutzbar. Ein typisches Beispiel sind APIs, die ein Server über eine REST-Schnittstelle bereitstellt. Die Client-Library kapselt diese technische Schnittstelle und stellt Operationen und Datenstrukturen in einer bestimmten Programmierumgebung bereit, z. B. in Go oder Java. Das ist immer ein Adapter.
 
-Im einfachsten Fall werden Operationen, die ein Verwender aufruft, direkt durch die Adaption (Datenformate und Operationsrepräsentation) an den Server weitergegeben. Das hört sich zunächst nach einem Thin-Client an. Allerdings werden auch hier typischerweise Modellelemente mit Mitteln der Zielumgebung repräsentiert, um sie dort zugänglich zu machen. Das Protokoll entkoppelt also zwar die Technologie, das Modell des Clients bildet aber das des Servers ab. Die Modelle sind damit fachlich gekoppelt: Der Client hängt vom Modell des Servers ab, nicht umgekehrt. Die Kopplung hängt somit nicht an der Unterscheidung zwischen *Thin* und *Fat*.
+Im einfachsten Fall werden Operationen, die ein Verwender aufruft, direkt durch die Adaption (Datenformate und Operationsrepräsentation) an den Server weitergegeben. Das hört sich zunächst nach einem Thin-Client an. Allerdings werden auch hier typischerweise Modellelemente mit Mitteln der Zielumgebung repräsentiert, um sie dort zugänglich zu machen. Das Protokoll entkoppelt also zwar die Technologie, das Modell des Clients bildet aber das des Servers ab. Die Modelle sind damit fachlich gekoppelt: Der Client hängt vom Ressourcenmodell des Servers ab, nicht umgekehrt. Die Kopplung hängt somit nicht an der Unterscheidung zwischen *Thin* und *Fat*.
 Darüber hinaus gibt es viele Abstufungen der Dicke: Es können Caches verwendet werden, oder die Library baut aus Datenabfragen ein lokales, fallspezifisches Datenmodell auf (wie ein Fat-Client im Web-Browser, z. B. in JavaScript), auf dem gewisse Operationen ohne Round-Trip zum Server abgearbeitet werden können. Die Datenhoheit liegt aber immer beim Server. Zudem werden die Libraries immer mächtiger und vereinen u. U. mehrere Adapter zu einem gemeinsamen Modell auf Client-Seite. Ein Beispiel sind Libraries zum Umgang mit Container-Images wie go-containerregistry oder oras-go, die auch gleich verschiedene Repository-Schnittstellen zum Zugriff auf solche Images adaptieren. Sie stellen dann eine Kombination aus dem Adapter-Muster und, in Form von Abstraktionen, dem Strategy-Muster dar.
 
 Ist das noch ein Client-Server-Muster? Was ist also die genaue Bedeutung des Musters?
@@ -200,9 +200,11 @@ Trennt man die Ebenen sauber, lässt sich das Muster einfach beschreiben:
 
 Ein Protokoll entspricht dabei einer Schnittstelle im weiteren Sinne: Es regelt, wie zwei Entitäten formal und inhaltlich miteinander interagieren. Eine solche Schnittstelle beschreibt nicht nur die Signaturen der einzelnen Operationen, sondern auch die Regeln, wie diese zusammenwirken und wie sie angesprochen und in Kombination verwendet werden müssen. Auch ein Prozeduraufruf folgt in diesem Sinne einem Protokoll, das festlegt, wie Parameter, Resultate und die Aktivität übertragen werden.
 
-Zustands- und Beauftragungsmodell müssen dabei nicht übereinstimmen. Beim Web-Browser ist das Zustandsmodell HTML als Darstellungsmodell; das Beauftragungsmodell besteht aus formalen Aktionen und Daten (Links und Formulare, übertragen per HTTP), die über das Zustandsmodell definiert werden. Beide sind generisch, und der Browser ist damit, wie man es von einem Thin-Client erwartet, fachlich unabhängig vom Server. Eine Client-Library dagegen verwendet für beides das spezifische Anwendungsmodell des Servers, auch wenn sie nur durchreicht und damit ebenfalls *Thin* ist. *Thin* bedeutet also nicht automatisch entkoppelt. Die fachliche Kopplung ist keine Eigenschaft des Musters, sondern ergibt sich aus diesen beiden Modellen. In jedem Fall ist sie einseitig: Der Server bleibt unabhängig von seinen Clients.
+Zustands- und Beauftragungsmodell müssen dabei nicht übereinstimmen. Beim Web-Browser ist das Zustandsmodell HTML als Darstellungsmodell; das Beauftragungsmodell besteht aus formalen Aktionen und Daten (Links und Formulare, übertragen per HTTP), die über das Zustandsmodell definiert werden. Beide sind generisch, und der Browser ist damit, wie man es von einem Thin-Client erwartet, fachlich unabhängig vom Server. Eine Client-Library dagegen orientiert ihr Beauftragungsmodell am Ressourcenmodell des Servers. Ein Beauftragungsmodell gibt es dabei immer, auch wenn die Library kein Zustandsmodell führt, also nur durchreicht und damit ebenfalls *Thin* ist. *Thin* bedeutet also nicht automatisch entkoppelt.
 
-Im Kern ist das Muster damit ein Adapter auf eine Einheit mit Hoheit über ihre Daten, der einen Adaptionszustand führen kann; auch ein leerer Zustand ist dabei nur eine Ausprägung. Auf der Serverseite kommt nichts weiter hinzu, denn die Datenhoheit folgt bereits aus der Kapselung, unabhängig davon, ob es sich um ein Objekt, einen Thread, einen Prozess oder ein ganzes System handelt. Client-Server ist damit kein Spezialfall, sondern die allgemeine Nutzungsbeziehung zwischen gekapselten Einheiten, betrachtet aus Sicht des Nutzers, der eine fremde Schnittstelle in seine Umgebung adaptiert. Dass man in der Praxis meist erst dann von Client-Server spricht, wenn eine technische Grenze wie ein Netzwerk oder ein Prozess diese Adaption sichtbar macht, ist eine Frage der Implementierung auf einer bestimmten Architekturebene (siehe [README](README.md)) und nicht des Musters selbst.
+Entscheidend für die fachliche Kopplung ist dabei allein das Beauftragungsmodell: Orientiert es sich ausschliesslich am Zustandsmodell des Adapters, ist die Kopplung lose; orientiert es sich am Ressourcenmodell des Servers, ist sie eng. Das zeigt die Single-Page-Application: Ihr Zustandsmodell (DOM) ist generisch, ihr Beauftragungsmodell (API) aber nicht, und sie ist damit eng gekoppelt. Stimmen Zustands- und Ressourcenmodell überein, orientiert sich das Beauftragungsmodell zwangsläufig an beiden, und die Kopplung ist immer eng. Die fachliche Kopplung ist also keine Eigenschaft des Musters, sondern des Beauftragungsmodells und seiner Bindung an die jeweiligen Modelle auf Seiten des Clients und des Servers. In jedem Fall ist sie einseitig: Der Server bleibt unabhängig von seinen Clients.
+
+Im Kern ist das Muster also ein Adapter auf eine Einheit mit Hoheit über ihre Daten, der einen Adaptionszustand führen kann; auch ein leerer Zustand ist dabei nur eine Ausprägung. Auf der Serverseite kommt nichts weiter hinzu, denn die Datenhoheit folgt bereits aus der Kapselung, unabhängig davon, ob es sich um ein Objekt, einen Thread, einen Prozess oder ein ganzes System handelt. Client-Server ist damit kein Spezialfall, sondern die allgemeine Nutzungsbeziehung zwischen gekapselten Einheiten, betrachtet aus Sicht des Nutzers, der eine fremde Schnittstelle in seine Umgebung adaptiert. Dass man in der Praxis meist erst dann von Client-Server spricht, wenn eine technische Grenze wie ein Netzwerk oder ein Prozess diese Adaption sichtbar macht, ist eine Frage der Implementierung auf einer bestimmten Architekturebene (siehe [README](README.md)) und nicht des Musters selbst.
 
 Die Eigenschaften, die dem Muster typischerweise zugeordnet werden, sind teilweise widersprüchlich: Der Server steuert, aber der Client handelt; die Präsentation liegt beim Client, bei X11 aber beim Server. Diese Widersprüche entstehen nur, weil verschiedene Bedeutungs- und Implementierungsebenen auf jeweils unterschiedliche Weise vermischt werden. Trennt man sie, gehört keine dieser Eigenschaften zum Muster selbst. Sie werden zu einfachen, eindeutigen Ausprägungen in voneinander unabhängigen Dimensionen:
 
@@ -210,8 +212,8 @@ Die Eigenschaften, die dem Muster typischerweise zugeordnet werden, sind teilwei
 |-------------------------------------|---------------------------------------------------------------------------------------|
 | Zielumgebung der Adaption           | Mensch (Web-Browser), Programmierumgebung (Client-Library, X-Client), technischer Dienst (Darstellungsdienst bei X11 auf der oberen Ebene) |
 | Kontrolle über den Adaptionszustand | vollständig beim Server (*Thin*) bis weitgehend beim Client (*Fat*)                       |
-| Zustandsmodell                      | keines, generisch (z. B. HTML oder Dynpro als Darstellungsmodell), lokal abgebildetes Modell des Servers oder eigenes Anwendungsmodell |
-| Beauftragungsmodell                 | aktionsbasiert, über das Zustandsmodell definiert (z. B. Links und Formulare), bis Modell des Servers (API); zusammen mit dem Zustandsmodell bestimmt es die fachliche Kopplung des Clients |
+| Zustandsmodell                      | keines, generisch (z. B. HTML oder Dynpro als Darstellungsmodell), lokal abgebildetes Ressourcenmodell des Servers oder eigenes Anwendungsmodell |
+| Beauftragungsmodell                 | aktionsbasiert, über das Zustandsmodell definiert (z. B. Links und Formulare), bis Ressourcenmodell des Servers (API); es allein bestimmt die fachliche Kopplung des Clients |
 | Ressource des Servers               | Domäne und Daten, Versionen (Perforce), Darstellung (X11)                             |
 | Zeitliche Kopplung                  | synchron (Request-Response) oder asynchron (z. B. Ereignisse bei X11, die der Server nur für vom Client registrierte Ereignistypen liefert – also Callbacks im Sinne des Beauftragungsmusters) |
 | Beauftragungstechnologie            | Prozeduraufruf, Kanal zwischen Threads, Interprozesskommunikation (z. B. lokaler Socket bei X11), Netzwerk; daraus ergeben sich die Anforderungen an den Umgang mit Ausfällen |
@@ -222,17 +224,17 @@ Die Kontrolle über die Aktionen gehört, wie oben gezeigt, nicht zu diesen Dime
 
 Bekannte Interpretationen des Musters erweisen sich damit als bestimmte Kombinationen dieser Ausprägungen. Die ersten vier Spalten zeigen die Ausprägungen der Dimensionen, die letzten beiden die Folgen daraus:
 
-| Zustandsmodell | Beauftragungsmodell | Kontrolle über den Adaptionszustand | Beauftragungstechnologie | *Kopplung* | *Typische Interpretation* |
+| Zustandsmodell | Beauftragungsmodell | Kontrolle über den Adaptionszustand | Beauftragungstechnologie | *Kopplung an das Ressourcenmodell des Servers* | *Typische Interpretation* |
 |---|---|---|---|---|---|
-| keines | Modell des Servers | – | Prozeduraufruf | fachlich | klassischer Adapter (GoF) |
-| keines | Modell des Servers | – | Kanal zwischen Threads | fachlich | Nutzung eines Threads mit eigenem Zustand (Goroutine, `gen_server`) |
-| keines | Modell des Servers | – | Netzwerk oder lokaler Socket | fachlich (an die Domäne des Servers, die selbst generisch sein kann, z. B. Darstellung bei X11) | einfache Client-Library, X-Client |
-| Modell des Servers, lokal abgebildet | Modell des Servers | weitgehend beim Client | Prozeduraufruf | fachlich | zustandsbehafteter klassenbasierter Adapter |
-| Modell des Servers, lokal abgebildet | Modell des Servers | weitgehend beim Client | Netzwerk | fachlich | Client-Library mit lokalem Modell oder Cache, klassischer Fat-Client |
-| eigenes, abstrahiertes Modell über mehrere Server | Modelle mehrerer Server, über Strategien ausgewählt | beim Client | Netzwerk | fachlich, aber an eine gemeinsame Abstraktion statt an einen einzelnen Server | Client-Library mit mehreren Adaptern, z. B. für Container-Images (Adapter- und Strategy-Muster) |
+| keines | Ressourcenmodell des Servers | – | Prozeduraufruf | eng | klassischer Adapter (GoF) |
+| keines | Ressourcenmodell des Servers | – | Kanal zwischen Threads | eng | Nutzung eines Threads mit eigenem Zustand (Goroutine, `gen_server`) |
+| keines | Ressourcenmodell des Servers | – | Netzwerk oder lokaler Socket | eng (das Ressourcenmodell kann selbst generisch sein, z. B. Darstellung bei X11) | einfache Client-Library, X-Client |
+| Ressourcenmodell des Servers, lokal abgebildet | Ressourcenmodell des Servers | weitgehend beim Client | Prozeduraufruf | eng | zustandsbehafteter klassenbasierter Adapter |
+| Ressourcenmodell des Servers, lokal abgebildet | Ressourcenmodell des Servers | weitgehend beim Client | Netzwerk | eng | Client-Library mit lokalem Modell oder Cache, klassischer Fat-Client |
+| eigenes, abstrahiertes Modell über mehrere Server | Ressourcenmodelle mehrerer Server, über Strategien ausgewählt | beim Client | Netzwerk | eng (an jeden Server, je Strategie); der Verwender ist dagegen nur an die gemeinsame Abstraktion gekoppelt | Client-Library mit mehreren Adaptern, z. B. für Container-Images (Adapter- und Strategy-Muster) |
 | adapterspezifisch, generisch (HTML als Darstellungsmodell) | aktionsbasiert, über das Zustandsmodell definiert (Links, Formulare) | vollständig beim Server | Netzwerk (HTTP) | lose | Web-Browser-Modell (Thin-Client) |
 | adapterspezifisch, generisch (Dynpro als Darstellungsmodell) | aktionsbasiert, über das Zustandsmodell definiert (Funktionscodes, Eingabefelder) | vollständig beim Server | Netzwerk (DIAG-Protokoll) | lose | SAP GUI für SAP R/3 (Thin-Client) |
-| generisch (DOM) mit eigenem Anwendungsmodell | Modell des Servers (API) | beim Client | Netzwerk (HTTP) | fachlich | Single-Page-Application (Fat-Client im Browser) |
+| generisch (DOM) mit eigenem Anwendungsmodell | Ressourcenmodell des Servers (API) | beim Client | Netzwerk (HTTP) | eng | Single-Page-Application (Fat-Client im Browser) |
 
 Perforce fehlt in der Tabelle bewusst, ebenso X11 mit seiner oberen Ebene: Beide sind keine einzelne Kombination von Ausprägungen, sondern Kompositionen zweier Client-Server-Beziehungen mit umgekehrten Rollen auf verschiedenen Ebenen. In der Tabelle erscheint X11 deshalb nur mit seiner unteren Ebene, dem X-Client.
 
@@ -261,12 +263,61 @@ Löst man beides auf, bleibt das oben beschriebene Muster aus Beauftragung und A
 - Die Client-Library ist ein Client im Sinne des Musters, denn sie macht die Funktionalität des Servers in einer technischen Umgebung nutzbar. Sie ist damit zugleich ein Adapter.
 - X11 ist ein Client-Server-Muster, genauer eine Komposition zweier solcher Beziehungen mit umgekehrten Rollen des X-Servers.
 - Die Kontrolle, die gerne mit einem Thin-Client verbunden wird, ist nur die Kontrolle über den Adaptionszustand. Eine Steuerung der Aktionen durch den Server gehört nicht zum Muster; sie erfordert eine Umkehr der Rollen und damit einen Ebenenwechsel.
+- Die fachliche Kopplung des Clients hängt nicht an *Thin* oder *Fat*, sondern allein daran, ob sich sein Beauftragungsmodell am eigenen Zustandsmodell oder am Ressourcenmodell des Servers orientiert.
 - Client-Server ist kein Architekturmuster im engeren Sinne. Netzwerk und Ausfallverhalten sind Eigenschaften der Beauftragungstechnologie; das Muster selbst kommt auf jeder Ebene vor.
 
 Gerade bei Mustern, die als Architekturmuster gelten, fliesst also eine ganze Vielfalt von Aspekten und Interpretationsmöglichkeiten ein, da es sich typischerweise um umsetzungsspezifische Kombinationen aus fundamentaleren, implementierungsunabhängigen Mustern handelt. Beim Client-Server-Muster sind das vor allem die Beauftragung und die Adaption, verbunden mit einer Entkopplung über ein Protokoll. Genau fassen lässt sich ein solches Muster deshalb nur, wenn man angibt, auf welcher Ebene und in welcher Interpretation es gemeint ist.
 
 Je genauer man ein Architekturmuster betrachtet, allgemeine oder plakative Beschreibungen seiner Eigenschaften hinterfragt und sie zu konkretisieren versucht, um eine präzise Beschreibung zu erhalten, desto komplexer wird die Sicht auf das Muster – auch wenn sein Kern dabei, wie hier, einfacher wird. Um Widersprüche zwischen verschiedenen Interpretationen und der Musterdefinition zu vermeiden, müssen die Eigenschaften als Ausprägungen unabhängiger Dimensionen identifiziert werden. Schlägt man auch nur eine Ausprägung einer Dimension dem Muster selbst zu, etwa die Präsentation beim Client oder das Netzwerk als Beauftragungstechnologie, geraten die verschiedenen Interpretationen des Musters zwangsläufig in Widerspruch zueinander, hier etwa mit X11 oder mit `gen_server`. Aus vermeintlich einfachen und offensichtlichen Mustern werden so teilweise komplexe Gebilde, die einen ganz neuen Möglichkeitsraum beschreiben – einen Raum, den zu erkunden sich lohnen kann.
 
+
+## Glossar
+
+**Adaption.** Nutzbarmachung der Funktionalität eines Servers in der Umgebung des Clients, etwa für einen Menschen, in einer Programmierumgebung oder über einen technischen Dienst. Abstrakt verstanden entspricht sie der Präsentation.
+
+**Adaptionszustand.** Zustand, den ein Client als Adapter für die Nutzung des Servers führt, z. B. eine angezeigte Seite, ein lokales Modell oder ein Cache. Auch ein leerer Zustand ist eine Ausprägung.
+
+**Ausprägung.** Konkreter Wert einer Dimension. Eigenschaften, die dem Client-Server-Muster üblicherweise zugeschrieben werden, sind Ausprägungen und keine Bestandteile des Musters.
+
+**Beauftragungsbeziehung.** Beziehung, in der eine Einheit (Client) eine andere (Server) mit der Ausführung einer Funktionalität beauftragt. Grundlage des Client-Server-Musters.
+
+**Beauftragungsmodell.** Modell, über das der Client den Server beauftragt. Es existiert immer, auch ohne Zustandsmodell, und bestimmt allein die fachliche Kopplung des Clients.
+
+**Beauftragungstechnologie.** Technischer Mechanismus, über den beauftragt wird: Prozeduraufruf, Kanal zwischen Threads, Interprozesskommunikation oder Netzwerk. Aus ihr ergeben sich die Anforderungen an den Umgang mit Ausfällen.
+
+**Bedeutungsebene.** Ebene, auf der eine Beziehung abstrakt betrachtet wird, unabhängig von ihrer Implementierung. Auf ihr kann Client-Server ein reines Beziehungsmuster sein.
+
+**Client.** Rolle in einer Beauftragungsbeziehung: nimmt eine Funktionalität in Anspruch und macht sie durch Adaption in seiner Umgebung nutzbar. Die Aktionen gehen immer vom Client aus.
+
+**Client-Server-Muster.** Beauftragungsbeziehung auf einer Ebene, in der ein Server eine Funktionalität über ein Protokoll bereitstellt und ein Client sie durch Adaption in seiner Umgebung nutzbar macht. Im Kern ein Adapter auf eine Einheit mit Hoheit über ihre Daten.
+
+**Darstellungsmodell.** Generisches Zustandsmodell, das der Darstellung dient, z. B. HTML oder Dynpro.
+
+**Datenhoheit.** Hoheit einer Einheit über ihre Daten bzw. die von ihr angebotene Ressource. Sie folgt bereits aus der Kapselung.
+
+**Dimension.** Unabhängige Achse, entlang der sich Ausprägungen des Musters unterscheiden, z. B. Zielumgebung, Kontrolle über den Adaptionszustand, Zustands- und Beauftragungsmodell oder Beauftragungstechnologie.
+
+**Fachliche Kopplung.** Abhängigkeit des Clients vom Ressourcenmodell des Servers. Sie ist eng, wenn sich das Beauftragungsmodell am Ressourcenmodell orientiert, und lose, wenn es sich ausschliesslich am Zustandsmodell orientiert. Sie ist immer einseitig.
+
+**Fat.** Ausprägung, bei der der Client seinen Adaptionszustand weitgehend selbst verwaltet.
+
+**Komposition.** Zusammensetzung mehrerer Client-Server-Beziehungen auf verschiedenen Ebenen, oft mit umgekehrten Rollen, z. B. bei Perforce oder X11.
+
+**Kontrolle über den Adaptionszustand.** Frage, wer den Zustand des Adapters bestimmt: vollständig der Server (*Thin*) bis weitgehend der Client (*Fat*).
+
+**Kontrolle über die Aktionen.** Steuerung des Ablaufs durch Beauftragung. Sie gehört nicht zum Muster und ist für den Server nur durch eine Rollenumkehr auf einer anderen Ebene möglich.
+
+**Protokoll.** Schnittstelle im weiteren Sinne: regelt formal und inhaltlich, wie zwei Entitäten interagieren, einschliesslich der Regeln für Zusammenwirken und Kombination von Operationen. Auch ein Prozeduraufruf folgt einem Protokoll.
+
+**Ressourcenmodell.** Modell der Ressource, über die der Server die Hoheit hat, z. B. Domäne und Daten, Versionen oder Darstellung.
+
+**Rollenumkehr.** Wechsel der Rollen von Client und Server auf einer anderen Ebene, z. B. wenn der Server den Client mit lokalen Operationen beauftragt. Sie bedeutet immer einen Ebenenwechsel.
+
+**Server.** Rolle in einer Beauftragungsbeziehung: stellt eine Funktionalität über ein Protokoll bereit und hat die Hoheit über die angebotene Ressource.
+
+**Thin.** Ausprägung, bei der der Server den Adaptionszustand des Clients vollständig bestimmt. *Thin* bedeutet nicht automatisch lose gekoppelt.
+
+**Zustandsmodell.** Modell, in dem der Client seinen Adaptionszustand führt. Es muss nicht mit dem Beauftragungsmodell übereinstimmen und kann fehlen.
 
 ## Referenzen
 
