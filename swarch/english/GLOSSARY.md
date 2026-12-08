@@ -132,7 +132,14 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Beauftragungsmodell | request model | Modell, über das der Client den Server beauftragt |
 | Ressourcenmodell (des Servers) | resource model (of the server) | Modell der Ressource, über die der Server die Hoheit hat |
 | Kopplung (an das Ressourcenmodell des Servers) | coupling (to the server's resource model) | statt „fachliche Kopplung“ bzw. *coupling at the domain level*; unabhängig von *Thin*/*Fat* |
-| Darstellungsmodell | presentation model | z. B. HTML oder Dynpro als generisches Zustandsmodell |
+| Anwendungsmodell | application model | Modell, in dem der Adapter seinem Verwender die Funktionalität anbietet; direkt aus dem Beauftragungsmodell (einfache Client-Library), generisch aus dem Zustandsmodell (Browser) oder selbst Teil des Zustandsmodells (Toolkit, SPA) |
+| Zweck (eines Modells) | purpose | Kriterium für die Kopplung: dient das Beauftragungsmodell demselben Zweck wie das Ressourcenmodell? |
+| Geschäftsmodell (eines Servers) | business model | Ressourcenmodell z. B. eines Shops; nicht *domain model* (= Domänenmodell) |
+| Ablagemodell | storage model | |
+| Veröffentlichungsmodell | publication model | |
+| Widget-Modell | widget model | Zustandsmodell eines X-Clients mit Toolkit |
+| statischer Webserver | static web server | |
+| Darstellungsmodell | presentation model | z. B. HTML oder Dynpro als generisches Zustandsmodell, beim X-Server als Ressourcenmodell |
 | Bedeutungsebene | level of meaning | |
 | Ebene (einer Client-Server-Beziehung) | level | obere/untere Ebene bei Kompositionen |
 | Architekturebene | architectural level | Systemarchitektur bis Objekt (README); nicht mit *level* einer Beziehung verwechseln |
