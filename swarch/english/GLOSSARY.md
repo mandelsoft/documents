@@ -124,16 +124,22 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Beauftragungsbeziehung | request relationship | |
 | Adaption | adaptation | |
 | Adaptionszustand | adaptation state | |
+| Bestimmung des Adaptionszustands | determination of the adaptation state | Dimension *Thin*/*Fat*; bewusst nicht *control* |
+| Kontrolle | control | nur Steuerung der Aktionen, erfordert Rollenumkehr |
 | Beauftragungstechnologie | request technology | |
 | Datenhoheit / Hoheit über ihre Daten | data authority / authority over its data | |
 | Zustandsmodell | state model | Modell, in dem der Adapter seinen Adaptionszustand führt |
 | Beauftragungsmodell | request model | Modell, über das der Client den Server beauftragt |
 | Ressourcenmodell (des Servers) | resource model (of the server) | Modell der Ressource, über die der Server die Hoheit hat |
+| Kopplung (an das Ressourcenmodell des Servers) | coupling (to the server's resource model) | statt „fachliche Kopplung“ bzw. *coupling at the domain level*; unabhängig von *Thin*/*Fat* |
 | Darstellungsmodell | presentation model | z. B. HTML oder Dynpro als generisches Zustandsmodell |
 | Bedeutungsebene | level of meaning | |
+| Ebene (einer Client-Server-Beziehung) | level | obere/untere Ebene bei Kompositionen |
+| Architekturebene | architectural level | Systemarchitektur bis Objekt (README); nicht mit *level* einer Beziehung verwechseln |
 | Auftraggeber (geschäftlich) | customer | nicht *client*, um Verwechslung mit dem technischen Client zu vermeiden |
 | Nutzer (nutzende Einheit) | consuming party | nicht *user*, da kein Mensch gemeint ist |
 | programmatische Clients | programmatic clients | |
+| Verwender (des Adapters bzw. der Library) | user (of the adapter / of the library) | Mensch oder Code; Kette Verwender → Adapter → Server |
 
 ## Konventionen
 
