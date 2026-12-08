@@ -137,7 +137,8 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Ebene (einer Client-Server-Beziehung) | level | obere/untere Ebene bei Kompositionen |
 | Architekturebene | architectural level | Systemarchitektur bis Objekt (README); nicht mit *level* einer Beziehung verwechseln |
 | Auftraggeber (geschäftlich) | customer | nicht *client*, um Verwechslung mit dem technischen Client zu vermeiden |
-| Nutzer (nutzende Einheit) | consuming party | nicht *user*, da kein Mensch gemeint ist |
+| Komposition (von Client-Server-Beziehungen) | composition | mehrere Beziehungen auf verschiedenen Ebenen, z. B. Perforce, X11 |
+| Rollenumkehr | reversal of roles | bedeutet immer einen Ebenenwechsel; nicht *role inversion* |
 | programmatische Clients | programmatic clients | |
 | Verwender (des Adapters bzw. der Library) | user (of the adapter / of the library) | Mensch oder Code; Kette Verwender → Adapter → Server |
 
