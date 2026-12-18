@@ -117,10 +117,21 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Zielumgebung (eines Deployments) | target environment | Ausführungs- oder Verwaltungsumgebung; Deployment = Übernahme in eine Zielumgebung |
 | Auslieferung | delivery | |
 | Bindung | binding | z. B. zur Compile-Zeit, späte Bindung = *late binding* |
+| Arbeitszuweisung | work assignment | nach Parnas („responsibility assignment“); nicht *Zuständigkeit* |
 | Geheimnisprinzip | information hiding | nach Parnas |
 | Kompositionseinheit | unit of composition | nach Szyperski |
 | Kontextabhängigkeiten | context dependencies | nach Szyperski |
 | Kernaspekte (des Komponentenbegriffs) | core aspects | |
+| Revision / Variante | revision / variant | Konfigurationsmanagement; beides sind Komponentenversionen (mehrdimensionaler Versionsraum: Revisionen × Variantendimensionen, z. B. Plattform, funktionale Eigenschaften) |
+| Versionsaustausch | version replacement | Fall A: andere Version derselben Komponente |
+| Austausch der Komponente | component replacement | Fall B: Version einer anderen Komponente gleicher Funktionalität |
+| Kompositionskontext | composition context | |
+| Kompositionszeit | composition time | Build-Zeit des Executables, neben Compile-Time und Laufzeit |
+| Abgrenzung (klare) | (clear) boundaries | nicht *separation* (= Trennung) |
+| verteilter Monolith | distributed monolith | etablierter Begriff |
+| Anfangszustand | initial state | von der Komponentenversion für alle Instanzen gleich festgelegt |
+| Plan (unveränderlicher) | (immutable) plan | nach Szyperski; Komponentenversion im Gegensatz zu ihren Instanzen |
+| Stand der Systembeschreibung | state of the system description | statt „Modell“, um die Verwechslung mit UML-Metaebenen zu vermeiden |
 | Granularität / Granularitätsebene | granularity / level of granularity | |
 | eng umrissene Funktionalität | narrowly defined (unit of) functionality | *functionality* als Massennomen; nicht *a functionality* |
 
