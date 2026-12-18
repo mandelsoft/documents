@@ -4,7 +4,7 @@ The original German version can be found [here](../german/component.md). This En
 
 ## Abstract
 
-In software development, the term component is hopelessly overloaded. It is used for modules, building blocks, subsystems, or entire systems, and in the process it silently shifts between type and instance. This article shows that the common labels do not denote fundamentally different concepts; they merely describe the granularity at which a component is viewed, or how it is embedded in a system. What all levels have in common is the definition of a component as a narrowly defined unit of functionality. This definition yields a principle for cutting components (clear boundaries, and coupling weaker than internal cohesion) that differs from common, rather goal-oriented criteria such as independent deployability or team assignment.
+In software development, the term component is hopelessly overloaded. It is used for modules, building blocks, subsystems, or entire systems, and in the process it silently shifts between type and instance. This article shows that the common labels do not denote fundamentally different concepts; they merely describe the granularity at which a component is viewed, how it is embedded in a system, or which of its properties they focus on. What all levels have in common is the definition of a component as a narrowly defined unit of functionality. This definition yields a principle for cutting components (clear boundaries, and coupling weaker than internal cohesion) that differs from common, rather goal-oriented criteria such as independent deployability or team assignment. The classical definitions of module and component, such as those of Parnas or Szyperski, can also be placed within this understanding without contradiction.
 
 To name the level of interpretation unambiguously, the article distinguishes between component (type level) and component version (instance level), with the instance level always relative to the environment under consideration. Finally, the component model separates the functionality of a component from the way it is handled: the component version becomes a container with an interface of its own, and properties such as separate delivery or the technical process of replacement belong to the model, not to the component itself.
 
@@ -132,7 +132,7 @@ To sum up: we need to distinguish between the type level and the instance level.
 It describes, contains, or implements such functionality. At the type level, this always means the general role or abstract functionality that the component takes on, or can take on, in an overall system. Interpreted as an instance, it always describes a version of the component.
 
 
-> A **component version** describes a particular implementation of the functionality represented by the component, together with its external interfaces: both the provided interface and the required interface.
+> A **component version** describes a particular implementation of the functionality represented by the component, together with its interfaces: both the provided interface and the required interface.
 
 The abstract functionality described by the component (type) allows at most qualitative statements about the interface. A concrete interface description is only possible for a particular version, since both the external view and the requirements may differ from version to version. This is the core idea behind *semantic versioning*. It follows that the concrete (or technical) dependencies, too, belong to the version alone.
 
@@ -199,7 +199,7 @@ What matters here, however, is not an unambiguous classification of terms (based
 
 This is an essential property of technical components. Components (or, more precisely, component versions) can be handled in ways that have nothing to do with the functionality they represent or implement. This handling is described by an interface that is defined not by the individual component but by the component model; every component (as a type/class) carries it for all of its versions. This also gives us a name for this shared role: component. Each instance (that is, each component version) offers this interface to its management environment. This environment represents the infrastructure defined by a specific component model.
 
-For OSGi (as a runtime model), this is the OSGi runtime, which is able to manage and control the life cycle of a bundle. A component model, however, need not be limited to a runtime model. It can also be, for example, a pure description model for software artifacts, such as OCM (Open Component Model). Here, too, the model describes components and component versions (in principle at any level of granularity, since component versions can contain other component versions; technically, this is aggregation via references, not dependencies), but not with the intention of executing them. Instead, the goal is to describe groups of technical artifacts (e.g., OSGi bundles, to stay with the example, but also container images, executables, installers, or documentation) that are closely related in the sense of the component definition, and to be able to exchange (transport) them technically between different environments.
+For OSGi (as a runtime model), this is the OSGi runtime, which is able to manage and control the life cycle of a bundle. A component model, however, need not be limited to a runtime model. It can also be, for example, a pure description model for software artifacts, such as OCM (Open Component Model). Here, too, the model describes components and component versions (in principle at any level of granularity, since component versions can contain other component versions; technically, this is aggregation via references, not dependencies), but not with the intention of executing them. Instead, the goal is to describe groups of technical artifacts (e.g., OSGi bundles, to stay with the example, but also container images, executables, installers, or documentation) that are closely related in the sense of the component definition, and to be able to transport them technically between different environments.
 
 > A **component model** is a framework whose elements are components and component versions. It governs the handling of component versions at a level outside the functionality represented by the components.
 
@@ -233,6 +233,101 @@ Other properties, such as reusability, are already rooted in the definition. The
 
 It turns out that this applies not only to software components, but also to hardware components, and thus to the technical side of computer science as well. Modules or subsystems, such as entire computers, must not only be wired up via their interfaces, but also procured through logistics processes and fitted into technical environments such as racks or particular topologies. In a sense, such environments are comparable to the component model described above.
 
+## Placing the Traditional Concepts
+
+The common usage of module and component described at the beginning goes back to a number of classical definitions. The following aims to show that they do not contradict the concept of a component described here; instead, each emphasizes a particular aspect or includes properties of a particular component model in its definition.
+
+### Summary of the Component Concept
+
+As a yardstick, we summarize the concept of a component developed here in four core aspects:
+
+1. **Narrowly defined functionality**: A component is a part of a whole that represents a unit of functionality that is as narrowly defined as possible, at every level. The narrower the focus, the more general its reusability.
+2. **Component and component version**: The component stands, at the type level, for the abstract functionality. The component version is a concrete implementation with provided and required interfaces and thus carries the dependencies.
+3. **Principle of componentization**: Components at the same level are clearly set apart from one another and are more weakly coupled to one another than they are internally cohesive. Encapsulation and separation of concerns follow from this. Abstraction, that is, lifting the functionality out of its original context of use, makes reusability more general still, but it is not mandatory.
+4. **Component model**: The handling of component versions belongs to the component model: format, delivery, transport, binding, and replacement. There, the component version is a container.
+
+Against this background, we now look at the classical concepts in turn: two concepts of a module, Parnas's as a unit of design and the technical one of programming languages and build systems, and three concepts of a component, those of McIlroy, of Szyperski, and of UML. For each, the key points of its definition are listed first and then related to the core aspects. An overview at the end of this section summarizes which core aspect each property follows from.
+
+### Module According to Parnas (1972)
+
+- A module is a responsibility ("a responsibility assignment rather than a subprogram") and is thus not tied to any particular language construct.
+- Each module hides a design decision that is difficult or likely to change (information hiding).
+- Its interface reveals as little as possible about its inner workings.
+- Decomposition follows design decisions, not processing steps.
+- He describes dependencies as a relation of their own ("uses" or "depends upon"), often referring to only part of another module; a hierarchy is desirable but independent of a clean decomposition.
+- Benefits: separate development, changeability, and comprehensibility.
+
+Information hiding is the principle formulated above, seen from the point of view of changeability: what changes together belongs together (high internal cohesion), and what is visible from the outside commits to as little as possible (low coupling). The hidden design decision corresponds to the narrowly defined functionality that the module represents. That Parnas also understands a module as a work assignment fits the distinction between criteria and goals: assignment to a team follows from the cut but does not justify it.
+
+### Module as a Language or Build Unit (e.g., Modula-2, Go, Java)
+
+- A module is a technical code unit with a name of its own.
+- It separates exported from internal symbols (visibility).
+- It declares dependencies on other modules, in Go additionally with versions.
+- Binding takes place at compile or build time.
+
+Here, a component model is added to the module, defining how modules are referenced, resolved, and bound. Such a module is thus a component at the code level within this model; the referenced module version is the component version.
+
+### Component According to McIlroy (1968)
+
+- Software building blocks modeled on industrially manufactured parts ("Mass Produced Software Components")
+- offered in catalogs as families of routines
+- graded or parameterizable by precision, robustness, generality, and time-space performance
+- Goal: reuse instead of new development
+
+The focus is on reuse. In the sense described here, reusability is a possible consequence of the narrow functional focus and of abstraction, but it is not mandatory: a component can also be a special encapsulation for a particular context without contradicting the concept of a component.
+
+### Component According to Szyperski (1998)
+
+- A component is a unit of composition.
+- Its interfaces are contractually specified, both toward its inside (provided) and toward the outside (required).
+- It has explicit context dependencies only.
+- It can be delivered (deployed) independently.
+- It can be composed by third parties.
+
+In his own words: "A software component is a unit of composition with contractually specified interfaces and explicit context dependencies only. A software component can be deployed independently and is subject to composition by third parties." The first point, the unit of composition, is the component as a part of a whole, viewed from the direction of composition; that it can be composed as a unit follows from its clear boundaries. The second and third points describe the component version as the carrier of the provided and required interfaces. That the context dependencies are explicit does not fundamentally distinguish a component from a module, since Parnas already describes dependencies as a relation of their own, and module systems declare them as well. Whether a particular other unit is specified, or only an interface that different units can provide, is a matter of binding and thus of the component model: in OSGi, for example, only the required package is named, not the bundle that provides it. The last two points mainly concern the handling of the component: independent delivery belongs entirely to the component model, whereas composition by third parties initially only presupposes that the component can be used solely via its interfaces; only late binding belongs to the model again. Together, they characterize a class of component models in which the component version, as a container, is delivered separately and bound late.
+
+Szyperski relates deployability to the execution environment, that is, to the step toward a running system. The term can, however, also refer to more general target environments. In OCM, for example, deploying a component version means transferring it into a target repository, from which it is only installed later. The target environment here is a management environment, and deployment takes place at a higher level, before any execution. This does not contradict Szyperski; it generalizes his notion: which target environment is meant is determined by the component model, and the execution environment is only one of them. Deployment thus generally means the transfer into a target environment; only in an execution environment does it involve instantiation.
+
+Elsewhere, Szyperski also describes components as binary units. Strictly speaking, Go modules, for example, which are used as source code, would then not be components. This, too, is an assumption about the embedding, however, and "binary" must not be understood too narrowly: what is meant is the form that the respective target environment can process without a further production step. For an execution environment, this is a binary format; for a build with the Go toolchain, it is the source code; and for interpreted languages, source code is even the delivery format for execution. Which format applies is determined by the component model (cf. the row "Format" in the table of component models in the section "The Component as a Container"). Encapsulation does not depend on a binary format either: information hiding requires that only the interface be used, not that the internals be inaccessible. A binary format enforces encapsulation technically, but it does not justify it.
+
+### Component in UML (UML 2)
+
+- A component is a modular part of a system.
+- It encapsulates its contents.
+- It offers and requires interfaces (provided and required interfaces).
+- Its manifestation, an artifact, is replaceable within its environment.
+
+The UML specification states: "A Component represents a modular part of a system that encapsulates its contents and whose manifestation is replaceable within its environment." UML thus also distinguishes between the component as a type and its concrete implementation, which corresponds to the component version as a container, and it attributes replaceability to this implementation within its environment, not to the component itself.
+
+### Overview
+
+The properties of the traditional concepts described above can thus each be derived from core aspects 1 to 3 or assigned to the component model (4):
+
+| Property | Concept | Follows from |
+|---|---|---|
+| Decomposition by design decisions | Module (Parnas) | 1, 3: functionality with high internal cohesion |
+| Information hiding, interface reveals little | Module (Parnas) | 3: low coupling, encapsulation |
+| Dependencies as a relation of their own | Module (Parnas), module (language, build system) | 2: required interfaces of the component version |
+| Work assignment, separate development | Module (Parnas) | Goal, enabled by 3 |
+| Visibility of exported symbols | Module (language, build system) | 2, 3: provided interface, encapsulation |
+| Versions | Module (language, build system), e.g., Go | 2: component version |
+| Binding at compile or build time | Module (language, build system) | 4 |
+| Reuse | McIlroy | 1: narrow functional focus; 3: abstraction; possible but not mandatory |
+| Families of graded variants | McIlroy | 2: different implementations of the same abstract functionality |
+| Catalogs | McIlroy | 2: selection solely by the specification of the component version; 4: provision and procurement |
+| Unit of composition | Szyperski | 1, 3: part of a whole, clearly bounded |
+| Contractually specified interfaces | Szyperski | 2 |
+| Explicit context dependencies | Szyperski | 2; the kind of binding: 4 |
+| Independent deployability, binary form | Szyperski | 4 |
+| Composition by third parties | Szyperski | 2, 3: use solely via the interface; late binding: 4 |
+| Modular part of a system | UML | 1 |
+| Encapsulation | UML | 3 |
+| Provided and required interfaces | UML | 2 |
+| Replaceable manifestation | UML | 2: replaceability in principle; actual replacement: 4 |
+
+No contradiction arises. The traditional concepts do not differ from the one described here in their principles of decomposition, but only in three respects: in the granularity they refer to, in their focus on particular properties, and in the assumptions about the embedding that they include in their definition. The granularity corresponds to the level at which a component is viewed, and the assumptions about the embedding correspond to the component model. The focus in each case highlights properties that follow from, or are enabled by, the general definition: changeability for Parnas, visibility for the module as a language or build unit, reuse for McIlroy, composition for Szyperski, and encapsulation and replaceability for UML. In the classical definitions, module and component thus stand, besides granularity, for a direction of view rather than for different things: the module emphasizes decomposition and hiding, the component composition. Both describe the same unit: a unit of functionality that is as narrowly defined as possible.
+
 ## Conclusion
 
 The concept of a component is hard to pin down not because it is vague, but because it is so general, while at the same time often being tied to specific technical mechanisms or contexts. "Part of a whole" applies at every level: to the package as well as to the module, the component in the narrower sense, the subsystem, and ultimately even to the system as part of a larger environment. The conventional labels are therefore not fundamentally different concepts, but names for the granularity at which a component is currently being viewed, or for the role it plays in a system. Depending on the granularity chosen, one turns into the other.
@@ -245,13 +340,24 @@ Finally, the component model separates the functionality of a component from the
 
 The aim of this discussion is to reduce the concept of a component to generally valid properties and to separate it cleanly from the special properties that are only added by a (typically technical) embedding, i.e., a component model. The separation makes the concept of a component generally applicable again without presupposing a particular embedding, and it allows statements that are likewise independent of one. Many statements about components or modules turn out, on closer inspection or with slight generalization, to hold in other contexts as well. In this way, the separation can reveal commonalities that would otherwise remain hidden.
 
-This does not rule out special names for particular combinations of properties found in such embeddings, such as bundle or microservice, since embeddings, too, can be classified, with properties defined for such classes. It is precisely the existence of such classes of property combinations that justifies terms of their own; what should be avoided is merely referring to them by the bare term "component". In doing so, one should talk about such classes rather than turning concrete embeddings themselves into the prototype of a term. Concrete embeddings such as OSGi or OCM then serve as motivation and as examples that illustrate such a class.
+Thus, the classical definitions of Parnas, McIlroy, Szyperski, or UML also fit in without contradiction; they do not differ in their principles of decomposition. The conceptual framework separates the aspects that they combine and describes how these aspects relate to the general concept: as consequences of the definition, as goals that a good cut enables, or as properties of a component model.
+
+This does not rule out special names for particular combinations of properties found in particular embeddings, such as bundle or microservice, since embeddings, too, can be classified, with properties defined for such classes. It is precisely the existence of such classes of property combinations that justifies terms of their own; what should be avoided is merely referring to them by the bare term "component". In doing so, one should talk about such classes rather than turning concrete embeddings themselves into the prototype of a term. Concrete embeddings such as OSGi or OCM then serve as motivation and as examples that illustrate such a class.
 
 Whenever we talk about components, we should therefore always say at which level, in which interpretation, and within which component model. Only then does an overloaded term become a precise tool.
 
 ## References
 
 The current version of this document can be found at [https://github.com/mandelsoft/documents/blob/main/swarch/english/component.md](https://github.com/mandelsoft/documents/blob/main/swarch/english/component.md).
+
+### Traditional Concepts of Module and Component
+
+- D. L. Parnas: *On the Criteria To Be Used in Decomposing Systems into Modules*, Communications of the ACM 15(12), 1972, [DOI 10.1145/361598.361623](https://doi.org/10.1145/361598.361623) (information hiding)
+- M. D. McIlroy: [Mass Produced Software Components](https://www.cs.dartmouth.edu/~doug/components.txt), in P. Naur, B. Randell (eds.): [Software Engineering, Report on a Conference Sponsored by the NATO Science Committee](http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF), Garmisch, 1968
+- C. Szyperski: *Component Software: Beyond Object-Oriented Programming*, Addison-Wesley, 1998 (2nd edition with D. Gruntz and S. Murer, 2002)
+- N. Wirth: *Programming in Modula-2*, Springer, 1982
+- [Java Platform Module System (JSR 376)](https://openjdk.org/projects/jigsaw/spec/)
+- OMG: [Unified Modeling Language, Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/), formal/17-12-05, 2017, section 11.6 (Components)
 
 ### Component Models and Specifications
 

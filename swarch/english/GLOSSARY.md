@@ -114,6 +114,13 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | geforderte Schnittstelle | required interface | |
 | Umgang mit (Komponentenversionen) | handling of | |
 | Verwaltungsumgebung | management environment | |
+| Zielumgebung (eines Deployments) | target environment | Ausführungs- oder Verwaltungsumgebung; Deployment = Übernahme in eine Zielumgebung |
+| Auslieferung | delivery | |
+| Bindung | binding | z. B. zur Compile-Zeit, späte Bindung = *late binding* |
+| Geheimnisprinzip | information hiding | nach Parnas |
+| Kompositionseinheit | unit of composition | nach Szyperski |
+| Kontextabhängigkeiten | context dependencies | nach Szyperski |
+| Kernaspekte (des Komponentenbegriffs) | core aspects | |
 | Granularität / Granularitätsebene | granularity / level of granularity | |
 | eng umrissene Funktionalität | narrowly defined (unit of) functionality | *functionality* als Massennomen; nicht *a functionality* |
 

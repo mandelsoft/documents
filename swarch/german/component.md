@@ -2,7 +2,7 @@
 
 ## Zusammenfassung
 
-Der Begriff der Komponente ist in der Softwareentwicklung hoffnungslos überladen. Er bezeichnet Module, Bausteine, Subsysteme oder ganze Systeme und wechselt dabei unbemerkt zwischen Typ und Instanz. Dieser Artikel zeigt, dass die gängigen Bezeichnungen keine grundsätzlich verschiedenen Konzepte sind, sondern lediglich die Granularität beschreiben, in der eine Komponente betrachtet wird oder wie sie in ein System eingebettet wird. Gemeinsam ist allen Ebenen die Definition als möglichst eng umrissene Funktionalität. Aus dieser Definition folgt ein Grundsatz für den Schnitt von Komponenten – klare Abgrenzung und geringere Kopplung als innere Kohäsion –, der sich von gängigen, eher zielorientierten Kriterien wie unabhängiger Deploybarkeit oder Team-Zuordnung unterscheidet.
+Der Begriff der Komponente ist in der Softwareentwicklung hoffnungslos überladen. Er bezeichnet Module, Bausteine, Subsysteme oder ganze Systeme und wechselt dabei unbemerkt zwischen Typ und Instanz. Dieser Artikel zeigt, dass die gängigen Bezeichnungen keine grundsätzlich verschiedenen Konzepte sind, sondern lediglich die Granularität beschreiben, in der eine Komponente betrachtet wird, wie sie in ein System eingebettet wird oder auf welche ihrer Eigenschaften sie den Fokus legen. Gemeinsam ist allen Ebenen die Definition als möglichst eng umrissene Funktionalität. Aus dieser Definition folgt ein Grundsatz für den Schnitt von Komponenten – klare Abgrenzung und geringere Kopplung als innere Kohäsion –, der sich von gängigen, eher zielorientierten Kriterien wie unabhängiger Deploybarkeit oder Team-Zuordnung unterscheidet. Auch die klassischen Definitionen von Modul und Komponente, etwa von Parnas oder Szyperski, lassen sich in dieses Begriffsverständnis ohne Widerspruch einordnen.
 
 Um die Interpretationsebene eindeutig benennen zu können, unterscheidet der Artikel zwischen Komponente (Typ-Ebene) und Komponentenversion (Instanzebene), wobei die Instanzebene immer relativ zur betrachteten Umgebung ist. Schliesslich trennt das Komponentenmodell die Funktionalität einer Komponente vom Umgang mit ihr: Die Komponentenversion wird zum Behälter mit einer eigenen Schnittstelle, und Eigenschaften wie separate Auslieferung oder der technische Vorgang des Austauschs gehören zum Modell, nicht zur Komponente selbst.
 
@@ -130,7 +130,7 @@ Halten wir fest: Es muss also zwischen Typ- und Instanzebene unterschieden werde
 Sie beschreibt, enthält oder implementiert also eine solche Funktionalität. Auf Typ-Ebene ist damit immer die allgemeine Rolle oder abstrakte Funktionalität gemeint, die die Komponente in einem Gesamtsystem einnimmt oder einnehmen kann. Die Interpretation als Instanz beschreibt immer eine Version der Komponente.
 
 
-> Eine **Komponentenversion** beschreibt eine bestimmte Implementierung der durch die Komponente repräsentierten Funktionalität und ihre Schnittstellen nach aussen, sowohl die bereitgestellte (Provided Interface) als auch die geforderte Schnittstelle (Required Interface).
+> Eine **Komponentenversion** beschreibt eine bestimmte Implementierung der durch die Komponente repräsentierten Funktionalität und ihre Schnittstellen, sowohl die bereitgestellte (Provided Interface) als auch die geforderte Schnittstelle (Required Interface).
 
 Die abstrakte Funktionalität, beschrieben durch die Komponente (Typ), erlaubt höchstens qualitative Aussagen über die Schnittstelle. Eine konkrete Schnittstellenbeschreibung ist nur im Rahmen einer Version möglich, da sich sowohl die Aussenansicht als auch die Anforderungen von Version zu Version unterscheiden können. Das ist der Grundgedanke der *semantischen Versionierung* (Semantic Versioning). Damit gehören auch die konkreten (oder technischen) Abhängigkeiten allein zur Version.
 
@@ -197,7 +197,7 @@ Entscheidend ist hier aber nicht die eindeutige Begriffseinordnung (auf Basis de
 
 Dies ist eine wesentliche Eigenschaft technischer Komponenten. Man kann mit Komponenten (oder genauer Komponentenversionen) auf eine Art und Weise umgehen, die nichts mit der durch sie repräsentierten oder implementierten Funktionalität zu tun hat. Dieser Umgang wird durch eine Schnittstelle beschrieben, die nicht die einzelne Komponente festlegt, sondern das Komponentenmodell; jede Komponente (als Typ/Klasse) trägt sie für alle ihre Versionen. Damit haben wir auch einen Namen für diese gemeinsame Rolle: Komponente. Jede Instanz (also Komponentenversion) bietet diese Schnittstelle ihrer Verwaltungsumgebung an. Diese Umgebung repräsentiert die durch ein spezielles Komponentenmodell vorgegebene Infrastruktur.
 
-Für OSGi (als Laufzeitmodell) ist dies die OSGi-Runtime, die in der Lage ist, den Lebenszyklus eines Bundles zu verwalten und zu steuern. Ein Komponentenmodell muss sich aber nicht zwingend auf ein Laufzeitmodell beschränken. Es kann sich z. B. auch um ein reines Beschreibungsmodell für Softwareartefakte handeln, wie OCM (Open Component Model). Auch hier beschreibt das Modell Komponenten und Komponentenversionen (im Prinzip auf jeder Granularitätsebene, da Komponentenversionen andere Komponentenversionen enthalten können – technisch als Aggregation über Referenzen, nicht als Abhängigkeiten), allerdings nicht mit der Absicht, sie auszuführen. Ziel ist vielmehr, Gruppen von technischen Artefakten (z. B., um im Beispiel zu bleiben, OSGi-Bundles oder Container-Images, Executables, Installer, Dokumentation), die im Sinne der Komponentendefinition in engem inhaltlichem Zusammenhang stehen, zu beschreiben und technisch zwischen verschiedenen Umgebungen austauschen (transportieren) zu können.
+Für OSGi (als Laufzeitmodell) ist dies die OSGi-Runtime, die in der Lage ist, den Lebenszyklus eines Bundles zu verwalten und zu steuern. Ein Komponentenmodell muss sich aber nicht zwingend auf ein Laufzeitmodell beschränken. Es kann sich z. B. auch um ein reines Beschreibungsmodell für Softwareartefakte handeln, wie OCM (Open Component Model). Auch hier beschreibt das Modell Komponenten und Komponentenversionen (im Prinzip auf jeder Granularitätsebene, da Komponentenversionen andere Komponentenversionen enthalten können – technisch als Aggregation über Referenzen, nicht als Abhängigkeiten), allerdings nicht mit der Absicht, sie auszuführen. Ziel ist vielmehr, Gruppen von technischen Artefakten (z. B., um im Beispiel zu bleiben, OSGi-Bundles oder Container-Images, Executables, Installer, Dokumentation), die im Sinne der Komponentendefinition in engem inhaltlichem Zusammenhang stehen, zu beschreiben und technisch zwischen verschiedenen Umgebungen transportieren zu können.
 
 > Ein **Komponentenmodell** ist ein Rahmenwerk, dessen Elemente Komponenten und Komponentenversionen sind. Es regelt den Umgang mit Komponentenversionen auf einer Ebene ausserhalb der durch die Komponenten repräsentierten Funktionalitäten.
 
@@ -222,7 +222,6 @@ Bei den drei genannten Komponentenmodellen sehen Verwendung und Umgang mit Kompo
 |----------------------|--------------------------------------|--------------------------------------------------------------------------|-----------------------------------------------------------|
 | Format               | Quelldateien in Repositories         | Komponentendeskriptor und Artefakte (Blobs) in Repositories              | JAR-Dateien (Bundles)                                     |
 | Abhängigkeiten       | Beschrieben im Deskriptor (`go.mod`) | Artefaktspezifisch, als separate Artefakte oder als Teil der Artefakte   | Beschrieben im Deskriptor (`MANIFEST.MF`), auf Paketebene |
-
 | Verwendungszeitpunkt | Compile-Time                         | Auslieferung (Transport) und Installation                                | Runtime                                                   |
 | Verwendungskontext   | Komposition von Programmen           | Bereitstellung von Artefakten zur Installation in Zielumgebungen         | Einbinden zur Ausführung in einer Java-VM                 |
 
@@ -231,6 +230,101 @@ Der hier definierte Komponentenbegriff bleibt davon jedoch unberührt: In allen 
 Andere Eigenschaften, wie z. B. die Wiederverwendbarkeit, liegen bereits in der Definition begründet. Sie sind jedoch nicht zwingend, da eine Komponente so speziell sein kann, dass sie nur in einem bestimmten Systemkontext einsetzbar ist. Das nimmt ihr aber nicht die Eigenschaft, eine Komponente zu sein.
 
 Es zeigt sich, dass dies durchaus nicht nur für Softwarekomponenten gilt, sondern auch für Hardwarekomponenten, also auch für den technischen Bereich der Informatik. Module oder Subsysteme, wie ganze Computer, müssen nicht nur über ihre Schnittstellen verdrahtet, sondern auch über Logistikprozesse beschafft und in technische Umgebungen, wie Racks oder bestimmte Topologien, eingepasst werden. Solche Umgebungen sind in gewisser Weise mit dem beschriebenen Komponentenmodell vergleichbar.
+
+## Einordnung der traditionellen Begriffe
+
+Die eingangs beschriebene Verwendung von Modul und Komponente geht auf einige klassische Definitionen zurück. Im Folgenden soll gezeigt werden, dass sie dem hier beschriebenen Komponentenbegriff nicht widersprechen, sondern jeweils einen bestimmten Aspekt betonen oder Eigenschaften eines bestimmten Komponentenmodells in die Definition aufnehmen.
+
+### Zusammenfassung des Komponentenbegriffs
+
+Als Massstab dafür fassen wir den hier entwickelten Komponentenbegriff in vier Kernaspekten zusammen:
+
+1. **Eng umrissene Funktionalität**: Eine Komponente ist ein Teil eines Ganzen, der eine möglichst eng umrissene Funktionalität repräsentiert, und zwar auf jeder Ebene. Je enger der Fokus, desto allgemeiner ist sie wiederverwendbar.
+2. **Komponente und Komponentenversion**: Die Komponente steht auf der Typ-Ebene für die abstrakte Funktionalität. Die Komponentenversion ist eine konkrete Umsetzung mit bereitgestellten und geforderten Schnittstellen und damit Träger der Abhängigkeiten.
+3. **Grundsatz der Komponentisierung**: Komponenten einer Ebene grenzen sich klar ab und sind untereinander schwächer gekoppelt als in sich. Daraus folgen Kapselung und Trennung der Zuständigkeiten. Die Abstraktion, also das Herauslösen der Funktionalität aus ihrem ursprünglichen Verwendungszusammenhang, verallgemeinert die Wiederverwendbarkeit weiter, ist aber nicht zwingend.
+4. **Komponentenmodell**: Der Umgang mit Komponentenversionen gehört zum Komponentenmodell, also Format, Auslieferung, Transport, Bindung und Austausch. Die Komponentenversion ist dort ein Behälter.
+
+Vor diesem Hintergrund betrachten wir nun die klassischen Begriffe der Reihe nach: zwei Modulbegriffe, den von Parnas als Einheit des Entwurfs und den technischen der Programmiersprachen und Build-Systeme, sowie drei Komponentenbegriffe, nämlich die von McIlroy und Szyperski und den der UML. Für jeden werden zunächst die Kernpunkte seiner Definition aufgezählt und anschliessend den Kernaspekten zugeordnet. Eine Übersicht am Ende des Abschnitts fasst zusammen, aus welchem Kernaspekt die einzelnen Eigenschaften folgen.
+
+### Modul nach Parnas (1972)
+
+- Ein Modul ist eine Zuständigkeit („a responsibility assignment rather than a subprogram“) und damit an kein bestimmtes Sprachkonstrukt gebunden.
+- Jedes Modul verbirgt eine schwierige oder sich voraussichtlich ändernde Entwurfsentscheidung (Geheimnisprinzip, Information Hiding).
+- Seine Schnittstelle verrät möglichst wenig über das Innere.
+- Zerlegt wird nach Entwurfsentscheidungen, nicht nach Verarbeitungsschritten.
+- Abhängigkeiten beschreibt er als eigene Relation („uses“ bzw. „depends upon“), oft nur auf einen Teil eines anderen Moduls bezogen; eine Hierarchie ist erwünscht, aber unabhängig von einer sauberen Zerlegung.
+- Nutzen: getrennte Entwicklung, Änderbarkeit und Verständlichkeit.
+
+Das Geheimnisprinzip ist der oben formulierte Grundsatz, betrachtet unter dem Gesichtspunkt der Änderbarkeit: Was sich gemeinsam ändert, gehört zusammen (hohe innere Kohäsion), und was nach aussen sichtbar ist, legt möglichst wenig fest (geringe Kopplung). Die verborgene Entwurfsentscheidung entspricht der eng umrissenen Funktionalität, die das Modul repräsentiert. Dass Parnas das Modul zugleich als Arbeitspaket versteht, passt zur Unterscheidung von Kriterien und Zielen: Die Zuordnung zu einem Team folgt aus dem Schnitt, begründet ihn aber nicht.
+
+### Modul als Sprach- oder Build-Einheit (z. B. Modula-2, Go, Java)
+
+- Ein Modul ist eine technische Code-Einheit mit eigenem Namen.
+- Es trennt exportierte von internen Symbolen (Sichtbarkeit).
+- Es deklariert Abhängigkeiten zu anderen Modulen, in Go zusätzlich mit Versionen.
+- Gebunden wird zur Compile- oder Build-Zeit.
+
+Hier kommt zum Modul ein Komponentenmodell hinzu, das festlegt, wie Module referenziert, aufgelöst und gebunden werden. Ein solches Modul ist damit eine Komponente auf Code-Ebene im Rahmen dieses Modells; die referenzierte Modulversion ist die Komponentenversion.
+
+### Komponente nach McIlroy (1968)
+
+- Softwarebausteine nach dem Vorbild industriell gefertigter Bauteile („Mass Produced Software Components“)
+- angeboten in Katalogen als Familien von Routinen
+- abgestuft bzw. parametrisierbar nach Genauigkeit, Robustheit, Allgemeinheit und Zeit-/Platzverhalten
+- Ziel: Wiederverwendung statt Neuentwicklung
+
+Im Vordergrund steht die Wiederverwendung. Im hier beschriebenen Sinne ist die Wiederverwendbarkeit eine mögliche Folge des engen funktionalen Fokus und der Abstraktion, aber nicht zwingend: Eine Komponente kann auch eine spezielle Kapselung für einen bestimmten Kontext sein, ohne dass sich daraus ein Widerspruch zum Komponentenbegriff ergibt.
+
+### Komponente nach Szyperski (1998)
+
+- Eine Komponente ist eine Kompositionseinheit.
+- Ihre Schnittstellen sind vertraglich spezifiziert, sowohl in Richtung des Inneren (bereitgestellt) als auch nach aussen (gefordert).
+- Sie hat ausschliesslich explizite Kontextabhängigkeiten.
+- Sie ist unabhängig auslieferbar (deploybar).
+- Sie kann von Dritten komponiert werden.
+
+Im Wortlaut: „A software component is a unit of composition with contractually specified interfaces and explicit context dependencies only. A software component can be deployed independently and is subject to composition by third parties.“ Der erste Punkt, die Kompositionseinheit, ist die Komponente als Teil eines Ganzen, betrachtet aus der Richtung der Zusammensetzung; dass sie sich als Einheit zusammensetzen lässt, folgt aus ihrer klaren Abgrenzung. Der zweite und dritte Punkt beschreiben die Komponentenversion als Träger der bereitgestellten und geforderten Schnittstellen. Dass die Kontextabhängigkeiten explizit sind, unterscheidet die Komponente dabei nicht grundsätzlich vom Modul, denn Abhängigkeiten beschreibt schon Parnas als eigene Relation, und auch Modulsysteme deklarieren sie. Ob dabei eine bestimmte andere Einheit festgelegt wird oder nur eine Schnittstelle, die verschiedene Einheiten bereitstellen können, ist eine Frage der Bindung und damit des Komponentenmodells: In OSGi wird z. B. nur das benötigte Paket benannt, nicht das Bundle, das es bereitstellt. Die letzten beiden Punkte betreffen vor allem den Umgang mit der Komponente: Die unabhängige Auslieferung gehört ganz zum Komponentenmodell, die Komposition durch Dritte setzt dagegen zunächst nur voraus, dass die Komponente allein über ihre Schnittstellen nutzbar ist; erst die späte Bindung gehört wieder zum Modell. Zusammen kennzeichnen sie eine Klasse von Komponentenmodellen, in denen die Komponentenversion als Behälter separat ausgeliefert und spät gebunden wird.
+
+Die Deploybarkeit bezieht Szyperski dabei auf die Ausführungsumgebung, also auf den Schritt zu einem laufenden System. Der Begriff lässt sich aber auch auf allgemeinere Zielumgebungen beziehen. In OCM etwa bedeutet das Deployment einer Komponentenversion ihre Übernahme in ein Ziel-Repository, aus dem heraus sie erst später installiert wird. Die Zielumgebung ist hier eine Verwaltungsumgebung, und das Deployment findet auf einer übergeordneten Ebene statt, vor jeder Ausführung. Das ist kein Widerspruch zu Szyperski, sondern eine Verallgemeinerung: Welche Zielumgebung gemeint ist, legt das Komponentenmodell fest; die Ausführungsumgebung ist nur eine davon. Deployment heisst dabei allgemein die Übernahme in eine Zielumgebung; erst in einer Ausführungsumgebung ist damit eine Instanziierung verbunden.
+
+An anderer Stelle bezeichnet Szyperski Komponenten zudem als binäre Einheiten. Streng genommen wären danach etwa Go-Module, die als Quellcode verwendet werden, keine Komponenten. Auch das ist aber eine Annahme über die Einbettung, und „binär“ darf dabei nicht zu eng verstanden werden: Gemeint ist die Form, die die jeweilige Zielumgebung ohne weiteren Herstellungsschritt verarbeiten kann. Für eine Ausführungsumgebung ist das ein Binärformat, für den Build mit der Go-Toolchain dagegen der Quellcode, und bei interpretierten Sprachen ist der Quellcode sogar die Auslieferungsform für die Ausführung. Welches Format gilt, legt das Komponentenmodell fest (vgl. die Zeile „Format“ in der Tabelle der Komponentenmodelle im Abschnitt „Die Komponente als Behälter“). Auch die Kapselung hängt nicht am Binärformat: Das Geheimnisprinzip verlangt, dass nur die Schnittstelle verwendet wird, nicht, dass das Innere unzugänglich ist. Ein Binärformat erzwingt die Kapselung technisch, begründet sie aber nicht.
+
+### Komponente in UML (UML 2)
+
+- Eine Komponente ist ein modularer Teil eines Systems.
+- Sie kapselt ihren Inhalt.
+- Sie bietet Schnittstellen an und benötigt welche (Provided und Required Interfaces).
+- Ihre Manifestation, ein Artefakt, ist in ihrer Umgebung ersetzbar.
+
+Im Wortlaut: „A Component represents a modular part of a system that encapsulates its contents and whose manifestation is replaceable within its environment.“ Auch UML trennt damit zwischen der Komponente als Typ und ihrer konkreten Umsetzung, die der Komponentenversion als Behälter entspricht, und ordnet die Ersetzbarkeit dieser Umsetzung in ihrer Umgebung zu, nicht der Komponente selbst.
+
+### Übersicht
+
+Die beschriebenen Eigenschaften der traditionellen Begriffe lassen sich damit jeweils aus den Kernaspekten 1 bis 3 ableiten oder dem Komponentenmodell (4) zuordnen:
+
+| Eigenschaft | Begriff | folgt aus |
+|---|---|---|
+| Zerlegung nach Entwurfsentscheidungen | Modul (Parnas) | 1, 3: Funktionalität mit hoher innerer Kohäsion |
+| Geheimnisprinzip, Schnittstelle verrät wenig | Modul (Parnas) | 3: geringe Kopplung, Kapselung |
+| Abhängigkeiten als eigene Relation | Modul (Parnas), Modul (Sprache, Build-System) | 2: geforderte Schnittstellen der Komponentenversion |
+| Arbeitspaket, getrennte Entwicklung | Modul (Parnas) | Ziel, ermöglicht durch 3 |
+| Sichtbarkeit exportierter Symbole | Modul (Sprache, Build-System) | 2, 3: bereitgestellte Schnittstelle, Kapselung |
+| Versionen | Modul (Sprache, Build-System), z. B. Go | 2: Komponentenversion |
+| Bindung zur Compile- oder Build-Zeit | Modul (Sprache, Build-System) | 4 |
+| Wiederverwendung | McIlroy | 1: enger funktionaler Fokus; 3: Abstraktion; möglich, aber nicht zwingend |
+| Familien abgestufter Varianten | McIlroy | 2: verschiedene Umsetzungen derselben abstrakten Funktionalität |
+| Kataloge | McIlroy | 2: Auswahl allein nach der Spezifikation der Komponentenversion; 4: Bereitstellung und Beschaffung |
+| Kompositionseinheit | Szyperski | 1, 3: Teil eines Ganzen, klar abgegrenzt |
+| vertraglich spezifizierte Schnittstellen | Szyperski | 2 |
+| explizite Kontextabhängigkeiten | Szyperski | 2; die Art der Bindung: 4 |
+| unabhängige Deploybarkeit, binäre Form | Szyperski | 4 |
+| Komposition durch Dritte | Szyperski | 2, 3: Nutzung allein über die Schnittstelle; die späte Bindung: 4 |
+| modularer Teil eines Systems | UML | 1 |
+| Kapselung | UML | 3 |
+| Provided und Required Interfaces | UML | 2 |
+| ersetzbare Manifestation | UML | 2: prinzipielle Austauschbarkeit; tatsächlicher Austausch: 4 |
+
+Ein Widerspruch entsteht dabei nicht. Die traditionellen Begriffe unterscheiden sich vom hier beschriebenen nicht in den Prinzipien der Zerlegung, sondern nur in drei Punkten: in der Granularität, auf die sie sich beziehen, im Fokus auf bestimmte Eigenschaften und in den Annahmen über die Einbettung, die sie in die Definition aufnehmen. Die Granularität entspricht der Ebene, auf der eine Komponente betrachtet wird, die Annahmen über die Einbettung dem Komponentenmodell. Der Fokus hebt jeweils Eigenschaften hervor, die sich aus der allgemeinen Definition ergeben oder durch sie ermöglicht werden: die Änderbarkeit bei Parnas, die Sichtbarkeit beim Modul als Sprach- oder Build-Einheit, die Wiederverwendung bei McIlroy, die Komposition bei Szyperski sowie Kapselung und Ersetzbarkeit bei UML. In den klassischen Definitionen stehen Modul und Komponente dabei, neben der Granularität, eher für eine Blickrichtung als für verschiedene Dinge: Das Modul betont die Zerlegung und das Verbergen, die Komponente die Zusammensetzung. Beide beschreiben dieselbe Einheit, eine möglichst eng umrissene Funktionalität.
 
 ## Fazit
 
@@ -242,15 +336,26 @@ Die eigentliche Schwierigkeit liegt in der Interpretationsebene. Ohne Kontext bl
 
 Schliesslich trennt das Komponentenmodell die Funktionalität einer Komponente vom Umgang mit ihr. Die Komponentenversion wird zum Behälter mit einer eigenen, vom Modell definierten Schnittstelle. Eigenschaften wie separate Auslieferung, Austauschbarkeit zur Laufzeit oder der Transport zwischen Umgebungen gehören damit zum Komponentenmodell und nicht zur Komponente selbst. Das gilt für Software-Bundles und Artefaktbeschreibungen wie OCM ebenso wie für Hardware, die beschafft, verbaut und in eine Topologie eingepasst wird. Beide Sichten sollten deshalb nicht vermischt werden: Die Komponente als Kapselung einer fokussierten Funktionalität bestimmt, *was* zusammengehört; das Komponentenmodell mit seinen Versionen als Behälter regelt, *wie* damit umgegangen wird. Wer etwa den Zuschnitt einer Komponente lediglich danach ausrichtet, was sich gemeinsam ausliefern oder austauschen lässt, verwischt diese Trennung.
 
-Ziel dieser Betrachtung ist es, den Komponentenbegriff auf allgemein gültige Eigenschaften zu reduzieren und sauber von den speziellen Eigenschaften zu trennen, die erst durch eine (typischerweise technische) Einbettung, also ein Komponentenmodell, hinzukommen. Die Trennung macht den Begriff Komponente wieder allgemein verwendbar, ohne eine konkrete Einbettung vorwegzunehmen, und erlaubt Aussagen, die ebenfalls davon unabhängig sind. Viele Aussagen über Komponenten oder Module erweisen sich bei genauerer Betrachtung oder leichter Verallgemeinerung auch in anderen Kontexten als gültig. Sie kann so Gemeinsamkeiten aufdecken, die sonst verborgen blieben.
+Ziel dieser Betrachtung ist es, den Komponentenbegriff auf allgemein gültige Eigenschaften zu reduzieren und sauber von den speziellen Eigenschaften zu trennen, die erst durch eine (typischerweise technische) Einbettung, also ein Komponentenmodell, hinzukommen. Die Trennung macht den Begriff Komponente wieder allgemein verwendbar, ohne eine konkrete Einbettung vorwegzunehmen, und erlaubt Aussagen, die ebenfalls davon unabhängig sind. Viele Aussagen über Komponenten oder Module erweisen sich bei genauerer Betrachtung oder leichter Verallgemeinerung auch in anderen Kontexten als gültig. Die Trennung kann so Gemeinsamkeiten aufdecken, die sonst verborgen blieben.
 
-Das spricht nicht gegen spezielle Namen für bestimmte Kombinationen von Eigenschaften, wie sie sich bei solchen Einbettungen finden, etwa Bundle oder Microservice, denn auch Einbettungen lassen sich klassifizieren und für solche Klassen Eigenschaften festlegen. Gerade die Existenz solcher Klassen von Eigenschaftskombinationen rechtfertigt eigene Begriffe; vermeiden sollte man lediglich, sie mit dem nackten Begriff der Komponente zu bezeichnen. Dabei sollte man eher über solche Klassen sprechen, als konkrete Einbettungen selbst zum Prototyp eines Begriffs zu machen. Konkrete Einbettungen wie OSGi oder OCM dienen dann der Motivation und als Beispiele, an denen sich eine solche Klasse veranschaulichen lässt.
+Damit fügen sich auch die klassischen Definitionen von Parnas, McIlroy, Szyperski oder UML ohne Widerspruch ein; sie unterscheiden sich nicht in den Prinzipien der Zerlegung. Das Begriffsgebäude trennt die Aspekte, die in ihnen verbunden sind, und beschreibt, wie sie mit dem allgemeinen Begriff in Beziehung stehen: als Folgen der Definition, als Ziele, die ein guter Schnitt ermöglicht, oder als Eigenschaften eines Komponentenmodells.
+
+Das spricht nicht gegen spezielle Namen für bestimmte Kombinationen von Eigenschaften, wie sie sich bei bestimmten Einbettungen finden, etwa Bundle oder Microservice, denn auch Einbettungen lassen sich klassifizieren und für solche Klassen Eigenschaften festlegen. Gerade die Existenz solcher Klassen von Eigenschaftskombinationen rechtfertigt eigene Begriffe; vermeiden sollte man lediglich, sie mit dem nackten Begriff der Komponente zu bezeichnen. Dabei sollte man eher über solche Klassen sprechen, als konkrete Einbettungen selbst zum Prototyp eines Begriffs zu machen. Konkrete Einbettungen wie OSGi oder OCM dienen dann der Motivation und als Beispiele, an denen sich eine solche Klasse veranschaulichen lässt.
 
 Wer über Komponenten spricht, sollte also immer mitsagen, auf welcher Ebene, in welcher Interpretation und im Rahmen welches Komponentenmodells. Erst dann wird aus einem überladenen Begriff ein präzises Werkzeug.
 
 ## Referenzen
 
 Die aktuelle Version dieses Dokuments findet sich unter [https://github.com/mandelsoft/documents/blob/main/swarch/german/component.md](https://github.com/mandelsoft/documents/blob/main/swarch/german/component.md).
+
+### Traditionelle Begriffe von Modul und Komponente
+
+- D. L. Parnas: *On the Criteria To Be Used in Decomposing Systems into Modules*, Communications of the ACM 15(12), 1972, [DOI 10.1145/361598.361623](https://doi.org/10.1145/361598.361623) (Geheimnisprinzip)
+- M. D. McIlroy: [Mass Produced Software Components](https://www.cs.dartmouth.edu/~doug/components.txt), in P. Naur, B. Randell (Hrsg.): [Software Engineering, Report on a Conference Sponsored by the NATO Science Committee](http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF), Garmisch, 1968
+- C. Szyperski: *Component Software: Beyond Object-Oriented Programming*, Addison-Wesley, 1998 (2. Auflage mit D. Gruntz und S. Murer, 2002)
+- N. Wirth: *Programming in Modula-2*, Springer, 1982
+- [Java Platform Module System (JSR 376)](https://openjdk.org/projects/jigsaw/spec/)
+- OMG: [Unified Modeling Language, Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/), formal/17-12-05, 2017, Abschnitt 11.6 (Components)
 
 ### Komponentenmodelle und Spezifikationen
 
@@ -277,9 +382,3 @@ Die aktuelle Version dieses Dokuments findet sich unter [https://github.com/mand
 
 - [React](https://react.dev/) und [Angular](https://angular.dev/) (UI-Komponenten)
 - [CoreDNS Plugins](https://coredns.io/plugins/)
-
-
-
-
-
-
