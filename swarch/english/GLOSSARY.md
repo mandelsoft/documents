@@ -106,7 +106,9 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Komponententyp | component type | Klassifikation, nicht Typ-Ebene |
 | Komponentenversion | component version | |
 | Komponentenmodell | component model | |
-| Behälter | container | Komponentenversion als Behälter; nicht mit *container image* verwechseln |
+| Behälter | envelope | Repräsentation einer Komponentenversion im Komponentenmodell (Instanz der Behälterklasse); die Komponente selbst wird dort durch ihre Identität repräsentiert; bewusst nicht *container*: kollidiert mit OCI-Container (= Laufzeitinstanz) und EJB-/Servlet-Container (= Verwaltungsumgebung) |
+| Behälterklasse | envelope class | vom Komponentenmodell definiert, für alle Versionen gleich |
+| Formfaktor | form factor | bei Hardware Entsprechung der Behälterklasse, z. B. 19-Zoll-Einschub (*19-inch rack-mount unit*) |
 | Komponentisierung | componentization | |
 | Subkomponente | subcomponent | |
 | Teilsystem | partial system | Synonym zu Subsystem nur in Klammern |
@@ -122,11 +124,12 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Kompositionseinheit | unit of composition | nach Szyperski |
 | Kontextabhängigkeiten | context dependencies | nach Szyperski |
 | Kernaspekte (des Komponentenbegriffs) | core aspects | |
+| Begriffsbestimmung (Abschnitt) | Definition | Abschnittsüberschrift; nicht mit den Kernaspekten verwechseln |
 | Revision / Variante | revision / variant | Konfigurationsmanagement; beides sind Komponentenversionen (mehrdimensionaler Versionsraum: Revisionen × Variantendimensionen, z. B. Plattform, funktionale Eigenschaften) |
 | Versionsaustausch | version replacement | Fall A: andere Version derselben Komponente |
 | Austausch der Komponente | component replacement | Fall B: Version einer anderen Komponente gleicher Funktionalität |
 | Kompositionskontext | composition context | |
-| Kompositionszeit | composition time | Build-Zeit des Executables, neben Compile-Time und Laufzeit |
+| Kompositionszeit | composition time | Zeitpunkt der Komposition: Build-Zeit des Executables, Programmstart oder dynamisch zur Laufzeit (z. B. OSGi); neben Compile-Time |
 | Abgrenzung (klare) | (clear) boundaries | nicht *separation* (= Trennung) |
 | verteilter Monolith | distributed monolith | etablierter Begriff |
 | Anfangszustand | initial state | von der Komponentenversion für alle Instanzen gleich festgelegt |

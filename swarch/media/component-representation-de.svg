@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <rect width="820" height="460" fill="#fff"/>
+  <rect x="20" y="30" width="260" height="250" rx="6" fill="#fdf0fb" stroke="#c77dc1"/>
+  <text x="150" y="50" text-anchor="middle" font-weight="bold">Semantik</text>
+  <rect x="20" y="300" width="260" height="140" rx="6" fill="#fff6eb" stroke="#e8a25a"/>
+  <text x="270" y="320" text-anchor="end" font-weight="bold">Zielumgebung</text>
+  <text x="270" y="337" text-anchor="end" font-size="12" fill="#555">(z. B. Ausführungsumgebung)</text>
+  <rect x="340" y="30" width="460" height="410" rx="6" fill="#effaf8" stroke="#5cc3b5"/>
+  <text x="570" y="50" text-anchor="middle" font-weight="bold">Komponentenmodell</text>
+  <g fill="#fff" stroke="#333" stroke-width="1.5">
+    <rect x="60" y="70" width="180" height="50" rx="4"/>
+    <rect x="60" y="190" width="180" height="50" rx="4"/>
+    <rect x="60" y="360" width="180" height="50" rx="4"/>
+    <rect x="370" y="70" width="180" height="50" rx="4"/>
+    <rect x="370" y="190" width="180" height="50" rx="4"/>
+    <rect x="610" y="190" width="180" height="50" rx="4"/>
+    <rect x="610" y="360" width="180" height="50" rx="4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="150" y="92">Komponente</text><text x="150" y="110" font-size="12" fill="#555">(Typ)</text>
+    <text x="150" y="220">Komponentenversion</text>
+    <text x="150" y="382">Instanz</text><text x="150" y="400" font-size="12" fill="#555">(z. B. Laufzeitinstanz)</text>
+    <text x="460" y="100">Identität</text>
+    <text x="460" y="220">Behälter</text>
+    <text x="700" y="212">Behälterklasse</text><text x="700" y="230" font-size="12" fill="#555">(Spezifikation)</text>
+    <text x="700" y="382">Verwaltungsumgebung</text><text x="700" y="400" font-size="12" fill="#555">(Implementierung)</text>
+  </g>
+  <g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <line x1="150" y1="120" x2="150" y2="188"/>
+    <line x1="100" y1="240" x2="100" y2="358"/>
+    <line x1="610" y1="215" x2="552" y2="215"/>
+    <line x1="650" y1="360" x2="500" y2="242"/>
+    <line x1="610" y1="385" x2="242" y2="385"/>
+  </g>
+  <g stroke="#333" stroke-width="1.5" fill="none" stroke-dasharray="5,4" marker-end="url(#a)">
+    <line x1="240" y1="95" x2="368" y2="95"/>
+    <line x1="240" y1="215" x2="368" y2="215"/>
+  </g>
+  <g font-size="12" fill="#333" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+    <text x="158" y="158">Instanz</text>
+    <text x="108" y="290">Instanz</text>
+    <text x="304" y="86" text-anchor="middle">repräsentiert durch</text>
+    <text x="304" y="206" text-anchor="middle">enthalten in</text>
+    <text x="581" y="206" text-anchor="middle">Instanz</text>
+    <text x="590" y="295">verwaltet</text>
+    <text x="425" y="377" text-anchor="middle">erzeugt aus Behälter und Inhalt</text>
+  </g>
+</svg>

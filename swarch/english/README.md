@@ -291,6 +291,8 @@ Suppose Kubernetes is the execution environment (type). The application componen
 
 The concrete system architecture now describes how the web shop can be run on a particular type of execution environment. To actually install it, the concrete system architecture must be instantiated on a particular instance of the execution environment, that is, on a particular Kubernetes cluster. What the concrete system architecture does not describe, however, is which elements in which cluster and namespace contribute to an instance of the software system.
 
+The separation thus follows the same approach as the relationship between component and component model in the article [The Concept of a Component](component.md#representation-of-component-versions): a description that is independent of the execution environment is only concretized in a controlled way by binding it to a context. The type of execution environment takes on the role of the component model.
+
 ### Deployment Model
 
 To describe how a concrete system architecture is instantiated on a concrete instance of a particular type of execution environment, another model is needed. It is not an architectural model, because it merely instantiates the concrete system architecture already described for a dedicated instance of the execution environment. We call it the deployment model.
@@ -564,7 +566,7 @@ Since typically not all instances need all data, each instance requests only the
 ### Mapping
 
 These fundamental patterns are then implemented specifically in their respective architectural domains, using domain-specific communication mechanisms and distribution scenarios.
-This yields domain-specific pattern mappings. Different scenarios may well lead to quite different implementations of the same pattern, but their basic behavior can always be described by the underlying patterns.
+This yields domain-specific pattern mappings. Different scenarios may well lead to quite different implementations of the same pattern, but their basic behavior can always be described by the underlying patterns. Here, too, as with the relationship between component and component model in the article [The Concept of a Component](component.md#representation-of-component-versions), an abstract description is only concretized in a controlled way by binding it to a context.
 
 ## Conclusion
 
