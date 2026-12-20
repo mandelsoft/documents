@@ -15,3 +15,4 @@ and learnings from this model applicable for other environmnets or scenarios
 
 - [End-to-End Software Model Hierarchy](swmodels/README.md)
 - [System-Architecture vs Software-Architecture Revisited](swarch/english/README.md)
+- [Service Terminology](serviceterminology/README.md)
