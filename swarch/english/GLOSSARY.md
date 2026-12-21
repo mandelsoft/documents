@@ -16,7 +16,7 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | konkrete Systemarchitektur | concrete system architecture | |
 | Deployment-Modell | deployment model | kein Architekturmodell, sondern Instanziierung |
 | Runtime-Komponenten-Modell | runtime component model | |
-| Ausführungsumgebung | execution environment | nie *runtime*, *platform* oder *runtime environment* |
+| Ausführungsumgebung | execution environment | nie *runtime*, *platform* oder *runtime environment*; Anhang A nennt *runtime environment* als gängiges Synonym, damit andere Dokumente, die durchgängig diesen Begriff verwenden, ohne eigenen Bezug anschliessen können |
 | Typ von Ausführungsumgebung | type of execution environment | |
 | Instanz der Ausführungsumgebung | instance of an execution environment | |
 | technische Elemente | technical elements | |
@@ -137,6 +137,15 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | Stand der Systembeschreibung | state of the system description | statt „Modell“, um die Verwechslung mit UML-Metaebenen zu vermeiden |
 | Granularität / Granularitätsebene | granularity / level of granularity | |
 | eng umrissene Funktionalität | narrowly defined (unit of) functionality | *functionality* als Massennomen; nicht *a functionality* |
+| Ausgestaltung der Schnittstelle (Abschnitt) | Interface Design | Abschnittsüberschrift, Anker `#interface-design` |
+| (gekapselte) funktionale Domäne | (encapsulated) functional domain | Modell, in dem die abstrakte Funktionalität der Komponente selbst beschrieben ist; Massstab für den Schnittstellenentwurf |
+| Verwendungskontext | context of use | auch *Verwendungszusammenhang* → *context of use* |
+| Teilfunktionalität | partial functionality | die von den aktuellen Verwendern benötigte Teilmenge |
+| Entkopplung der Verwendung | decoupling of use | Ebene der Softwarestruktur; leistet das Geheimnisprinzip |
+| Entkopplung der Entwicklungsarbeit | decoupling of the development work | Ebene der Entwicklungsorganisation; erfordert zusätzlich die Entkopplung vom Verwendungskontext |
+| Arbeitspaket | work package | Ebene der Entwicklungsorganisation; nicht mit *Arbeitszuweisung* (Parnas) verwechseln |
+| Weiterentwicklung (der Verwender) | further development (of the users) | |
+| Domänenlogik / Domänenabdeckung | domain logic / covering the domain | |
 
 ## Client-Server (`clientserver.md`)
 

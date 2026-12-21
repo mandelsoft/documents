@@ -592,7 +592,7 @@ Die Beschreibung grundlegender Architekturmuster macht die Gemeinsamkeiten von S
 
 **Abstrakte Systemarchitektur.** Gliederung der Software in autonome, deploybare Softwarekomponenten mit ihren Fähigkeiten und den Regeln, die für ihre Instanziierung gelten, unabhängig von einer Ausführungsumgebung. Sie beschreibt die Komponenten nach aussen und bildet die explizite Schnittstelle zur konkreten Systemarchitektur.
 
-**Ausführungsumgebung.** Menge aller technischen und logischen Elemente und deren Provisionierungsschnittstelle, die beim Deployment eines Softwaresystems genutzt werden können, um die Software in konkrete Instanzen auf dieser Umgebung zu überführen, z. B. dedizierte Rechner, ein IaaS-Provider oder Kubernetes. Ausführungsumgebungen können ineinander geschachtelt sein.
+**Ausführungsumgebung.** Menge aller technischen und logischen Elemente und deren Provisionierungsschnittstelle, die beim Deployment eines Softwaresystems genutzt werden können, um die Software in konkrete Instanzen auf dieser Umgebung zu überführen, z. B. dedizierte Rechner, ein IaaS-Provider oder Kubernetes. Ausführungsumgebungen können ineinander geschachtelt sein. Ein anderer gängiger Begriff dafür ist *Laufzeitumgebung* (*runtime environment*).
 
 **Data Plane, Control Plane, Work Plane.** Unterscheidung zwischen der Datenhaltung (Data Plane), der Gesamtheit der Controller (Control Plane) und der durch die Control Plane aufgebauten Umgebung (Work Plane). Sie weicht bewusst von der in Kubernetes üblichen Zweiteilung ab.
 

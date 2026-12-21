@@ -591,7 +591,7 @@ Describing fundamental architectural patterns makes the commonalities between sy
 
 **Deployment model.** Instantiation of a concrete system architecture on a particular instance of the type of execution environment for which the architecture was designed. It is not an architectural model.
 
-**Execution environment.** Set of all technical and logical elements, together with their provisioning interface, that can be used when deploying a software system to create concrete instances of the software in this environment, e.g., dedicated computers, an IaaS provider, or Kubernetes. Execution environments can be nested within one another.
+**Execution environment.** Set of all technical and logical elements, together with their provisioning interface, that can be used when deploying a software system to create concrete instances of the software in this environment, e.g., dedicated computers, an IaaS provider, or Kubernetes. Execution environments can be nested within one another. Another common term for it is *runtime environment*.
 
 **Fundamental architectural pattern.** A pattern that is described independently of the architectural domain and can, in principle, be implemented at every level of decomposition of a software system, in the abstract system architecture as well as in the software architecture, e.g., the layer, pipeline, or blackboard pattern.
 
