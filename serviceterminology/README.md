@@ -25,7 +25,7 @@ The kind of service interface is determined by the type of workload, for example
 An access point may also describe a whole network range.
 
 <p align="center">
-<img src="media/service.png" alt="Service" width="15%" />
+<img src="media/service.png" alt="Service" width="14%" />
 </p>
 
 The *Consumer* of a service might be any dedicated entity using this service, or the usage or consumption realm in which the service is used.
@@ -49,7 +49,7 @@ A _Service Instance_ is a particular entity able to serve service requests for a
 This uncovers another level required to talk about the service domain. The instance level is de facto part of two overlapping type/instance relations: every service instance is based on a dedicated implementation. Therefore, there is a fourth level in between:
 
 A _Service Version_ is a particular implementation of a service type. As such, it can be seen as an instance of the service type (first type/instance relation). But it is not yet a usable service. It just acts as a blueprint that can be used to instantiate any number of final service instances. So, in a second type/instance relation, the version acts as the type, and the service instance is an instantiation of the version
-(in software environments, on a concrete execution environment).
+(in software environments, on a concrete service runtime, for example a Kubernetes cluster).
 
 In the above example, there may be a hairdresser chain with multiple branches. The management defines a dedicated salon layout and uniforms for the employees, used as a blueprint for the various branches. This is represented by the service version. Changing the uniform design means a new version, which is rolled out to the salons (the service instances) to reflect the new blueprint.
 
@@ -67,6 +67,7 @@ What does the initial general definition, used as a hybrid term, mean on these f
 
 The term service request does not play a major role in the rest of the document, and the plain term service is never used to denote a service request.
 In many cases, the meaning of the term service is implied by the context in which it is used. Otherwise, the specialized terms are always used to denote the intended meaning explicitly.
+The same levels also apply to the more specialized kinds of services introduced later in this document, such as multi-tenant services or runtime services. Their levels are not defined separately: terms such as *runtime service instance* or *multi-tenant service version* are to be read according to the general definitions above, and the plain term (for example, *runtime service*) is again used as a hybrid term.
 
 But these definitions reveal another type/instance dilemma: the usage of the term interface. Again, it is necessary to distinguish formally between interpretation levels:
 
@@ -86,26 +87,26 @@ Correspondingly, the service interface can be interpreted on the four levels:
 
 | Level | Meaning for the service interface | Example |
 |---|---|---|
-| **Service Interface Type** | The abstract definition of the interface reflecting the meaning of the service type. It only determines what can be requested, without a concrete specification (for example, SQL access to a relational database). | Customers have to enter a salon to request a haircut. |
+| **Service Interface Type** | The abstract definition of the interface reflecting the meaning of the service type. It only determines what can be requested, without a concrete specification (for example, SQL access to a relational database). | Customers have to enter a salon to request a haircut and describe the desired result. |
 | **Service Interface Version** | A particular specification of the interface type, implemented by a service version (for example, a particular protocol or API version). It is not yet accessible. | The ordering procedure and price list defined by the salon concept. |
 | **Service Interface Instance** | The concrete accessible interface of a service instance, reachable via its access point and possibly with instance-specific settings (for example, credentials or enabled extensions). | The reception desk of a particular branch with its opening hours. |
 | **Service Request** | A single use of a service interface instance: the invocation of an operation with concrete parameters (for example, a particular SQL statement). | The order "short, washed and dried" at the reception desk of a particular salon. |
 
 ## Service Runtime
 
-To run a service instance, an appropriate execution environment is required.
+To run a service instance, an appropriate service runtime (instance) is required.
 The hair salon is operated in a building with different rooms for different purposes: a main entrance and customer room, a storage room, and an office and staff rooms.
 
-A service instance is implemented by a _Service Runtime Instance_, or
-_Runtime Instance_ for short, that lives on a _(Service) Runtime Environment_ (for example, Kubernetes in the software realm, or the premises rented within a building for the hair salon).
+A service instance runs on a _Service Runtime Instance_, or
+_Service Runtime_ for short (for example, Kubernetes in the software realm, or the premises rented within a building for the hair salon).
 
 <p align="center">
-<img src="media/service-runtime.png" alt="Service Runtime" width="20%" />
+<img src="media/service-runtime.png" alt="Service Runtime" width="17%" />
 </p>
 
-This terminology distinguishes between the service instance as a logical, consumer-facing view and the runtime instance as its implementation on some environment. For the hair salon, the building can be seen as the runtime environment, the furnishing of the rooms as the runtime instance, and the work of the employees as the service instance.
+In the software realm, a service instance is typically deployed on a service runtime such as Kubernetes. In this case, a service version is typically not implemented by a single component, but by several autonomous, deployable software components, for example an application and a database. In terms of [System-Architecture vs Software-Architecture Revisited](../swarch/english/README.md#splitting-the-concept-of-system-architecture), a service version corresponds to such a software system described by an abstract system architecture, and a service instance to an instance of this system on the service runtime, as described by its deployment model.
 
-In typical simple scenarios, the runtime instance can be seen as identical to the service instance, but there are more complex scenarios (shown later) in which this differentiation becomes evident.
+Service runtimes can also be more specific, as shown in the section [Multi-Tenant Service](#multi-tenant-service).
 
 ## Managed and Unmanaged Services
 
@@ -118,28 +119,70 @@ In the running example, this could mean that a large company wants to offer a ha
 
 The alternative to an unmanaged service is a managed service. A _Managed Service Instance_ is not operated by its consumer, but by a foreign, external entity. The responsibility lies outside the domain of the consumer.
 
-In the hairdresser example, this could be a salon located in the office building but operated by an external company. Or it could be a special contract enabling the employees to get haircuts in an external salon, which is shared with other customers, but under special conditions. This is a typical scenario for a _Multi-Tenant Service_.
+In the hairdresser example, this could be a salon located in the office building but operated by an external company. Or it could be a special contract enabling the employees to get haircuts in an external salon, which is shared with other customers, but under special conditions, granted by a company customer card that acts as the employees' own access to the salon. This is a typical scenario for a _Multi-Tenant Service_.
 
 ## Multi-Tenant Service
 
-A _Multi-Tenant Service_ is a particular kind of service instance offering an interface to create separate tenants with their own service interface instances. Such tenants act as logical service instances with their own access point.
+A multi-tenant service is typically seen as a special kind of service with an additional tenant isolation. Accordingly, it is implemented by service instances with tenants.
 
-De facto, this means two different kinds of services: one offering the lifecycle interface for managing the second one, the payload service finally offered to regular consumers. The distinction between runtime instance and service instance now becomes relevant, because the runtime instance implements multiple service instances and offers a separate interface for their lifecycle management.
+<p align="center">
+<img src="media/multi-tenant-traditional.png" alt="Multi-Tenant Service (traditional view)" width="69%" />
+</p>
+
+This interpretation is quite difficult because it does not really distinguish between the service instance implementing the tenant isolation and the tenants themselves. 
+
+The terminology introduced here allows a more appropriate modeling of tenancy that does not require a special case. The picture above can be interpreted differently by simply cascading the basic service pattern introduced here. This distinguishes between two kinds of services:
+- the service offering the tenants and their lifecycle (as its functionality), and
+- the functionality of a tenant as a separate service instance of the originally intended (payload) service.
+
+A _Multi-Tenant Service_ is a particular kind of service able to offer tenants as its service functionality. Its service instances act as service runtimes for the instances of the payload service and run on their own service runtimes.
+
+In contrast to a service runtime such as Kubernetes, such a service instance is specific to the payload service. This formally binds the service version of the payload service to the version of the multi-tenant service, which must be capable of supporting it. A multi-tenant service might be capable of supporting multiple versions of the payload service, but it always features its own versioning.
+
+<p align="center">
+<img src="media/multi-tenant.png" alt="Multi-Tenant Service as cascaded service runtime" width="69%" />
+</p>
 
 The distinction between both kinds of services will be extremely relevant later. In practical implementations of multi-tenant services, this is often hidden behind a single shared technical endpoint with separate operations for both tasks. That is why the term service is often, or even mostly, used for the combination of both kinds of effective services. This further complicates the typical interpretation of the term service and makes it nearly impossible to talk precisely about the involved elements.
 
-A runtime instance might be capable of providing multiple service
-instances (Multi-Tenant Service Runtime Instance), or it exclusively implements a single service instance (Single-Tenant Service Runtime Instance).
+## Runtime Services
+
+A service runtime (instance) can again be seen as an instance of another kind of service. This allows generalizing the multi-tenant case and cascading the complete service model.
+
+A _Runtime Service_ is a service whose instances are used as service runtimes for instances of other services. The service instances of a multi-tenant service are therefore runtime service instances for the payload service.
+
+> [!NOTE]
+> The definitions of multi-tenant service and runtime service above illustrate how difficult it is to interpret the hybrid usage of the term service correctly. A first version read:
+> - "A _Multi-Tenant Service_ … acts as service runtime for the actual service and runs on its own service runtime."
+> - "A _Runtime Service_ is a service used as runtime for other kinds of service instances."
+>
+> Read as hybrid usage, this is not wrong: the context suggests the instance level, because only a service instance can act as a runtime. Nevertheless, the reader has to resolve the level, and the second definition even mixes the service and its instances in a single sentence. In running text, this is acceptable. A definition, however, is exactly the context from which later hybrid usages are resolved, so it should name the level explicitly.
+
+A runtime service instance plays a double role: it is a service instance on its own service runtime and, at the same time, the service runtime of the service instances it hosts (in the multi-tenant case, as tenants).
+In terms of the basic model, a hosted service instance is a consumer of its runtime service instance, which offers the service interface used to run it.
+
+Not every runtime service instance is as specific to the service instances it hosts as in the multi-tenant case. A Kubernetes cluster, for example, is a runtime service instance on an IaaS layer, but it can host instances of arbitrary services. Therefore, two flavors of service runtimes have to be distinguished:
+- A _Bound Service Runtime_ is a service runtime whose versions are bound to the versions of the hosted service instances. It may be capable of hosting a single service version, but also multiple service versions or even versions of a determined set of different services. Examples are the instances of a multi-tenant service as service runtimes for the payload service, or a database as service runtime for database schemas seen as service instances.
+- An _Unbound Service Runtime_ is a general-purpose service runtime, able to run arbitrary code and therefore usable as service runtime for instances of any kind of service (provided that their service versions are deployable on it). Examples are IaaS environments, a Kubernetes cluster, or even a Java VM.
+
+The service runtime of the basic model (see [Service Runtime](#service-runtime)) is typically an unbound service runtime; the correspondence to software systems described there applies to this case.
+
+The classification depends on the perspective and use case. A Kubernetes cluster is an unbound service runtime for arbitrary workloads. But a Kubernetes namespace can also be seen as a service runtime of its own. Then the namespace is an unbound service runtime, and the cluster is a bound service runtime for namespaces, whose versions are tied to its own.
+
+Service runtimes are themselves regular service instances (of runtime services). As such, they may again be composed of multiple
+components, potentially distributed over multiple lower-level runtimes. 
 
 <p align="center">
-<img src="media/multi-tenant.png" alt="Runtime Instances and Service Instances" width="30%" />
+<img src="media/runtime.png" alt="Service runtime composed of components on lower-level runtimes" width="84%" />
 </p>
 
-The runtime instance might be a dedicated runtime entity, for example a process or pod, or it might be distributed over multiple technical execution environments, for example multiple nodes or Kubernetes clusters in multiple regions, which together form the runtime environment.
+This finally leads to an arbitrary nesting. The service runtime might be some IaaS environment, a Kubernetes cluster, a host, or even a distributed set of processes. In practice, only those levels are modeled that are relevant for the considered use case.
 
 <p align="center">
-<img src="media/runtime.png" alt="Runtime Instance and Runtime Environment" width="50%" />
+<img src="media/cascaded-runtimes.png" alt="Cascaded service runtimes" width="52%" />
 </p>
+
+The nesting works in both directions. A bound service runtime on an unbound one, for example a particular multi-tenant runtime running on a Java VM, can be seen as a single bound service runtime. Conversely, an unbound service runtime on a bound one, for example a namespace in a Kubernetes cluster, can be seen as a single unbound service runtime. In both cases, the combination takes on the flavor of the upper service runtime, the one directly hosting the service instances. Whether such a combination is treated as a single service runtime or as a cascade of two is again a matter of perspective.
 
 Following the path via a multi-tenant service for service provisioning paves the way to a more general view of service provisioning.
 
@@ -153,9 +196,9 @@ The complete responsibility then lies with the consumer. The provider of the req
 
 But with the advent of cloud scenarios, this changed completely. First, infrastructure providers offered virtual hardware maintained by the cloud provider, which was then rented by customers to deploy their own software in the traditional on-premise manner: by buying software from software providers and installing it on this external hardware.
 
-But the development did not stop there. Specialized providers, and even the infrastructure providers, offered higher-level software for rent. Applications or even complete scenarios are operated by these providers and can be ordered on demand by customers.
+But the development did not stop there. Specialized providers, and even the infrastructure providers themselves, offered higher-level software for rent. Applications or even complete scenarios are operated by these providers and can be ordered on demand by customers.
 
-Although a typical multi-tenant service can be seen as a step in this direction, it is not enough, because it offers only limited scaling. And it makes the distinction between the ordering interface and the intended service interface more obvious and relevant. Even if multiple (multi-tenant) runtime instances are used, this must be hidden from the customers. They should be able to use a uniform ordering interface, independently of the internal implementation of the offered service instances. This clearly requires a strict separation of the management interface from the payload instances.
+Although a typical multi-tenant service can be seen as a step in this direction, it is not enough, because it offers only limited scaling. And this makes the distinction between the ordering interface and the intended service interface more obvious and relevant. Even if multiple multi-tenant service (runtime) instances are used, this must be hidden from the customers. They should be able to use a uniform ordering interface, independently of the internal implementation of the offered service instances. This clearly requires a strict separation of the management interface from the payload instances.
 
 This can be reflected by an additional set of terms.
 
@@ -166,7 +209,7 @@ an external service provider. The pair unmanaged/managed therefore refers to the
 of a service of being managed inside or outside its consumption realm. This also explains the prefix *unmanaged* introduced earlier: it must be understood in this context as not managed by an external provider, i.e., self-managed.
 
 <p align="center">
-<img src="media/managed.png" alt="Managed and Unmanaged Services" width="40%" />
+<img src="media/managed.png" alt="Managed and Unmanaged Services" width="72%" />
 </p>
 
 The management of a service might have different *Management Qualities*;
@@ -183,7 +226,7 @@ consumption API or contract, the configuration, and the access point of the serv
 for a dedicated consumer.
 
 <p align="center">
-<img src="media/provider.png" alt="Managed Service Provider" width="30%" />
+<img src="media/provider.png" alt="Managed Service Provider" width="53%" />
 </p>
 
 In terms of the generic term service, the service management is again a service, which offers an interface to manage the services provided by the service provider.
@@ -191,23 +234,23 @@ This interface is also the interface of the service provider. Because of this re
 
 A service instance, as a concrete incarnation of a service, implements a dedicated service interface (instance) offered to its consumers. There might be multiple service providers providing managed services that implement the same interface. In this case, instances provided by any of these providers may be used to meet contract constraints for service orchestration.
 
-The service instances and runtime instances are managed by the service management. It therefore decomposes into two functional parts:
+The service instances are managed by the service management. It therefore decomposes into two functional parts to clearly support multiple service runtime instances:
 
-- The _Service Provisioner_ is responsible for the lifecycle of service runtime instances on runtime environments and/or of the tenants on such a (multi-tenant) runtime instance used to implement a service instance.
-  It _provisions_ service instances into runtimes.
-- The _Service Coordinator_ is responsible for maintaining one or more service
-  provisioners (and potentially their runtime environments) and their lifecycle, for deciding on the distribution of service instances over provisioners based on requirements provided by the consumer when requesting a service instance (for example, privacy scenario or region), and for assigning service instances to runtime instances.
+- The _Service Provisioner_ is responsible for the lifecycle of service instances on a dedicated set of service runtimes (instances), typically for a single one. If the service runtime is unbound, the provisioner can also run on it.
+  It _provisions_ service instances into service runtimes.
+- The _Service Coordinator_ is responsible for maintaining one or more service provisioners (and potentially their service runtimes) and their lifecycle, for deciding on the distribution of service instances over service runtimes based on requirements provided by the consumer when requesting a service instance (for example, privacy scenario or region).
 
 <p align="center">
-<img src="media/coordinator.png" alt="Decomposing the Service Management" width="60%" />
+<img src="media/coordinator.png" alt="Decomposing the Service Management" width="96%" />
 </p>
 
-If a runtime instance is capable of hosting multiple service instances, the function of these elements can be simplified by a cascading approach.
+If the managed service is capable of hosting multiple tenants,
+it should be seen as a runtime service for the payload service according to the [multi-tenancy modeling](#multi-tenant-service) and the provider pattern is cascaded accordingly.
 
-A runtime instance provider manages runtime instances, again as service instances, on runtime environments with its own coordinator and provisioners.
+A service runtime instance provider manages those multi-tenant-capable runtime instances, again as service instances, on their service runtimes (for example a Kubernetes cluster) with its own coordinator and provisioners.
 A second level uses these runtime instances (as managed services) to schedule and operate the finally intended (payload) service instances, with its own coordinator and one provisioner per runtime instance.
 
-The pattern can be applied further down in the same way. If the runtime instance provider has to scale, it can use a runtime environment provider to request more runtime environments, managed by their own provisioners, to provide more runtime instances, which are then available to the upper service provisioner for the consumer-facing service instances.
+The pattern can be applied further down in the same way. If the service runtime instance provider has to scale, it can use a Kubernetes cluster provider to request more Kubernetes clusters, managed by their own provisioners, to provide more runtime instances, which are then available to the upper service provisioner for the consumer-facing service instances.
 
 <p align="center">
 <img src="media/cascading.png" alt="Cascading Service Providers" width="90%" />
@@ -259,7 +302,7 @@ above have significant consequences for their lifecycle management.
 
 The task of the service management is to control the complete lifecycle of the
 service provisioners, and the provisioners' task is to handle the lifecycle of
-the service instances on their runtimes. Even for a fixed set of provisioners, the
+the service instances on their service runtimes. Even for a fixed set of provisioners, the
 number of service instances is by definition dynamic. Therefore, we have to
 distinguish between service-external and service-internal lifecycle management.
 _Internal Lifecycle Management_ is done completely by the service management
@@ -282,9 +325,10 @@ least for initial services, this is done by an external lifecycle management
 tool. Alternatively, there may be _Meta Service Providers_ capable of
 handling the lifecycle of service providers.
 
-Remark: According to the terminology described here, such initial service
-providers are unmanaged services (or, more precisely, _Unmanaged Service
-Providers_). Therefore, they must be managed explicitly.
+> [!NOTE]
+> According to the terminology described here, such initial service
+> providers are unmanaged services (or, more precisely, _Unmanaged Service
+> Providers_). Therefore, they must be managed explicitly.
 
 For the initial external lifecycle management, a tool or application outside the
 marketplace is required. External lifecycle management is NOT service-specific
@@ -308,8 +352,7 @@ requests.
 
 Here, the *Digital Twin* is a declarative representation of the intended
 target state of a service (instance), which is used by the service provisioner
-to decide which management actions should be executed for a service and/or
-runtime instance.
+to decide which management actions should be executed for a service instance on an assigned service runtime.
 
 <p align="center">
 <img src="media/mesh-LM.png" alt="Mesh Lifecycle Management" width="100%" />
@@ -325,3 +368,44 @@ the transport of content or orchestration changes among similar business
 contexts.
 
 This could again be very specific to the involved services. Therefore, dedicated implementations are required, but the coordination should be done centrally in the marketplace.
+
+## Glossary
+
+The terms are listed in alphabetical order. The interpretation levels (type, version, instance) apply to all specialized kinds of services as well (see [Service](#service)).
+
+| Term | Meaning | Section |
+|---|---|---|
+| Access Point | The point at which a service instance is reachable for its consumers; it may also describe a whole network range. | [Service](#service) |
+| Bound Service Runtime | A service runtime whose versions are bound to the versions of the service instances it hosts, for example the instance of a multi-tenant service for its payload service, or a database for database schemas. | [Runtime Services](#runtime-services) |
+| Business Application | A service, potentially offering only an interactive user interface, handled like any other service with respect to lifecycle management and orchestration. | [General](#general) |
+| Business Context | A realm of interconnected data distributed over multiple services, maintained by a service marketplace, forming a common scope for security, privacy, and data integrity. | [Publishing and Provisioning of Services](#publishing-and-provisioning-of-services) |
+| Business Context Lifecycle Management | The transport of content or orchestration changes among similar business contexts, for example among dev, qual, and prod landscapes. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| Business Scenario | A dedicated orchestration of service instances inside a business context, or of exposed services of different business contexts. | [General](#general) |
+| Consumer | Any entity using a service, or the usage or consumption realm in which it is used. | [Service](#service) |
+| Digital Twin | A declarative representation of the intended target state of a service instance, used by the service provisioner to decide on management actions. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| External Lifecycle Management | The lifecycle management of a service provider (its coordinator) from outside the provider; not service-specific and therefore standardizable. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| Internal Lifecycle Management | The lifecycle management of service instances (and provisioners) performed by the service management itself; typically specific to the service provider. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| Managed Service (Instance) | A service instance that is not operated by its consumer, but by an external entity, a managed service provider. | [Managed and Unmanaged Services](#managed-and-unmanaged-services) |
+| Managed Service Provider (MSP), Service Provider | The provider of managed service instances on behalf of consumers. | [Managed Service Providers](#managed-service-providers) |
+| Management Qualities | The extent to which a service provider manages a service, for example runtime lifecycle, backup, or recovery. | [Managed Service Providers](#managed-service-providers) |
+| Mesh Lifecycle Management | A standardized coordination of the time and order of update requests for the service instances of an orchestration, based on formalized constraints and digital twins. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| Meta Service Provider | A service provider capable of handling the lifecycle of service providers. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| Multi-Tenant Service | A service offering tenants as its functionality. Its service instances act as (bound) service runtimes for the instances of the payload service. | [Multi-Tenant Service](#multi-tenant-service) |
+| Payload Service | The originally intended service whose instances are hosted by a runtime service instance, in the multi-tenant case as tenants. | [Multi-Tenant Service](#multi-tenant-service) |
+| Publishing (public, private) | Announcing a service provider, or a service runtime instance, to a service marketplace; public if any consumer may request service instances, private if only consumers authorized by a dedicated account may. | [Publishing and Provisioning of Services](#publishing-and-provisioning-of-services) |
+| Runtime Service | A service whose instances are used as service runtimes for instances of other services. | [Runtime Services](#runtime-services) |
+| Service | Umbrella term for the active entity providing some functionality for a consumer; used as a hybrid term whose level (type, version, instance) has to be resolved from the context. | [Service](#service) |
+| Service Coordinator | The part of a service management that maintains the service provisioners and decides on the distribution of service instances over service runtimes. | [Managed Service Providers](#managed-service-providers) |
+| Service Instance | A particular active entity, reachable via its own access point, serving the requests of its consumers; an instantiation of a service version on a service runtime. | [Service](#service) |
+| Service Interface (Type, Version, Instance) | The contract between a service and its consumers: the abstract interface definition (type), a particular specification implemented by a service version (version), and the concrete accessible interface of a service instance (instance). | [Service Interface](#service-interface) |
+| Service Management | The application of a service provider offering the interface to manage the lifecycle of managed service instances; itself a service, decomposed into service coordinator and service provisioners. | [Managed Service Providers](#managed-service-providers) |
+| Service Marketplace | A generic service provider managing and orchestrating service instances of any kind by delegating their lifecycle to connected managed service providers. | [Publishing and Provisioning of Services](#publishing-and-provisioning-of-services) |
+| Service Provisioner | The part of a service management that provisions service instances into a dedicated set of service runtime instances, typically a single one. | [Managed Service Providers](#managed-service-providers) |
+| Service Request | A single use of a service instance by one of its consumers. | [Service](#service) |
+| Service Runtime (Instance) | The entity a service instance runs on, for example a Kubernetes cluster; itself a service instance of a runtime service. | [Service Runtime](#service-runtime) |
+| Service Type | The abstract functionality of a service (type level). | [Service](#service) |
+| Service Version | A particular implementation of a service type, acting as a blueprint for any number of service instances. | [Service](#service) |
+| Tenant | A service instance of a payload service hosted by an instance of a multi-tenant service. | [Multi-Tenant Service](#multi-tenant-service) |
+| Unbound Service Runtime | A general-purpose service runtime able to run arbitrary code, for example an IaaS environment, a Kubernetes cluster, or a Java VM. | [Runtime Services](#runtime-services) |
+| Unmanaged Service (Instance) | A service instance managed and operated by its consumer itself (self-managed). | [Managed and Unmanaged Services](#managed-and-unmanaged-services) |
+| Unmanaged Service Provider | A service provider that is itself an unmanaged service, for example an initial service provider, and must therefore be managed explicitly by external lifecycle management. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |

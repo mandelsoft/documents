@@ -1,6 +1,7 @@
 .idea
 .vscode
 *.sw[pqo]
+~*
 local/
 bin/
 /gen
