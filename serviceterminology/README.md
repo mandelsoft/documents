@@ -22,7 +22,7 @@ The kind of service interface is determined by the type of workload, for example
 * the SQL protocol as the point of entry into a database
 * the web endpoint of a website or the API endpoint of an API service
 
-An access point may also describe a whole network range.
+An access point is the address identifying a service instance for its consumers, not necessarily a technical endpoint of its own. It typically combines shared technical parts with instance-specific ones: for a REST API, host and port plus a path context; for a database schema, the endpoint of the database plus the schema name; for a Kubernetes namespace, the API server of the cluster plus the namespace. It may also describe a whole network range.
 
 <p align="center">
 <img src="media/service.png" alt="Service" width="14%" />
@@ -152,7 +152,7 @@ The terminology introduced here allows a more appropriate modeling of tenancy th
 - the service offering the tenants and their lifecycle (as its functionality), and
 - the functionality of a tenant as a separate service instance of the originally intended (payload) service.
 
-A _Multi-Tenant Service_ is a service able to offer tenants as its service functionality. Its service instances act as service runtimes for the instances of the payload service and run on their own service runtimes.
+A _Multi-Tenant Service_ is a service able to offer tenants as its service functionality. Its service instances act as service runtimes for the instances of the payload service and run on their own service runtimes. In common usage, the term tenant denotes both the renting party (a group of users or an organization) and its counterpart in the system. In this document, it always denotes the latter, as a service instance of the payload service; the renting party is its consumer.
 
 In contrast to a service runtime such as Kubernetes, such a service instance is specific to the payload service. This formally binds the service version of the payload service to the version of the multi-tenant service, which must be capable of supporting it. A multi-tenant service might be capable of supporting multiple versions of the payload service, but it always features its own versioning.
 
@@ -221,9 +221,9 @@ This can be reflected by an additional set of terms.
 
 A managed service (instance) is provided by a _Managed Service Provider_
 (MSP), or _Service Provider_ for short, on behalf of a consumer, to be consumed by
-this consumer. It takes the role of the operating entity in between, which manages the service instance on behalf of the consumer (see [Managed and Unmanaged Services](#managed-and-unmanaged-services)).
+this consumer. It takes the role of the operating entity in between, which manages the service instance on behalf of the consumer (see [Managed and Unmanaged Services](#managed-and-unmanaged-services)). Here, a service provider denotes the (typically automated) entity that fulfills this task, wherever it is located organizationally, and not a company in the market sense of an external IT outsourcing provider.
 An unmanaged service (instance) is managed directly by its consumer without a service provider. The pair unmanaged/managed therefore refers to the property
-of a service of being managed directly or via a service provider, regardless of who runs the service provider. This also explains the prefix *unmanaged* introduced earlier: it must be understood in this context as not managed by a service provider, i.e., self-managed.
+of a service of being managed directly or via a service provider, regardless of who runs the service provider. This also explains the prefix *unmanaged* introduced earlier: it must be understood in this context as not managed by a service provider, i.e., self-managed from the consumer's point of view (not, as often in vendor terminology, merely not managed by a particular vendor).
 
 <p align="center">
 <img src="media/managed.png" alt="Managed and Unmanaged Services" width="72%" />
@@ -248,7 +248,7 @@ and represents the service provided for a dedicated consumer, with its own confi
 In terms of the generic term service, the service management is again a service, which offers an interface to manage the services provided by the service provider.
 This interface is also the interface of the service provider. Because of this recursive nature of the terminology, it is important to stay on the same level when combining these terms.
 
-A service instance, as a concrete incarnation of a service, implements a dedicated service interface (instance) offered to its consumers. There might be multiple service providers providing managed services that implement the same interface. In this case, instances provided by any of these providers may be used to meet contract constraints for service orchestration.
+There might be multiple service providers providing managed services that implement the same interface. In this case, instances provided by any of these providers may be used to meet contract constraints for service orchestration.
 
 The service instances are managed by the service management. It therefore decomposes into two functional parts to clearly support multiple service runtime instances:
 
@@ -280,7 +280,7 @@ Basically, this can again be seen as a service provider: a service provider capa
 The _Service Marketplace_ is basically a generic service provider, capable of managing and orchestrating service instances of any service type by delegating the lifecycle to specialized, connected managed service providers.
 
 For this purpose, it maintains _Business Contexts_ as realms of interconnected data
-distributed over multiple services, which form a common scope for security, privacy, and data integrity. A
+distributed over multiple services, which form a common scope for security, privacy, and data integrity. In contrast to a bounded context in domain-driven design, which delimits the validity of a model, a business context delimits a realm of data and its protection. A
 business context may offer services to other business contexts by explicitly
 exposing the service interfaces of dedicated service instances for inter-context orchestration. This kind of
 orchestration is managed by dedicated marketplace services according to the
@@ -291,6 +291,7 @@ Announcing a service provider to a marketplace is called _publishing_ the servic
 provider into the marketplace. Publishing may be _public_, if any consumer
 may request service instances from the service provider. It is _private_ if it is valid only for a dedicated account.
 In this case, only consumers authorized by this account are allowed to request service instances from such a service provider.
+Here, public and private refer to the visibility of a service provider in the marketplace, not to the public and private cloud deployment models.
 
 The cascading relation among managed service providers might be a direct wiring, or it can be handled via the marketplace.
 Dedicated service runtime instances might also be _published_ to the
@@ -364,11 +365,10 @@ various constraints, like versions and agreed maintenance windows. If these
 constraints are formalized and the involved service instances are uniformly
 described and managed by uniformly accessible *Digital Twins*, these tasks can be fulfilled by a standardized _Mesh
 Lifecycle Management_ that coordinates the time and order of service update
-requests.
+requests. The term mesh refers to the network of orchestrated service instances, not to a service mesh handling the traffic among them.
 
-Here, the *Digital Twin* is a declarative representation of the intended
-target state of a service (instance), which is used by the service provisioner
-to decide which management actions should be executed for a service instance on an assigned service runtime.
+Here, the *Digital Twin* is a declarative representation of a service instance. Its core is the intended target state, which is used by the service provisioner
+to decide which management actions should be executed for the service instance on an assigned service runtime. Like a Kubernetes resource with its status, it may additionally reflect the observed actual state.
 
 <p align="center">
 <img src="media/mesh-LM.png" alt="Mesh Lifecycle Management" width="100%" />
@@ -385,24 +385,36 @@ contexts.
 
 This could again be very specific to the involved services. Therefore, dedicated implementations are required, but the coordination should be done centrally in the marketplace.
 
+## Relation to Existing Work
+
+Each aspect of this terminology has counterparts in existing standards and literature, but only within models that stop at their own boundaries:
+
+- [TOSCA](https://docs.oasis-open.org/tosca/TOSCA-Simple-Profile-YAML/v1.3/os/TOSCA-Simple-Profile-YAML-v1.3-os.html) distinguishes node types, templates, and instances and models hosting chains (`HostedOn`), but has no notion of managed services, service providers, or marketplaces.
+- The [Open Service Broker API](https://github.com/openservicebrokerapi/servicebroker/blob/master/spec.md) covers service offerings and plans, service instances, and bindings together with brokers and a platform marketplace, but does not model service runtimes, their cascading, or interface levels.
+- The service ontology UFO-S ([Nardi et al., 2015](https://nemo.inf.ufes.br/wp-content/papercite-data/pdf/a_commitment_based_reference_ontology_for_services_2015.pdf)) treats the term service as a systematic polysemy to be resolved from the context, but along the phases offer, agreement, and delivery rather than the technical levels used here.
+- [ITU-T Y.3500 | ISO/IEC 17788](https://www.itu.int/rec/T-REC-Y.3500-201408-I/en) and the [NIST Cloud Computing Reference Architecture](https://www.nist.gov/publications/nist-cloud-computing-reference-architecture) define roles such as provider, customer, and broker, and service categories, but no type, version, and instance levels and no hosting relation.
+- [WSDL 2.0](https://www.w3.org/TR/wsdl20/) and the [W3C Web Services Architecture](https://www.w3.org/TR/ws-arch/) separate interface, binding, and endpoint, but do not go beyond the interface.
+
+None of these combines the levels of the term service, the service runtime as a service instance with arbitrary cascading, multi-tenancy as a special case of it, managed and unmanaged services defined by an operating entity in between, and the recursive provider and marketplace structure up to lifecycle management into one consistent model. The transitions between these aspects, for example that the instance of a multi-tenant service is at the same time a service runtime, a service instance, and a managed service, are the actual contribution of this terminology.
+
 ## Glossary
 
 The terms are listed in alphabetical order. The interpretation levels (type, version, instance) apply to the service types of all service categories as well (see [Service](#service)).
 
 | Term | Meaning | Section |
 |---|---|---|
-| Access Point | The point at which a service instance is reachable for its consumers; it may also describe a whole network range. | [Service](#service) |
+| Access Point | The address identifying a service instance for its consumers, possibly combining a shared technical endpoint with instance-specific parts (for example, a path context or schema name); it may also describe a whole network range. | [Service](#service) |
 | Bound Service Runtime | A service runtime whose versions are bound to the versions of the service instances it hosts, for example the instance of a multi-tenant service for its payload service, or a database for database schemas. | [Runtime Services](#runtime-services) |
 | Business Application | A service, potentially offering only an interactive user interface, handled like any other service with respect to lifecycle management and orchestration. | [General](#general) |
 | Business Context | A realm of interconnected data distributed over multiple services, maintained by a service marketplace, forming a common scope for security, privacy, and data integrity. | [Publishing and Provisioning of Services](#publishing-and-provisioning-of-services) |
 | Business Context Lifecycle Management | The transport of content or orchestration changes among similar business contexts, for example among dev, qual, and prod landscapes. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
 | Business Scenario | A dedicated orchestration of service instances inside a business context, or of exposed services of different business contexts. | [General](#general) |
 | Consumer | Any entity using a service, or the usage or consumption realm in which it is used. | [Service](#service) |
-| Digital Twin | A declarative representation of the intended target state of a service instance, used by the service provisioner to decide on management actions. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
+| Digital Twin | A declarative representation of a service instance, essentially its intended target state used by the service provisioner to decide on management actions, possibly complemented by its observed actual state. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
 | External Lifecycle Management | The lifecycle management of a service provider (its coordinator) from outside the provider; not service-specific and therefore standardizable. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
 | Internal Lifecycle Management | The lifecycle management of service instances (and provisioners) performed by the service management itself; typically specific to the service provider. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
 | Managed Service (Instance) | A service instance that is not operated directly by its consumer, but by a managed service provider on behalf of the consumer, regardless of who runs the provider. | [Managed and Unmanaged Services](#managed-and-unmanaged-services) |
-| Managed Service Provider (MSP), Service Provider | The provider of managed service instances on behalf of consumers. | [Managed Service Providers](#managed-service-providers) |
+| Managed Service Provider (MSP), Service Provider | The (typically automated) entity providing and managing managed service instances on behalf of consumers, wherever it is located organizationally; not a company in the market sense of an IT outsourcing provider. | [Managed Service Providers](#managed-service-providers) |
 | Management Qualities | The extent to which a service provider manages a service, for example runtime lifecycle, backup, or recovery. | [Managed Service Providers](#managed-service-providers) |
 | Mesh Lifecycle Management | A standardized coordination of the time and order of update requests for the service instances of an orchestration, based on formalized constraints and digital twins. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
 | Meta Service Provider | A service provider capable of handling the lifecycle of service providers. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |
@@ -422,7 +434,7 @@ The terms are listed in alphabetical order. The interpretation levels (type, ver
 | Service Runtime (Instance) | The entity a service instance runs on, for example a Kubernetes cluster; itself a service instance of a runtime service. | [Service Runtime](#service-runtime) |
 | Service Type | The abstract functionality of a service (type level); it only occurs concretely in the form of its service versions. | [Service](#service) |
 | Service Version | A particular implementation of a service type, acting as a blueprint for any number of service instances. | [Service](#service) |
-| Tenant | A service instance of a payload service hosted by an instance of a multi-tenant service. | [Multi-Tenant Service](#multi-tenant-service) |
+| Tenant | A service instance of a payload service hosted by an instance of a multi-tenant service; not the renting party itself, which is its consumer. | [Multi-Tenant Service](#multi-tenant-service) |
 | Unbound Service Runtime | A general-purpose service runtime able to run arbitrary code, for example an IaaS environment, a Kubernetes cluster, or a Java VM. | [Runtime Services](#runtime-services) |
 | Unmanaged Service (Instance) | A service instance managed and operated directly by its consumer, without a service provider (self-managed). | [Managed and Unmanaged Services](#managed-and-unmanaged-services) |
 | Unmanaged Service Provider | A service provider that is itself an unmanaged service, for example an initial service provider, and must therefore be managed explicitly by external lifecycle management. | [Remarks on Lifecycle Management](#remarks-on-lifecycle-management) |

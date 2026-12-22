@@ -33,13 +33,13 @@ reveals that there is an additional level with a relation like component and com
 
 *A **service component** is an abstract entity describing a particular meaning of a set of service kinds*
 
-For example, *Kubernetes* is a specialized meaning for a particular type of distributed runtimes using a declarative resource model, *Kubernetes version 1.31* is a decicated version for such component, for which a arbitrary number of concrete *Kubernetes Clusters* can be created.
+For example, *Kubernetes* is a specialized meaning for a particular type of distributed runtimes using a declarative resource model, *Kubernetes version 1.31* is a dedicated version for such component, for which an arbitrary number of concrete *Kubernetes Clusters* can be created.
 
 <p align="center">
 <img src="./media/service-component.png" style="width:60%" />
 </p>
 
-Interestingly, most of the features exist on all levels below the abtract component level. Similar to concrete dependencies among service instances, a service (version) kind describes which dependencies must be resolved to concrete other service instances to finally set up an instance of this kind. These properties only become available from versioned elements onwards, as they can differ between versions. However, the outermost layer then determines (as kind of requirements) the model on the next layer (the concreate instantiation of the requirements). This feature can be used to describe an abstract service model on the kind level, as in the next section, usable to describe requirements for a concrete landscape setup.
+Interestingly, most of the features exist on all levels below the abstract component level. Similar to concrete dependencies among service instances, a service (version) kind describes which dependencies must be resolved to concrete other service instances to finally set up an instance of this kind. These properties only become available from versioned elements onwards, as they can differ between versions. However, the outermost layer then determines (as kind of requirements) the model on the next layer (the concreate instantiation of the requirements). This feature can be used to describe an abstract service model on the kind level, as in the next section, usable to describe requirements for a concrete landscape setup.
 
 This might be the reason why the terms service, service component, service kind and service instance are often used interchangeable. If a dedicated meaning is intended, which is not evident from the usage context, the explicit terms will be used, here. Although it must be distinguished among those meanings to exactly know what is really meant, in most of the cases just the general term service is used to simplify the language.
 
