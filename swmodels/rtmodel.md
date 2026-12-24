@@ -57,7 +57,7 @@ It is fed by different sources:
 - the installation environments tries to enrich directly deployed elements with appropriate metadata usable to establish a link to the design time model elements they are created for.
 
 On-top of this, analysis tools can be used trying to use the available information to establish relations to abstract runtime elements or even elements of higher models.
-For example, if a pod is created from an image known to be provided by a dedicated component version of the component model, which is deployed as part of a service described by the service model, it must belong to a particular service kind. If then the deployment of a service instance according to the design time model is using a separate namespace in Kubernetes, the Pod can be assigned to this service. The more assignment paths are found the more plausible is such a derived relation.
+For example, if a pod is created from an image known to be provided by a dedicated component version of the component model, which is deployed as part of a service described by the service model, it must belong to a particular service version. If then the deployment of a service instance according to the design time model is using a separate namespace in Kubernetes, the Pod can be assigned to this service. The more assignment paths are found the more plausible is such a derived relation.
 
 <p align="center">
 <img src="./media/runtime-correlation.png" style="width:70%" />

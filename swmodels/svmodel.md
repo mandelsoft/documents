@@ -18,30 +18,31 @@ The term service is highly overloaded and used with different meanings in certai
 
 This spans a wide range of interpretations. It might be a software module like a Go package offering some API used as part of an application program, it can be some service offering a REST API to be used over a public or private network like an OCI registry, or it is a runtime environment like Kubernetes or Cloud Foundry used to run other services. But it might also be some logical view of some other more general service, like a tenant in a software system.
 
-#### Service Kinds
+#### Service Types, Versions, and Instances
 
-A service may be an *Instance* of some service kind.
+A service may be an *Instance* of some service version.
 
-*A **Service Kind** describes the common features shared by all its instances.*
-
-<p align="center">
-<img src="./media/service-kind.png" style="width:60%" />
-</p>
-
-Basically, the features of a service can always be described in an abstract manner by a service kind. For example, the API specification must be identical, but every instance may have another formal instance endpoint to reach the concrete service. A closer look 
-reveals that there is an additional level with a relation like component and component version. Because a service kind can be instantiated, it is basically a version and there must be a component like term.
-
-*A **service component** is an abstract entity describing a particular meaning of a set of service kinds*
-
-For example, *Kubernetes* is a specialized meaning for a particular type of distributed runtimes using a declarative resource model, *Kubernetes version 1.31* is a dedicated version for such component, for which an arbitrary number of concrete *Kubernetes Clusters* can be created.
+*A **Service Version** describes a dedicated implementation of a service together with the common features shared by all its instances.*
 
 <p align="center">
-<img src="./media/service-component.png" style="width:60%" />
+<img src="./media/service-version.png" style="width:60%" />
 </p>
 
-Interestingly, most of the features exist on all levels below the abstract component level. Similar to concrete dependencies among service instances, a service (version) kind describes which dependencies must be resolved to concrete other service instances to finally set up an instance of this kind. These properties only become available from versioned elements onwards, as they can differ between versions. However, the outermost layer then determines (as kind of requirements) the model on the next layer (the concreate instantiation of the requirements). This feature can be used to describe an abstract service model on the kind level, as in the next section, usable to describe requirements for a concrete landscape setup.
+The features of a service can always be described in an abstract manner by a service version. For example, the API specification must be identical for all instances, but every instance has its own access point to reach the concrete service. A service version is again a version of a more abstract entity describing the meaning of the service.
 
-This might be the reason why the terms service, service component, service kind and service instance are often used interchangeable. If a dedicated meaning is intended, which is not evident from the usage context, the explicit terms will be used, here. Although it must be distinguished among those meanings to exactly know what is really meant, in most of the cases just the general term service is used to simplify the language.
+*A **Service Type** is an abstract entity describing a particular meaning shared by a set of service versions.*
+
+For example, *Kubernetes* is a specialized meaning for a particular class of distributed runtimes using a declarative resource model, *Kubernetes version 1.31* is a dedicated service version of this type, for which an arbitrary number of concrete *Kubernetes clusters* can be created.
+
+<p align="center">
+<img src="./media/service-type.png" style="width:60%" />
+</p>
+
+The relation between service type and service version resembles the one between component and component version in the [component model](swmodel.md), but a service type is not a component. Instead, a component version contains the artifacts and descriptions for one or more service versions, which may even belong to different service types (see [Relation to the Component Model](#relation-to-the-component-model)).
+
+The service type has no attributes of its own: it is represented only by its identity, composed of the local name of the service in its description and the identity of the component containing this description, while all features are described by its versions. Similar to concrete dependencies among service instances, a service version describes which dependencies must be resolved to concrete other service instances to finally set up an instance of this version. These properties are bound to the versions, because they can differ between versions. The outermost layer then determines (as kind of requirements) the model on the next layer (the concrete instantiation of the requirements). This feature can be used to describe an abstract service model on the version level, as in the next section, usable to describe requirements for a concrete landscape setup.
+
+This might be the reason why the terms service, service type, service version, and service instance are often used interchangeably. If a dedicated meaning is intended, which is not evident from the usage context, the explicit terms will be used here. Although it must be distinguished among those meanings to exactly know what is really meant, in most of the cases just the general term service is used to simplify the language.
 
 A service (instance) typically lives on a service runtime. For example, a VM lives on a hypervisor, a Kubernetes Pod on a Kubernetes cluster or node, or even a database scheme is living on a database.
 The last example shows that not necessarily active elements can be modeled as service, it could also be structural or organizational units. A database scheme is a service in the sense of the definition of a service used here, because it is an entity with dedicated users, permissions and maintained nested state (like tables) separated from elements in other schemes. It has an own API, and it formally has an own endpoint, although it is typically reachable over the common API of the database. This is comparable to objects and classes in an object-oriented environment. Technically, the methods and their implementations are bound to the classes. But formally they belong to the objects, the access point is not the class (like for abstract data types), but the object identity.
@@ -58,7 +59,7 @@ Basically a service runtime is again a service with an API and a version. So, se
 
 Those service/runtime relations are many fold, like VM/Hypervisor, Process/VM or even Tenant/Application.
 
-Note: As expected, all these and the following statements and definitions are valid at both the kind and instantaneous levels.
+Note: As expected, all these and the following statements and definitions are valid on both the version and the instance level.
 
 #### Service Dependencies 
 
@@ -89,7 +90,7 @@ A typical service description model for such a realm just describes the orchestr
 
 For a cloud-based environment this is not sufficient because a completely new class of action must be handled. While in on-premise scenarios dedicated service instances are explicitly installed per landscape context, cloud means an arbitrary number of business contexts are created on-demand by customers of the cloud landscape. This requires a completely new class of service: Services managing the lifecycle of other (managed) services and orchestrate them on demand.
 
-*A **service provider service** (or short just **service provider**) is a service offering a lifecycle API for service instances of one or more other kinds.*
+*A **service provider service** (or short just **service provider**) is a service offering a lifecycle API for service instances of one or more other service types.*
 
 *A **managed service instance** (or short **managed service**) is a service (instance) whose lifecycle is managed by a service provider.*
 
@@ -113,7 +114,7 @@ The same is valid for regular installers. They could use a service provider to c
 
 In any way, every service must come into life before it can be orchestrated and used by its consumer. In on-premise scenarios this is typically handled by an installer, which is executed by the landscape administrator.
 
-*An **Installer** is a service capable to create and maintain the lifecycle of some other kind of service.*
+*An **Installer** is a service capable to create and maintain the lifecycle of instances of some other service type.*
 
 It is configured with the orchestration dependencies required by the installed service instance. Additionally, some implementation dependencies of the service instance to be installed must be given, as long as they are not yet covered by the installer itself (for example, the chosen runtime service instance). They are covered by the installer, if it maintains those instances as part of the installation process or if they are implicitly given by the runtime of the installer.
 
@@ -128,11 +129,11 @@ As mentioned above, even an installer might have service dependencies. In on-pre
 ### The Model
 
 All those elements described by the previous section must be describable by the service model. Here, we still use the term service. But the purpose is not to describe a concrete service landscape with service instances, but requirements for instantiating
-a landscape and patterns for its layout. Therefore, the term service does not denote particular instances, it just describes the features of an arbitrary instance, a service (version) kind.
-For the model elements service means the kind of service, not a particular instance. The instance terms are lifted to the kind level. This way dependencies will describe requirements instead of concrete usage relations among service instances.
+a landscape and patterns for its layout. Therefore, the term service does not denote particular instances, it just describes the features of an arbitrary instance, a service version.
+For the model elements service means the service version, not a particular instance. The instance terms are lifted to the version level. This way dependencies will describe requirements instead of concrete usage relations among service instances.
 
-Similar to the component model mainly describing component versions, the service model describes service (version) kinds.
-The service component level is not explicitly described. It is left to the component model which is used to embed the service model, as we will see later.
+Similar to the component model mainly describing component versions, the service model describes service versions.
+The service type level has no model element of its own. It is only represented by the identity of the service, which is derived from the component model, as we will see later.
 
 <p align="center">
 <img src="./media/service-model.png" style="width:70%" />
@@ -140,16 +141,16 @@ The service component level is not explicitly described. It is left to the compo
 
 Naturally, the central element of the service model is the Service.
 
-*A **Service** is identified by a globally unique name and describes the features of arbitrary instances of a particular version of this service component, a service kind.*
+*A **Service** is identified by a globally unique name and describes the features of arbitrary instances of a particular service version.*
 
 One such feature is to describe the API (or potentially multiple APIs) of its service instances. Other ones are the required implementation and orchestration dependencies.
 
-The model distinguishes between three different service subtypes which have different additional features:
+The model distinguishes between three different service categories which have different additional features:
 - ordinary services
 - service providers
 - installation services
 
-And a fourth type, which is not really a service, but more something like a service variable, is reduced to its API specification: a service contract.
+And a fourth category, which is not really a service, but more something like a service variable, is reduced to its API specification: a service contract.
 
 *A **Service Contract** is some kind of placeholder for a concrete service, which defines some constraints a service must meet to be substitutable for the contract.*
 
@@ -167,7 +168,7 @@ dependencies are resolved. It can decide whether such a dependency is resolved b
 
 *An **Installer* is a service usable to install another service.*
 
-More details about the model elements can be found in the [model specification on github](https://github.com/open-component-model/service-model/blob/main/docs/ServiceModel.docx)
+More details about the model elements can be found in the [model specification](media/servicemodel/ServiceModel.docx)
 
 ### Relation to the Component Model
 
@@ -183,9 +184,9 @@ used to run services. As such, a textual description format is defined to descri
 </p>
 
 The elements of the model now use identities derived from the component model identities,
-and the versioning is directly connected. The service identity is created as a composition of the identity of the component version, which contains the description and a name that is unique within the component version.
-Like artifact names, this local name expresses the meaning of the service (the service component), and should be kept among different component versions.
-The identity of the service component is then the component identity followed by the service name.
+and the versioning is directly connected. The identity of a service version is created as a composition of the identity of the component version, which contains the description, and a name that is unique within the component version.
+Like artifact names, this local name expresses the meaning of the service (the service type), and should be kept among different component versions.
+The identity of the service type is then the component identity followed by the service name.
 
 Together with the explicitly typed model description artifacts part of a component version,
 this allows looking up the definition of model elements in a component model repository  directly from their identity.
@@ -221,7 +222,7 @@ component repository not optimized for relational access.
 
 ### Summary
 
-The service model is an independent dederated description model to describe service kinds with their requirements. Its descriptions are separated into independently 
+The service model is an independent dederated description model to describe service versions with their requirements. Its descriptions are separated into independently 
 developed artifacts located near the artifacts used to implement the described model.
 
 <p align="center">

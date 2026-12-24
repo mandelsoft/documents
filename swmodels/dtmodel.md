@@ -1,6 +1,6 @@
 ## The Design Time Model
 
-In contrast to the [service model](svmodel.md), which deals with describing the features of service kinds, the design time model is intended to describe a concrete orchestrated service landscape (or service mesh). Therefore, it completely deals with service instances.
+In contrast to the [service model](svmodel.md), which deals with describing the features of service versions, the design time model is intended to describe a concrete orchestrated service landscape (or service mesh). Therefore, it completely deals with service instances.
 
 ### The Model
 
