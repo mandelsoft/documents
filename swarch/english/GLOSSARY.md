@@ -102,11 +102,15 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 
 | Deutsch | Englisch | Anmerkung |
 |---|---|---|
-| Komponente | component | |
+| Komponente | component | gedankliches Konstrukt; nur durch ihren Namen repräsentiert |
 | Komponententyp | component type | Klassifikation, nicht Typ-Ebene |
-| Komponentenversion | component version | |
+| Komponentenversion | component version | Hybridbegriff: abstrakte oder konkrete Komponentenversion |
+| abstrakte Komponentenversion | abstract component version | Umsetzung der Funktionalität mit konkreten Schnittstellen, unabhängig von einem Komponentenmodell; kann nur in Form konkreter Komponentenversionen existieren; „abstrakt“ meint nicht die Typ-Ebene |
+| konkrete Komponentenversion | concrete component version | Behälter plus Repräsentation einer abstrakten Komponentenversion in der durch das Komponentenmodell bestimmten Form (z. B. Format); z. B. Plattformvarianten derselben abstrakten Komponentenversion |
+| Transformation | transformation | erzeugt aus einer konkreten Komponentenversion eine andere derselben abstrakten in einem anderen Komponentenmodell (z. B. Übersetzung, *compilation*); keine Instanziierung; verändert nicht die Umsetzung, nur ihre Form, und erhält damit die durch die abstrakte Komponentenversion zugesicherten Eigenschaften; typischerweise gerichtet |
+| Verschachtelung (von Komponentenmodellen) | nesting | konkrete Komponentenversion unverändert im Behälter eines anderen Komponentenmodells (z. B. OSGi-Bundle in OCM-Komponentenversion); nicht *Einbettung*, die die Einbettung einer Komponente in eine Umgebung bezeichnet |
 | Komponentenmodell | component model | |
-| Behälter | envelope | Repräsentation einer Komponentenversion im Komponentenmodell (Instanz der Behälterklasse); die Komponente selbst wird dort durch ihre Identität repräsentiert; bewusst nicht *container*: kollidiert mit OCI-Container (= Laufzeitinstanz) und EJB-/Servlet-Container (= Verwaltungsumgebung) |
+| Behälter | envelope | bildet zusammen mit der Repräsentation einer abstrakten Komponentenversion die konkrete Komponentenversion im Komponentenmodell (Instanz der Behälterklasse); die Komponente selbst wird dort durch ihre Identität repräsentiert; bewusst nicht *container*: kollidiert mit OCI-Container (= Laufzeitinstanz) und EJB-/Servlet-Container (= Verwaltungsumgebung) |
 | Behälterklasse | envelope class | vom Komponentenmodell definiert, für alle Versionen gleich |
 | Formfaktor | form factor | bei Hardware Entsprechung der Behälterklasse, z. B. 19-Zoll-Einschub (*19-inch rack-mount unit*) |
 | Komponentisierung | componentization | |
@@ -115,7 +119,7 @@ Titel der englischen Fassung: **System-Architecture vs Software-Architecture Rev
 | bereitgestellte Schnittstelle | provided interface | |
 | geforderte Schnittstelle | required interface | |
 | Umgang mit (Komponentenversionen) | handling of | |
-| Verwaltungsumgebung | management environment | |
+| Verwaltungsumgebung | management environment | Implementierung eines Komponentenmodells; verwaltet dessen Behälter; kann zugleich Zielumgebung der vorigen Stufe sein |
 | Zielumgebung (eines Deployments) | target environment | Ausführungs- oder Verwaltungsumgebung; Deployment = Übernahme in eine Zielumgebung |
 | Auslieferung | delivery | |
 | Bindung | binding | z. B. zur Compile-Zeit, späte Bindung = *late binding* |
