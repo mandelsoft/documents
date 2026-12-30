@@ -12,7 +12,7 @@ Schliesslich wird gezeigt, dass viele Architektur- und Entwurfsmuster Ausprägun
 
 Zunächst betrachten wir die gängige Definition der beiden Begriffe Systemarchitektur und Softwarearchitektur, indem wir ihre Kernaspekte gegenüberstellen.
 
-
+ 
 |Dimension|Systemarchitektur|Softwarearchitektur|
 |---------|-----------------|-------------------|
 |Scope (Umfang)|Makroebene: Das Gesamtsystem inklusive Hard-, Software, Netzwerken, physischer Infrastruktur und Betriebsprozessen.|Mikroebene: Der Code, die Module, Bibliotheken, Frameworks und Datenstrukturen innerhalb der Softwareapplikation(en).|
@@ -292,7 +292,7 @@ Als Ausführungsumgebung (Typ) soll Kubernetes dienen. Die Applikationskomponent
 
 Mit der konkreten Systemarchitektur ist jetzt beschrieben, wie der Webshop auf einem bestimmten Typ von Ausführungsumgebung zum Laufen gebracht werden kann. Um ihn tatsächlich zu installieren, muss die konkrete Systemarchitektur auf einer bestimmten Instanz der Ausführungsumgebung instanziiert werden, also auf einem bestimmten Kubernetes-Cluster. Welche Elemente in welchem Cluster und Namensraum zu einer Instanz des Softwaresystems beitragen, beschreibt die konkrete Systemarchitektur dagegen nicht.
 
-Die Trennung folgt damit demselben Vorgehen wie das Verhältnis von Komponente und Komponentenmodell im Artikel [Der Begriff der Komponente](component.md#repräsentation-von-komponentenversionen): Eine von der Ausführungsumgebung unabhängige Beschreibung wird erst durch die Bindung an einen Kontext kontrolliert konkretisiert. Der Typ der Ausführungsumgebung übernimmt dabei die Rolle des Komponentenmodells.
+Die Trennung folgt damit demselben Vorgehen wie das Verhältnis von Komponente und Komponentenmodell im Artikel [Der Begriff der Komponente](component.md#trennung-von-komponente-und-komponentenmodell): Eine von der Ausführungsumgebung unabhängige Beschreibung wird erst durch die Bindung an einen Kontext kontrolliert konkretisiert. Der Typ der Ausführungsumgebung übernimmt dabei die Rolle des Komponentenmodells.
 
 ### Deployment-Modell
 
@@ -573,7 +573,7 @@ Da typischerweise nicht alle Instanzen alle Daten benötigen, fordert jede Insta
 Diese grundlegenden Muster werden dann spezifisch in den jeweiligen Architekturbereichen umgesetzt.
 Dazu werden spezielle Kommunikationsmechanismen und Verteilungsszenarien verwendet.
 Damit ergeben sich spezifische Musterabbildungen für die Bereiche. Für unterschiedliche Szenarien
-können sich dabei durchaus unterschiedliche Umsetzungen des gleichen Musters ergeben, deren grundsätzliches Verhalten sich jedoch immer durch die zugrundeliegenden Muster beschreiben lässt. Auch hier wird, wie beim Verhältnis von Komponente und Komponentenmodell im Artikel [Der Begriff der Komponente](component.md#repräsentation-von-komponentenversionen), eine abstrakte Beschreibung erst durch die Bindung an einen Kontext kontrolliert konkretisiert.
+können sich dabei durchaus unterschiedliche Umsetzungen des gleichen Musters ergeben, deren grundsätzliches Verhalten sich jedoch immer durch die zugrundeliegenden Muster beschreiben lässt. Auch hier wird, wie beim Verhältnis von Komponente und Komponentenmodell im Artikel [Der Begriff der Komponente](component.md#trennung-von-komponente-und-komponentenmodell), eine abstrakte Beschreibung erst durch die Bindung an einen Kontext kontrolliert konkretisiert.
 
 ## Fazit
 
